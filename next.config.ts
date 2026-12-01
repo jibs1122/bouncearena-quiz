@@ -48,7 +48,7 @@ const nextConfig: NextConfig = {
         { source: '/category/blog/feed', destination: '/blog/' },
         {
           source: '/springfree-trampoline-review/feed',
-          destination: '/springfree-trampoline-review/',
+          destination: '/springfree-review-anthea/',
         },
         { source: '/category/comparisons/feed', destination: '/compare/' },
         {
@@ -97,6 +97,14 @@ const nextConfig: NextConfig = {
         { source: '/vuly-ultra-vs-lift-2', destination: '/compare/vuly-ultra-2-vs-ultra-2-pro/' },
         { source: '/australian-trampoline-brands', destination: '/brands/' },
         { source: '/springfree-vs-spring-trampolines', destination: '/springless-vs-spring-trampolines/' },
+        { source: '/vuly-flare-vs-ultra', destination: '/compare/vuly-flare-vs-ultra-2/' },
+        // Reviews from 2024 of models since replaced, retired December 2026.
+        { source: '/springfree-trampoline-review', destination: '/springfree-review-anthea/' },
+        { source: '/vuly-thunder-review', destination: '/vuly-thunder-2-review/' },
+        { source: '/vuly-thunder-pro-review', destination: '/vuly-thunder-2-review/' },
+        { source: '/vuly-ultra-review', destination: '/vuly-ultra-2-pro-review-imogen/' },
+        { source: '/jumpflex-flex-review', destination: '/brands/jumpflex/' },
+        { source: '/vuly-flare-review', destination: '/compare/vuly-flare-vs-ultra-2/' },
       ].flatMap(({ source, destination }) => [
         { source, destination, permanent: true },
         { source: `${source}/`, destination, permanent: true },

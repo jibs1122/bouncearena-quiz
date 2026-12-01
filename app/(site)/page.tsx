@@ -36,17 +36,8 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://bouncearena.com.au/' },
 };
 
-/** Evergreen buying guides, in the order shown. */
-const GUIDES = [
-  'best-trampolines-australia-2025',
-  'trampoline-size',
-  'trampoline-prices',
-  'springless-trampolines',
-];
-
-/** Guide titles carry the year for search; the cards don't need it. */
-const withoutYear = (title: string) =>
-  title.replace(/\s+(?:in|for)\s+20\d{2}\b/g, '').replace(/\s*\(?\b20\d{2}\)?/g, '').trim();
+/** Partner brands first, then the most-compared others. */
+const POPULAR_BRANDS = ['Vuly', 'Springfree', 'GeeTramp', 'Lifespan Kids', 'ACON', 'BERG', 'Jumpflex', 'Oz Trampolines'];
 
 /** Ways into the models page, with the same filters its quick picks set. */
 const TYPES: Array<{
@@ -95,14 +86,9 @@ const cardHover = 'transition-shadow hover:shadow-[0_8px_30px_rgba(23,48,46,0.10
 export default function HomePage() {
   const families = buildCatalog();
   const directory = buildBrandDirectory();
-  // Brands with the most comparisons first, so the row leads with the brands covered in most depth.
-  const brands = [...directory]
-    .sort((a, b) => b.comparisons - a.comparisons || b.models - a.models)
-    .slice(0, 8);
+  const brands = POPULAR_BRANDS.flatMap((name) => directory.find((row) => row.name === name) ?? []);
   const { brandComparisons, modelComparisons, popularBrandComparisons } = buildCompareHub();
   const comparisons = popularBrandComparisons.slice(0, 4);
-  const blog = getPostsByCategory('blog');
-  const guides = GUIDES.flatMap((slug) => blog.find((post) => post.slug === slug && post.featuredImage) ?? []);
   const reviews = getPostsByCategory('reviews').filter((post) => post.featuredImage).slice(0, 2);
   const promoBrands = getAllPromos().map((promo) => promo.brand);
 
@@ -206,6 +192,29 @@ export default function HomePage() {
           </section>
         </div>
 
+        {brands.length > 0 && (
+          <section aria-labelledby="brands-heading">
+            <SectionHeading id="brands-heading" title="Popular brands" href="/brands/" link="All brands" />
+            <ul className="grid grid-cols-2 gap-2 min-[420px]:grid-cols-4 sm:gap-3 lg:grid-cols-8">
+              {brands.map((brand) => (
+                <li key={brand.slug} className="grid">
+                  <Link href={brand.href} className={`group flex flex-col items-center gap-2 rounded-2xl border border-black/10 bg-white p-2 text-center sm:gap-3 sm:p-3 ${cardHover}`}>
+                    <span aria-hidden="true" className="flex w-full items-center justify-center">
+                      <BrandLogoAvatar name={brand.name} width={140} height={72} fluid imageClassName="p-2" />
+                    </span>
+                    <span>
+                      <span className="block text-xs font-semibold leading-tight text-black group-hover:underline sm:text-sm">{brand.name}</span>
+                      <span className="block text-xs text-black/60">
+                        {brand.minPrice !== null ? `From $${brand.minPrice.toLocaleString('en-AU')}` : `${brand.models} models`}
+                      </span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         {reviews.length > 0 && (
           <section aria-labelledby="reviews-heading">
             <SectionHeading id="reviews-heading" title="Latest reviews" href="/reviews/" link="All reviews" />
@@ -222,50 +231,6 @@ export default function HomePage() {
                       {review.description && (
                         <span className="mt-3 line-clamp-4 text-sm leading-6 text-black/70">{review.description}</span>
                       )}
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
-
-        {guides.length > 0 && (
-          <section aria-labelledby="guides-heading">
-            <SectionHeading id="guides-heading" title="Buying guides" href="/blog/" link="All guides" />
-            <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {guides.map((post) => (
-                <li key={post.slug} className="grid">
-                  <Link href={`/${post.slug}/`} className={`group flex flex-col overflow-hidden rounded-2xl border border-black/10 bg-white ${cardHover}`}>
-                    <span className="relative block aspect-[16/10] bg-[#eaf3f1]">
-                      <Image src={post.featuredImage} alt="" fill sizes="(min-width: 1024px) 320px, (min-width: 640px) 45vw, 92vw" className="object-cover" />
-                    </span>
-                    <span className="flex flex-1 flex-col p-4">
-                      <span className="text-[15px] font-semibold leading-snug text-black group-hover:underline">{withoutYear(post.title)}</span>
-                      <span className="mt-1 line-clamp-2 text-sm leading-6 text-black/65">{post.description}</span>
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
-
-        {brands.length > 0 && (
-          <section aria-labelledby="brands-heading">
-            <SectionHeading id="brands-heading" title="Popular brands" href="/brands/" link="All brands" />
-            <ul className="grid grid-cols-2 gap-2 min-[420px]:grid-cols-4 sm:gap-3 lg:grid-cols-8">
-              {brands.map((brand) => (
-                <li key={brand.slug} className="grid">
-                  <Link href={brand.href} className={`group flex flex-col items-center gap-2 rounded-2xl border border-black/10 bg-white p-2 text-center sm:gap-3 sm:p-3 ${cardHover}`}>
-                    <span aria-hidden="true" className="flex w-full items-center justify-center">
-                      <BrandLogoAvatar name={brand.name} width={140} height={72} fluid imageClassName="p-2" />
-                    </span>
-                    <span>
-                      <span className="block text-xs font-semibold leading-tight text-black group-hover:underline sm:text-sm">{brand.name}</span>
-                      <span className="block text-xs text-black/60">
-                        {brand.minPrice !== null ? `From $${brand.minPrice.toLocaleString('en-AU')}` : `${brand.models} models`}
-                      </span>
                     </span>
                   </Link>
                 </li>

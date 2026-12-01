@@ -53,6 +53,7 @@ export type HubModelComparison = {
 const FEATURED_BRAND_COMPARISONS = [
   'vuly-vs-springfree',
   'jumpflex-vs-vuly',
+  'vuly-vs-geetramp',
   'springfree-vs-jumpflex',
   'vuly-vs-kahuna',
   'springfree-vs-acon',

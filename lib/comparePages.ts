@@ -302,24 +302,12 @@ export type ReviewLink = {
   brand: string;
 };
 
-/**
- * Reviews of superseded models. The data sheet points some current models at the
- * review of their predecessor (Ultra 2 rows carry the original Ultra review), which
- * would send readers to a review of a trampoline that is no longer sold.
- */
-const SUPERSEDED_MODEL_REVIEWS = new Set([
-  'vuly-ultra-review',
-  'vuly-thunder-review',
-  'vuly-thunder-pro-review',
-]);
-
 /** Review links for the resolved rows. Most rows have none, so callers must handle that. */
 export function getReviewLinks(rows: Trampoline[]): ReviewLink[] {
   const seen = new Map<string, ReviewLink>();
 
   for (const row of rows) {
     if (!row.reviewSlug || seen.has(row.reviewSlug)) continue;
-    if (SUPERSEDED_MODEL_REVIEWS.has(row.reviewSlug)) continue;
     seen.set(row.reviewSlug, {
       slug: row.reviewSlug,
       model: row.model,
