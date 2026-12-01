@@ -29,7 +29,7 @@ export default function CompareAffiliateToggle() {
       <button
         onClick={toggle}
         className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ${
-          enabled ? 'bg-[#38b1ab]' : 'bg-black/15'
+          enabled ? 'bg-[#247f7a]' : 'bg-black/15'
         }`}
         role="switch"
         aria-checked={enabled}

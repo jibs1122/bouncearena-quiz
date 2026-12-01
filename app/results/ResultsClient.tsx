@@ -126,13 +126,13 @@ function ResultCard({
     <article
       className={`card-reveal rounded-3xl border bg-white overflow-hidden ${
         isTop
-          ? 'border-2 border-[#38b1ab]'
+          ? 'border-2 border-[#247f7a]'
           : 'border border-black/[0.08]'
       }`}
       style={{
         animationDelay: `${(rank - 1) * 80}ms`,
         boxShadow: isTop
-          ? '0 6px 32px rgba(56,177,171,0.13)'
+          ? '0 6px 32px rgba(36,127,122,0.13)'
           : '0 2px 12px rgba(0,0,0,0.04)',
       }}
     >
@@ -173,7 +173,7 @@ function ResultCard({
           {/* Badge */}
           {isTop && (
             <div className="mb-3">
-              <span className="inline-block bg-[#38b1ab] text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+              <span className="inline-block bg-[#247f7a] text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
                 Your top match
               </span>
             </div>
@@ -187,7 +187,7 @@ function ResultCard({
                 target="_blank"
                 rel={outboundRel(isAffiliateLink(rec.slug))}
                 data-track-location={`results_card_rank_${rank}_title`}
-                className="hover:text-[#38b1ab] transition-colors"
+                className="hover:text-[#247f7a] transition-colors"
               >
                 {rec.brand} {rec.displayName}
               </a>
@@ -214,7 +214,7 @@ function ResultCard({
                   key={i}
                   className="flex items-start gap-2 text-sm text-black/60 leading-snug"
                 >
-                  <span className="text-[#38b1ab] mt-0.5 flex-shrink-0">✓</span>
+                  <span className="text-[#247f7a] mt-0.5 flex-shrink-0">✓</span>
                   <span>{reason}</span>
                 </li>
               ))}
@@ -230,7 +230,7 @@ function ResultCard({
                   target="_blank"
                   rel={outboundRel(isAffiliateLink(rec.slug))}
                   data-track-location={`results_card_rank_${rank}`}
-                  className="flex w-full items-center justify-center gap-2 bg-[#38b1ab] text-white px-5 py-3 rounded-xl font-semibold text-base hover:bg-[#2e9a94] transition-colors active:scale-95 sm:inline-flex sm:w-auto sm:py-2.5 sm:text-sm"
+                  className="flex w-full items-center justify-center gap-2 bg-[#247f7a] text-white px-5 py-3 rounded-xl font-semibold text-base hover:bg-[#1c6662] transition-colors active:scale-95 sm:inline-flex sm:w-auto sm:py-2.5 sm:text-sm"
                 >
                   View on {retailerName} →
                 </a>
@@ -305,7 +305,7 @@ function PartnerCard({ pick, country }: { pick: PartnerPick; country: 'AU' | 'US
                 target="_blank"
                 rel={rel}
                 data-track-location="results_partner_pick_title"
-                className="transition-colors hover:text-[#38b1ab]"
+                className="transition-colors hover:text-[#247f7a]"
               >
                 {rec.brand} {rec.displayName}
               </a>
@@ -323,7 +323,7 @@ function PartnerCard({ pick, country }: { pick: PartnerPick; country: 'AU' | 'US
               <ul className="mt-3 space-y-1.5">
                 {pick.reasons.map((reason) => (
                   <li key={reason} className="flex items-start gap-2 text-sm leading-snug text-black/60">
-                    <span className="mt-0.5 flex-shrink-0 text-[#38b1ab]">✓</span>
+                    <span className="mt-0.5 flex-shrink-0 text-[#247f7a]">✓</span>
                     <span>{reason}</span>
                   </li>
                 ))}
@@ -336,7 +336,7 @@ function PartnerCard({ pick, country }: { pick: PartnerPick; country: 'AU' | 'US
                 target="_blank"
                 rel={rel}
                 data-track-location="results_partner_pick"
-                className="flex w-full items-center justify-center gap-2 rounded-xl border-[1.5px] border-[#38b1ab] px-5 py-2.5 text-sm font-semibold text-[#278984] transition-colors hover:bg-[#38b1ab]/[0.06] active:scale-95 sm:inline-flex sm:w-auto"
+                className="flex w-full items-center justify-center gap-2 rounded-xl border-[1.5px] border-[#247f7a] px-5 py-2.5 text-sm font-semibold text-[#278984] transition-colors hover:bg-[#247f7a]/[0.06] active:scale-95 sm:inline-flex sm:w-auto"
               >
                 View on {retailerName} →
               </a>
@@ -423,7 +423,7 @@ function ResultsContent({ linkIndex }: { linkIndex: ResultsLinkIndex }) {
           </p>
           <Link
             href="/quiz/"
-            className="mt-6 inline-flex rounded-xl bg-[#38b1ab] px-6 py-3 text-sm font-semibold text-white hover:bg-[#2e9a94] transition-colors"
+            className="mt-6 inline-flex rounded-xl bg-[#247f7a] px-6 py-3 text-sm font-semibold text-white hover:bg-[#1c6662] transition-colors"
           >
             Retake the quiz
           </Link>
@@ -442,8 +442,8 @@ function ResultsContent({ linkIndex }: { linkIndex: ResultsLinkIndex }) {
 
         {/* Header. Kept short on phones so the top match's button shows on the first screen. */}
         <div className="mb-4 sm:mb-8">
-          <div className="hidden items-center gap-2 rounded-full bg-[#38b1ab]/10 px-3.5 py-1.5 mb-4 sm:inline-flex">
-            <span className="text-[#38b1ab] text-sm font-semibold">Quiz complete ✓</span>
+          <div className="hidden items-center gap-2 rounded-full bg-[#247f7a]/10 px-3.5 py-1.5 mb-4 sm:inline-flex">
+            <span className="text-[#247f7a] text-sm font-semibold">Quiz complete ✓</span>
           </div>
           <h1 className="text-2xl font-bold tracking-tight sm:text-4xl leading-tight">
             {recommendations.length === 1
@@ -469,7 +469,7 @@ function ResultsContent({ linkIndex }: { linkIndex: ResultsLinkIndex }) {
             </p>
             <Link
               href={`/quiz/?${answersQuery}`}
-              className="mt-5 inline-flex rounded-xl bg-[#38b1ab] px-6 py-3 text-sm font-semibold text-white hover:bg-[#2e9a94] transition-colors"
+              className="mt-5 inline-flex rounded-xl bg-[#247f7a] px-6 py-3 text-sm font-semibold text-white hover:bg-[#1c6662] transition-colors"
             >
               Retake the quiz
             </Link>
@@ -508,7 +508,7 @@ function ResultsContent({ linkIndex }: { linkIndex: ResultsLinkIndex }) {
                       <li key={link.href}>
                         <Link
                           href={link.href}
-                          className="text-sm font-medium text-[#38b1ab] underline underline-offset-4 transition-colors hover:text-[#2e9a94]"
+                          className="text-sm font-medium text-[#247f7a] underline underline-offset-4 transition-colors hover:text-[#1c6662]"
                         >
                           {link.title}
                         </Link>
@@ -531,7 +531,7 @@ function ResultsContent({ linkIndex }: { linkIndex: ResultsLinkIndex }) {
                 <Link
                   key={item.id}
                   href={`/quiz/?${answersQuery}&edit=${item.id}`}
-                  className="font-medium text-[#38b1ab] underline underline-offset-4 transition-colors hover:text-[#2e9a94]"
+                  className="font-medium text-[#247f7a] underline underline-offset-4 transition-colors hover:text-[#1c6662]"
                 >
                   {item.label}
                 </Link>

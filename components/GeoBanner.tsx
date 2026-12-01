@@ -35,7 +35,7 @@ export default function GeoBanner({ country }: GeoBannerProps) {
   const regionLabel = country === 'CA' ? 'Canada' : 'the US';
 
   return (
-    <div role="region" aria-label="Region suggestion" className="bg-[#38b1ab] text-white">
+    <div role="region" aria-label="Region suggestion" className="bg-[#247f7a] text-white">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-2.5 sm:px-8">
         <p className="text-sm leading-snug">
           Looks like you&rsquo;re browsing from {regionLabel}.{' '}
@@ -56,7 +56,7 @@ export default function GeoBanner({ country }: GeoBannerProps) {
             target="_blank"
             rel="noopener noreferrer"
             onClick={dismiss}
-            className="hidden rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-[#38b1ab] transition-colors hover:bg-white/90 sm:block"
+            className="hidden rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-[#247f7a] transition-colors hover:bg-white/90 sm:block"
           >
             Visit our US &amp; Canada site
           </a>

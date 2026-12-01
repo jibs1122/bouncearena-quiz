@@ -22,7 +22,7 @@ export default function RelatedComparisons({
           <Link
             key={link.href}
             href={link.href}
-            className="rounded-2xl border border-black/[0.08] px-4 py-3 transition-colors hover:border-[#38b1ab]/50"
+            className="rounded-2xl border border-black/[0.08] px-4 py-3 transition-colors hover:border-[#247f7a]/50"
           >
             <span className="block text-sm font-medium text-black">{link.label}</span>
           </Link>

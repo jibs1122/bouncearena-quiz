@@ -68,7 +68,7 @@ export default function SiteHeader({
                   key={id}
                   href={href}
                   className={`rounded-lg px-3 py-2 transition-colors ${
-                    active === id ? 'text-[#38b1ab]' : 'text-black/60 hover:text-black'
+                    active === id ? 'text-[#247f7a]' : 'text-black/60 hover:text-black'
                   }`}
                 >
                   {label}
@@ -115,7 +115,7 @@ export default function SiteHeader({
                 onClick={() => setMobileOpen(false)}
                 className={`block rounded-xl px-4 py-3 text-sm font-medium transition-colors ${
                   active === id
-                    ? 'bg-[#38b1ab]/8 text-[#38b1ab]'
+                    ? 'bg-[#247f7a]/8 text-[#247f7a]'
                     : 'text-black/65 hover:bg-black/[0.03] hover:text-black'
                 }`}
               >

@@ -178,7 +178,7 @@ export default async function PostPage(
 
       {/* Meta */}
       <div className="flex items-center gap-2 mb-4">
-        <span className="text-xs font-semibold text-[#38b1ab] uppercase tracking-wide">
+        <span className="text-xs font-semibold text-[#247f7a] uppercase tracking-wide">
           {CATEGORY_LABELS[post.category] ?? post.category}
         </span>
         {post.date && (
@@ -225,12 +225,12 @@ export default async function PostPage(
         prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-4
         prose-h3:text-xl prose-h3:mt-8 prose-h3:mb-3
         prose-p:text-black/75 prose-p:leading-relaxed prose-p:my-4
-        prose-a:text-[#38b1ab] prose-a:no-underline [&_a:hover]:underline
+        prose-a:text-[#247f7a] prose-a:no-underline [&_a:hover]:underline
         prose-strong:text-black prose-strong:font-semibold
         prose-ul:my-4 prose-li:text-black/75
         prose-img:rounded-xl prose-img:my-6
         prose-table:text-sm prose-th:bg-gray-50 prose-th:font-semibold
-        prose-blockquote:border-[#38b1ab] prose-blockquote:text-black/60">
+        prose-blockquote:border-[#247f7a] prose-blockquote:text-black/60">
         <MDXRemote
           source={body}
           components={{ YouTubeEmbed, ArticleQuizCta, MonthYear, a: SmartLink, table: MdxTable }}

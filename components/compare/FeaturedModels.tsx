@@ -119,7 +119,7 @@ function Card({
             href={href}
             target="_blank"
             rel={rel}
-            className="mt-4 inline-flex w-fit items-center gap-1 rounded-xl bg-[#38b1ab] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#2e9a94]"
+            className="mt-4 inline-flex w-fit items-center gap-1 rounded-xl bg-[#247f7a] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#1c6662]"
           >
             Check price →
           </a>

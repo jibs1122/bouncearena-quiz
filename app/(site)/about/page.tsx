@@ -11,7 +11,7 @@ export default function AboutPage() {
   return (
     <div className="mx-auto max-w-3xl px-5 sm:px-8 py-12">
       <h1 className="text-3xl font-bold text-black mb-8">About Us</h1>
-      <div className="prose prose-neutral max-w-none prose-p:text-black/75 prose-p:leading-relaxed prose-a:text-[#38b1ab] prose-headings:text-black">
+      <div className="prose prose-neutral max-w-none prose-p:text-black/75 prose-p:leading-relaxed prose-a:text-[#247f7a] prose-headings:text-black">
         <p>
           Bounce Arena compares the main trampoline brands sold in Australia (Vuly, Springfree,
           Jumpflex and more) on safety design, frame and mat warranties, build quality, replacement

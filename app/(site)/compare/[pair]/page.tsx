@@ -104,7 +104,7 @@ function Prose({ children }: { children: React.ReactNode }) {
         prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-4
         prose-h3:text-xl prose-h3:mt-8 prose-h3:mb-3
         prose-p:text-black/75 prose-p:leading-relaxed prose-p:my-4
-        prose-a:text-[#38b1ab] prose-a:no-underline [&_a:hover]:underline
+        prose-a:text-[#247f7a] prose-a:no-underline [&_a:hover]:underline
         prose-strong:text-black prose-strong:font-semibold
         prose-ul:my-4 prose-li:text-black/75"
     >
@@ -319,7 +319,7 @@ export default async function ComparePairPage({ params }: { params: Promise<{ pa
         </nav>
 
         <div className="mb-4 flex flex-wrap items-center gap-2">
-          <span className="text-xs font-semibold uppercase tracking-wide text-[#38b1ab]">Comparison</span>
+          <span className="text-xs font-semibold uppercase tracking-wide text-[#247f7a]">Comparison</span>
           {page.date && (
             <>
               <span className="text-black/20">·</span>
@@ -399,7 +399,7 @@ export default async function ComparePairPage({ params }: { params: Promise<{ pa
 
         <p className="mt-10 text-xs text-black/35">
           Specifications come from our{' '}
-          <Link href="/models/" className="text-[#38b1ab] hover:underline">
+          <Link href="/models/" className="text-[#247f7a] hover:underline">
             Australian trampoline comparison data
           </Link>
           , sourced from manufacturer listings. Brands compared: {brands.join(' and ')}.

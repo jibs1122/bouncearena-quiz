@@ -48,10 +48,10 @@ export function CopyCodeButton({
       type="button"
       onClick={() => onCopy(code)}
       aria-label={active ? `${code} copied` : `Copy promo code ${code}`}
-      className={`min-h-9 w-full rounded-lg border px-3 py-2 font-mono text-xs font-bold tracking-[0.08em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38b1ab] focus-visible:ring-offset-2 ${
+      className={`min-h-9 w-full rounded-lg border px-3 py-2 font-mono text-xs font-bold tracking-[0.08em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#247f7a] focus-visible:ring-offset-2 ${
         active
-          ? 'border-[#38b1ab] bg-[#38b1ab] text-white'
-          : 'border-black/10 bg-black/[0.03] text-black/75 hover:border-[#38b1ab]/45 hover:bg-[#38b1ab]/[0.06] hover:text-[#278984]'
+          ? 'border-[#247f7a] bg-[#247f7a] text-white'
+          : 'border-black/10 bg-black/[0.03] text-black/75 hover:border-[#247f7a]/45 hover:bg-[#247f7a]/[0.06] hover:text-[#278984]'
       }`}
     >
       <span className="block text-center">{active ? 'Copied' : code}</span>
@@ -85,7 +85,7 @@ export function ShopLink({
     return (
       <a
         {...shared}
-        className="shrink-0 rounded py-1 text-xs font-bold text-[#38b1ab] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38b1ab]"
+        className="shrink-0 rounded py-1 text-xs font-bold text-[#247f7a] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#247f7a]"
       >
         Shop →
       </a>
@@ -95,7 +95,7 @@ export function ShopLink({
   return (
     <a
       {...shared}
-      className="inline-flex min-h-9 w-full items-center justify-center rounded-lg bg-[#38b1ab] px-3.5 py-2 text-xs font-bold text-white transition-colors hover:bg-[#2e9a94] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38b1ab] focus-visible:ring-offset-2"
+      className="inline-flex min-h-9 w-full items-center justify-center rounded-lg bg-[#247f7a] px-3.5 py-2 text-xs font-bold text-white transition-colors hover:bg-[#1c6662] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#247f7a] focus-visible:ring-offset-2"
     >
       Shop {brand}
     </a>
@@ -177,7 +177,7 @@ export default function PromoBell() {
               type="button"
               aria-label="Close promo codes"
               onClick={() => setDesktopClosed(true)}
-              className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full text-black/50 transition-colors hover:bg-black/5 hover:text-black/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38b1ab]"
+              className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full text-black/50 transition-colors hover:bg-black/5 hover:text-black/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#247f7a]"
             >
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
                 <path d="M6 6l12 12" />
@@ -201,7 +201,7 @@ export default function PromoBell() {
                 type="button"
                 aria-label="Close promo codes"
                 onClick={() => setMobileClosed(true)}
-                className="-mr-1.5 flex h-6 w-6 items-center justify-center rounded-full text-black/50 transition-colors hover:bg-black/5 hover:text-black/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38b1ab]"
+                className="-mr-1.5 flex h-6 w-6 items-center justify-center rounded-full text-black/50 transition-colors hover:bg-black/5 hover:text-black/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#247f7a]"
               >
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
                   <path d="M6 6l12 12" />

@@ -434,7 +434,7 @@ export default async function AdminPage() {
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {questions.map((question, index) => (
               <div key={question.id} className="rounded-2xl border border-black/[0.07] bg-black/[0.02] p-5">
-                <div className="text-xs font-semibold uppercase tracking-wider text-[#38b1ab] mb-2">
+                <div className="text-xs font-semibold uppercase tracking-wider text-[#247f7a] mb-2">
                   Step {index + 1}
                 </div>
                 <h3 className="font-semibold text-sm leading-snug mb-3">{question.title}</h3>
@@ -466,7 +466,7 @@ export default async function AdminPage() {
                 <li>Standards: required + meets = <strong className="text-black">+20</strong>, required + fails = <strong className="text-black">-100</strong> (hard exclusion).</li>
                 <li>Ties break on the model&apos;s merit ratings (bounce + durability + value + warranty), then price.</li>
                 <li>Low-signal answers return a diverse top 3 instead of defaulting to the cheapest models.</li>
-                <li className="text-[#38b1ab]">Vuly tiebreak: only on an exact dead heat with the top non-Vuly score, Vuly is promoted to #1.</li>
+                <li className="text-[#247f7a]">Vuly tiebreak: only on an exact dead heat with the top non-Vuly score, Vuly is promoted to #1.</li>
               </ul>
             </div>
 

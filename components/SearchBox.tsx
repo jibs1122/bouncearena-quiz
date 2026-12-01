@@ -115,7 +115,7 @@ export default function SearchBox({ items, mobile = false, onNavigate }: SearchB
     <div ref={rootRef} className={`relative ${mobile ? 'w-full' : 'w-full max-w-md'}`}>
       <form onSubmit={onSubmit} role="search" aria-label="Site search">
         <div
-          className={`flex items-center gap-2 rounded-2xl border border-black/10 bg-[#f7f8f8] pl-3 pr-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.7)] transition-colors focus-within:border-[#38b1ab]/45 focus-within:bg-white ${mobile ? 'h-12' : 'h-11'}`}
+          className={`flex items-center gap-2 rounded-2xl border border-black/10 bg-[#f7f8f8] pl-3 pr-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.7)] transition-colors focus-within:border-[#247f7a]/45 focus-within:bg-white ${mobile ? 'h-12' : 'h-11'}`}
         >
           <svg
             width="18"
@@ -153,7 +153,7 @@ export default function SearchBox({ items, mobile = false, onNavigate }: SearchB
           <button
             type="submit"
             aria-label="Search"
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#38b1ab] text-white transition-colors hover:bg-[#2e9a94] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#38b1ab]"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#247f7a] text-white transition-colors hover:bg-[#1c6662] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#247f7a]"
           >
             <svg
               width="16"
@@ -204,13 +204,13 @@ export default function SearchBox({ items, mobile = false, onNavigate }: SearchB
                   }}
                   className={`block border-l-2 px-4 py-2.5 transition-colors ${
                     activeIndex === index
-                      ? 'border-[#38b1ab] bg-[#38b1ab]/[0.07]'
-                      : 'border-transparent hover:bg-[#38b1ab]/[0.04]'
+                      ? 'border-[#247f7a] bg-[#247f7a]/[0.07]'
+                      : 'border-transparent hover:bg-[#247f7a]/[0.04]'
                   }`}
                 >
                   <div className="flex items-baseline justify-between gap-3">
                     <div className="truncate text-sm font-semibold text-black">{item.title}</div>
-                    <div className="shrink-0 text-[10px] font-semibold uppercase tracking-[0.13em] text-[#38b1ab]">
+                    <div className="shrink-0 text-[10px] font-semibold uppercase tracking-[0.13em] text-[#247f7a]">
                       {getSearchKindLabel(item.kind)}
                     </div>
                   </div>
@@ -230,7 +230,7 @@ export default function SearchBox({ items, mobile = false, onNavigate }: SearchB
                       setOpen(false);
                       onNavigate?.();
                     }}
-                    className="text-sm font-medium text-[#38b1ab] transition-colors hover:text-[#2e9a94]"
+                    className="text-sm font-medium text-[#247f7a] transition-colors hover:text-[#1c6662]"
                   >
                     See all results for “{trimmedQuery}” →
                   </Link>
@@ -246,7 +246,7 @@ export default function SearchBox({ items, mobile = false, onNavigate }: SearchB
                   setOpen(false);
                   onNavigate?.();
                 }}
-                className="mt-2 inline-block text-sm font-medium text-[#38b1ab] hover:text-[#2e9a94]"
+                className="mt-2 inline-block text-sm font-medium text-[#247f7a] hover:text-[#1c6662]"
               >
                 Search the full site for “{trimmedQuery}” →
               </Link>

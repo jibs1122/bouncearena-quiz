@@ -17,7 +17,7 @@ export default function ProtectedEmail() {
     return (
       <a
         href={`mailto:${address}`}
-        className="font-medium text-[#38b1ab] hover:underline"
+        className="font-medium text-[#247f7a] hover:underline"
       >
         {address}
       </a>
@@ -28,7 +28,7 @@ export default function ProtectedEmail() {
     <button
       type="button"
       onClick={() => setAddress(decodeAddress())}
-      className="font-medium text-[#38b1ab] underline-offset-2 hover:underline"
+      className="font-medium text-[#247f7a] underline-offset-2 hover:underline"
       aria-label="Show the Bounce Arena email address"
     >
       Show email address

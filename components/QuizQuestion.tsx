@@ -59,11 +59,11 @@ function linkRel(href: string): string {
 
 function optionClass(active: boolean, confirming: boolean, dimmed: boolean, extra: string) {
   return [
-    'rounded-2xl border-2 transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#38b1ab] focus-visible:ring-offset-2',
+    'rounded-2xl border-2 transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#247f7a] focus-visible:ring-offset-2',
     extra,
     active
-      ? 'border-[#38b1ab] bg-[#38b1ab]/[0.07] shadow-sm'
-      : 'border-black/[0.09] bg-white hover:border-[#38b1ab]/40 hover:bg-black/[0.015]',
+      ? 'border-[#247f7a] bg-[#247f7a]/[0.07] shadow-sm'
+      : 'border-black/[0.09] bg-white hover:border-[#247f7a]/40 hover:bg-black/[0.015]',
     confirming ? 'option-confirming' : '',
     dimmed ? 'opacity-40 cursor-default' : 'cursor-pointer',
   ]
@@ -155,11 +155,11 @@ export default function QuizQuestion({ question, selected, onAnswer, onSkip }: Q
                       </div>
                     )}
                     <div className="flex flex-col gap-0.5 px-4 py-3">
-                      <div className={`text-base font-semibold leading-snug ${active ? 'text-[#38b1ab]' : 'text-black'}`}>
+                      <div className={`text-base font-semibold leading-snug ${active ? 'text-[#247f7a]' : 'text-black'}`}>
                         {option.label}
                       </div>
                       {option.description && (
-                        <div className={`text-sm leading-snug ${active ? 'text-[#38b1ab]/80' : 'text-black/55'}`}>
+                        <div className={`text-sm leading-snug ${active ? 'text-[#247f7a]/80' : 'text-black/55'}`}>
                           {option.description}
                         </div>
                       )}
@@ -169,17 +169,17 @@ export default function QuizQuestion({ question, selected, onAnswer, onSkip }: Q
                   <div className="flex items-center gap-3">
                     <span
                       className={`flex h-[18px] w-[18px] flex-shrink-0 items-center justify-center rounded-full border-2 transition-colors ${
-                        active ? 'border-[#38b1ab]' : 'border-black/25'
+                        active ? 'border-[#247f7a]' : 'border-black/25'
                       }`}
                     >
-                      {active && <span className="h-2 w-2 rounded-full bg-[#38b1ab]" />}
+                      {active && <span className="h-2 w-2 rounded-full bg-[#247f7a]" />}
                     </span>
                     <div>
-                      <div className={`text-base font-semibold leading-snug ${active ? 'text-[#38b1ab]' : 'text-black'}`}>
+                      <div className={`text-base font-semibold leading-snug ${active ? 'text-[#247f7a]' : 'text-black'}`}>
                         {option.label}
                       </div>
                       {option.description && (
-                        <div className={`text-sm leading-snug ${active ? 'text-[#38b1ab]/80' : 'text-black/60'}`}>
+                        <div className={`text-sm leading-snug ${active ? 'text-[#247f7a]/80' : 'text-black/60'}`}>
                           {option.description}
                         </div>
                       )}
@@ -211,7 +211,7 @@ export default function QuizQuestion({ question, selected, onAnswer, onSkip }: Q
                       disabled={isPending}
                       className={optionClass(active, confirming, false, 'px-4 py-3 text-center')}
                     >
-                      <span className={`text-base font-semibold ${active ? 'text-[#38b1ab]' : 'text-black'}`}>
+                      <span className={`text-base font-semibold ${active ? 'text-[#247f7a]' : 'text-black'}`}>
                         {option.label}
                       </span>
                     </button>
@@ -235,7 +235,7 @@ export default function QuizQuestion({ question, selected, onAnswer, onSkip }: Q
                 target="_blank"
                 rel={linkRel(link.href)}
                 data-track-location={`quiz_guide_${question.id}`}
-                className="font-medium text-[#38b1ab] underline underline-offset-4 transition-colors hover:text-[#2e9a94]"
+                className="font-medium text-[#247f7a] underline underline-offset-4 transition-colors hover:text-[#1c6662]"
               >
                 {link.text}
               </a>

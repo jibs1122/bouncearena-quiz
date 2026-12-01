@@ -24,7 +24,7 @@ export default async function SearchPage({ searchParams }: PageProps<'/search'>)
   return (
     <section className="mx-auto w-full max-w-4xl px-5 py-10 sm:px-8">
       <div className="mb-7">
-        <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#38b1ab]">
+        <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#247f7a]">
           Search
         </p>
         <h1 className="mt-2 text-3xl font-bold tracking-tight text-black sm:text-4xl">
@@ -37,7 +37,7 @@ export default async function SearchPage({ searchParams }: PageProps<'/search'>)
 
       <form action="/search/" role="search" className="mb-8">
         <label htmlFor="site-search-page" className="sr-only">Search Bounce Arena</label>
-        <div className="flex items-center gap-2 rounded-2xl border border-black/10 bg-white p-1.5 pl-4 shadow-sm focus-within:border-[#38b1ab]/50 focus-within:ring-4 focus-within:ring-[#38b1ab]/[0.08]">
+        <div className="flex items-center gap-2 rounded-2xl border border-black/10 bg-white p-1.5 pl-4 shadow-sm focus-within:border-[#247f7a]/50 focus-within:ring-4 focus-within:ring-[#247f7a]/[0.08]">
           <svg
             width="20"
             height="20"
@@ -62,7 +62,7 @@ export default async function SearchPage({ searchParams }: PageProps<'/search'>)
           />
           <button
             type="submit"
-            className="h-11 shrink-0 rounded-xl bg-[#38b1ab] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#2e9a94] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#38b1ab]"
+            className="h-11 shrink-0 rounded-xl bg-[#247f7a] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#1c6662] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#247f7a]"
           >
             Search
           </button>
@@ -80,7 +80,7 @@ export default async function SearchPage({ searchParams }: PageProps<'/search'>)
               <Link
                 key={term}
                 href={`/search/?q=${encodeURIComponent(term)}`}
-                className="rounded-full border border-[#38b1ab]/25 bg-white px-3 py-1.5 text-sm font-medium text-[#38b1ab] transition-colors hover:bg-[#38b1ab]/[0.06]"
+                className="rounded-full border border-[#247f7a]/25 bg-white px-3 py-1.5 text-sm font-medium text-[#247f7a] transition-colors hover:bg-[#247f7a]/[0.06]"
               >
                 {term}
               </Link>
@@ -107,14 +107,14 @@ export default async function SearchPage({ searchParams }: PageProps<'/search'>)
               <Link
                 key={item.id}
                 href={item.href}
-                className="group rounded-2xl border border-black/8 bg-white p-5 transition-all hover:-translate-y-0.5 hover:border-[#38b1ab]/35 hover:shadow-[0_12px_30px_rgba(0,0,0,0.05)]"
+                className="group rounded-2xl border border-black/8 bg-white p-5 transition-all hover:-translate-y-0.5 hover:border-[#247f7a]/35 hover:shadow-[0_12px_30px_rgba(0,0,0,0.05)]"
               >
                 <div className="flex items-start justify-between gap-4">
                   <div className="min-w-0">
-                    <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#38b1ab]">
+                    <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#247f7a]">
                       {getSearchKindLabel(item.kind)}
                     </div>
-                    <h3 className="mt-1 text-lg font-bold leading-tight text-black group-hover:text-[#2e9a94]">
+                    <h3 className="mt-1 text-lg font-bold leading-tight text-black group-hover:text-[#1c6662]">
                       {item.title}
                     </h3>
                     {item.description && (
@@ -123,7 +123,7 @@ export default async function SearchPage({ searchParams }: PageProps<'/search'>)
                       </p>
                     )}
                   </div>
-                  <span className="mt-1 shrink-0 text-lg text-black/20 transition-transform group-hover:translate-x-0.5 group-hover:text-[#38b1ab]" aria-hidden="true">
+                  <span className="mt-1 shrink-0 text-lg text-black/20 transition-transform group-hover:translate-x-0.5 group-hover:text-[#247f7a]" aria-hidden="true">
                     →
                   </span>
                 </div>

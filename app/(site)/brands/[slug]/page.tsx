@@ -208,7 +208,7 @@ function ShopLink({ row }: { row: Trampoline }) {
       href={href}
       target="_blank"
       rel={outboundRel(isAffiliateRow(row))}
-      className="whitespace-nowrap text-[#38b1ab] hover:underline"
+      className="whitespace-nowrap text-[#247f7a] hover:underline"
     >
       Check price →
     </a>
@@ -224,7 +224,7 @@ function ModelNameCell({ row }: { row: Trampoline }) {
       href={href}
       target="_blank"
       rel={outboundRel(isAffiliateRow(row))}
-      className="text-[#38b1ab] hover:underline"
+      className="text-[#247f7a] hover:underline"
     >
       {row.model}
     </a>
@@ -242,7 +242,7 @@ function FeaturedModelCard({ group, priority }: { group: GroupedTrampoline; prio
       .sort((a, b) => (b.priceAud ?? 0) - (a.priceAud ?? 0))[0] ?? null;
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl border border-black/[0.08] bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#38b1ab]/30 hover:shadow-[0_18px_45px_rgba(0,0,0,0.08)]">
+    <article className="group flex flex-col overflow-hidden rounded-2xl border border-black/[0.08] bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#247f7a]/30 hover:shadow-[0_18px_45px_rgba(0,0,0,0.08)]">
       <div className="relative flex aspect-[4/3] items-center justify-center border-b border-black/[0.06] bg-gray-50">
         <ModelImage
           brand={group.brand}
@@ -279,7 +279,7 @@ function FeaturedModelCard({ group, priority }: { group: GroupedTrampoline; prio
             href={productUrl(linkRow, true) ?? undefined}
             target="_blank"
             rel={outboundRel(isAffiliateRow(linkRow))}
-            className="mt-4 inline-flex w-fit items-center gap-1 rounded-xl bg-[#38b1ab] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#2e9a94]"
+            className="mt-4 inline-flex w-fit items-center gap-1 rounded-xl bg-[#247f7a] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#1c6662]"
           >
             Check price →
           </a>
@@ -504,7 +504,7 @@ export default async function BrandPage({ params }: Props) {
       <div className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <div className="mb-3 flex flex-wrap items-center gap-2">
-            <span className="text-xs font-semibold uppercase tracking-wide text-[#38b1ab]">Brand guide</span>
+            <span className="text-xs font-semibold uppercase tracking-wide text-[#247f7a]">Brand guide</span>
             {price && <span className="rounded-full bg-black/[0.04] px-2.5 py-1 text-xs font-medium text-black/55">{price}</span>}
           </div>
           <h1 className="max-w-3xl text-3xl font-bold leading-tight text-black sm:text-4xl">{title}</h1>
@@ -532,19 +532,19 @@ export default async function BrandPage({ params }: Props) {
 
       <ul className="mb-10 flex flex-wrap gap-x-6 gap-y-2 border-y border-black/[0.08] py-3 text-sm text-black/60">
         <li className="flex items-center gap-2">
-          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#38b1ab]" aria-hidden="true" />
+          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#247f7a]" aria-hidden="true" />
           <span><strong className="font-semibold text-black">{groups.length}</strong> {groups.length === 1 ? 'model' : 'models'}</span>
         </li>
         <li className="flex items-center gap-2">
-          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#38b1ab]" aria-hidden="true" />
+          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#247f7a]" aria-hidden="true" />
           <span><strong className="font-semibold text-black">{rows.length}</strong> listed {rows.length === 1 ? 'size' : 'sizes'}</span>
         </li>
         <li className="flex items-center gap-2">
-          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#38b1ab]" aria-hidden="true" />
+          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#247f7a]" aria-hidden="true" />
           <span>{springRange}</span>
         </li>
         <li className="flex items-center gap-2">
-          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#38b1ab]" aria-hidden="true" />
+          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#247f7a]" aria-hidden="true" />
           <span>
             {certifiedModelCount > 0 ? (
               <>

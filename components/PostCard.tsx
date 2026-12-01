@@ -25,7 +25,7 @@ export default function PostCard({ post }: { post: PostMeta }) {
             className="object-cover group-hover:scale-[1.02] transition-transform duration-300"
           />
         ) : (
-          <div className="absolute inset-0 bg-gradient-to-br from-[#38b1ab]/10 to-[#38b1ab]/20 flex items-center justify-center">
+          <div className="absolute inset-0 bg-gradient-to-br from-[#247f7a]/10 to-[#247f7a]/20 flex items-center justify-center">
             <span className="text-4xl">🏀</span>
           </div>
         )}
@@ -33,7 +33,7 @@ export default function PostCard({ post }: { post: PostMeta }) {
 
       <div className="flex flex-col flex-1 p-5">
         <div className="flex items-center gap-2 mb-2">
-          <span className="text-xs font-medium text-[#38b1ab] uppercase tracking-wide">
+          <span className="text-xs font-medium text-[#247f7a] uppercase tracking-wide">
             {CATEGORY_LABELS[post.category] ?? post.category}
           </span>
           {post.date && (
@@ -44,7 +44,7 @@ export default function PostCard({ post }: { post: PostMeta }) {
           )}
         </div>
 
-        <h3 className="font-semibold text-black leading-snug mb-2 group-hover:text-[#38b1ab] transition-colors line-clamp-2">
+        <h3 className="font-semibold text-black leading-snug mb-2 group-hover:text-[#247f7a] transition-colors line-clamp-2">
           {post.title}
         </h3>
 

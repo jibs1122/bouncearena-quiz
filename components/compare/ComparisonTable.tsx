@@ -228,8 +228,8 @@ export default function ComparisonTable({
             Trampoline specification comparison for {sideA.label} and {sideB.label}
           </caption>
           <thead>
-            <tr className="bg-[#38b1ab] text-white">
-              <th scope="col" className="sticky left-0 z-30 w-[170px] min-w-[170px] border-r border-[#2e9a94] bg-[#38b1ab] px-4 py-3 text-left font-semibold">
+            <tr className="bg-[#247f7a] text-white">
+              <th scope="col" className="sticky left-0 z-30 w-[170px] min-w-[170px] border-r border-[#1c6662] bg-[#247f7a] px-4 py-3 text-left font-semibold">
                 Specification
               </th>
               {groups.map((group) => (
@@ -294,7 +294,7 @@ export default function ComparisonTable({
       {hiddenTotal > 0 && (
         <p className="text-xs text-black/40">
           Showing the {groups.length} closest models.{' '}
-          <Link href="/models/" className="text-[#38b1ab] hover:underline">
+          <Link href="/models/" className="text-[#247f7a] hover:underline">
             See all {hiddenTotal} other sizes in the full comparison table →
           </Link>
         </p>

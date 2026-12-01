@@ -62,7 +62,7 @@ export default function BrandLogoAvatar({
           unoptimized={logo.src.endsWith('.svg')}
         />
       ) : (
-        <span className="font-bold text-[#38b1ab]" style={{ fontSize: Math.max(18, height * 0.38) }}>
+        <span className="font-bold text-[#247f7a]" style={{ fontSize: Math.max(18, height * 0.38) }}>
           {initials}
         </span>
       )}

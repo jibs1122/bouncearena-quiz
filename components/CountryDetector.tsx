@@ -39,7 +39,7 @@ export default function CountryDetector({ country, onCountryChange }: CountryDet
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="font-medium text-[#38b1ab] underline underline-offset-4 hover:text-[#2e9a94] transition-colors"
+            className="font-medium text-[#247f7a] underline underline-offset-4 hover:text-[#1c6662] transition-colors"
           >
             Not right? Change country
           </button>
@@ -56,7 +56,7 @@ export default function CountryDetector({ country, onCountryChange }: CountryDet
                 className={[
                   'rounded-full px-3.5 py-1.5 font-medium transition-all',
                   isActive
-                    ? 'bg-[#38b1ab] text-white'
+                    ? 'bg-[#247f7a] text-white'
                     : 'bg-black/[0.05] text-black/60 hover:bg-black/[0.09] hover:text-black',
                 ].join(' ')}
               >
