@@ -95,7 +95,7 @@ export function buildQuestions(country: Country): Question[] {
           id: 'round',
           label: 'Round',
           description: 'Even bounce that tends to send jumpers back to the centre.',
-          imageSrc: '/images/geetramp/curve-12-ft.webp',
+          imageSrc: '/images/trampolines-direct/round.webp',
           imageAlt: 'Round trampoline',
         },
         {

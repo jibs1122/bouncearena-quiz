@@ -36,6 +36,8 @@ const nextConfig: NextConfig = {
           source: '/category/comparisons/page/:page(\\d+)',
           destination: '/compare/',
         },
+        // GeeTramp discontinued the Curve in December 2026.
+        { source: '/compare/geetramp-curve-vs-force', destination: '/brands/geetramp/' },
         { source: '/quiz-questions', destination: '/quiz/' },
         { source: '/quiz-questions-usa', destination: '/quiz/' },
         { source: '/australian-trampoline-brands/feed', destination: '/brands/' },

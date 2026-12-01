@@ -13,7 +13,7 @@ export const AFFILIATE_DISCLOSURE =
   'This page contains affiliate links and we may earn a commission on purchases.';
 
 export const PRICE_FOOTNOTE =
-  'Prices sourced from manufacturer websites and may change. “From” prices are model-family starting prices, not size-specific prices.';
+  'Prices are the regular prices listed on each brand\'s or retailer\'s website, not sale prices, and they change. Each price is for one size.';
 
 export const BRAND_COLORS: Record<string, string> = {
   Vuly: 'bg-[#f15a01]/10 text-[#c44900] border-[#f15a01]/30',
@@ -29,6 +29,7 @@ export const BRAND_COLORS: Record<string, string> = {
   BERG: 'bg-[#FFD500]/20 text-black/70 border-[#d4b200]/50',
   Plum: 'bg-[#7B2D82]/10 text-[#632468] border-[#7B2D82]/30',
   'Mr Trampoline': 'bg-[#2F6B3A]/10 text-[#28592f] border-[#2F6B3A]/30',
+  'Trampolines Direct': 'bg-[#38b1ab]/10 text-[#26807b] border-[#38b1ab]/40',
 };
 
 export const FALLBACK_BRAND_COLOR = 'bg-gray-50 text-gray-600 border-gray-200';
@@ -69,7 +70,7 @@ export function compareSizeLabel(t: Trampoline): string {
     }
   }
 
-  if (/^[SMLX]+$/i.test(t.size)) {
+  if (/^([SMLX]+|Junior)$/i.test(t.size)) {
     if (t.shape === 'Round' && t.overallDiamCm) {
       return `${formatFeet(t.overallDiamCm)} (${t.size})`;
     }

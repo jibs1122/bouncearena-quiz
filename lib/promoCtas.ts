@@ -35,11 +35,11 @@ const PROMOS: BrandPromo[] = [
   },
   {
     brand: 'GeeTramp',
-    appliesTo: ['GeeTramp', 'ACON', 'BERG', 'Plum', 'Mr Trampoline'],
+    appliesTo: ['GeeTramp', 'ACON', 'BERG', 'Plum', 'Mr Trampoline', 'Trampolines Direct'],
     retailer: 'Web and Warehouse',
     codes: ['BOUNCE'],
     description:
-      'Use code BOUNCE for a discount at Web and Warehouse, which stocks GeeTramp, ACON, BERG, Plum and Mr Trampoline.',
+      'Use code BOUNCE for a discount at Web and Warehouse, which stocks GeeTramp, ACON, BERG, Plum, Mr Trampoline and Trampolines Direct.',
     href: 'https://webandwarehouse.com.au/?tracking=6a9550e65374c',
     affiliate: true,
   },

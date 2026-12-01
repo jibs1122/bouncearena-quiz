@@ -155,6 +155,22 @@ function formatLifespanAffiliateUrl(url) {
   }
 }
 
+const WEB_AND_WAREHOUSE_TRACKING_ID = '6a9550e65374c';
+
+function formatWebAndWarehouseAffiliateUrl(url) {
+  if (!url) return null;
+
+  try {
+    const parsed = new URL(url);
+    if (!/^(?:www\.)?webandwarehouse\.com\.au$/i.test(parsed.hostname)) return url;
+
+    parsed.searchParams.set('tracking', WEB_AND_WAREHOUSE_TRACKING_ID);
+    return parsed.toString();
+  } catch {
+    return url;
+  }
+}
+
 function canonicalKey(brand, model, size) {
   return [brand, model, size].map((part) => part.trim().toLowerCase()).join('||');
 }
@@ -226,13 +242,14 @@ async function main() {
             ? formatVulyAffiliateUrl(rawSourceUrl)
             : brand === 'Lifespan Kids'
               ? formatLifespanAffiliateUrl(rawSourceUrl)
-              : rawSourceUrl;
+              : formatWebAndWarehouseAffiliateUrl(rawSourceUrl);
       const springSystem = readNullableString(entry.spring_system);
-      const auStdDetail =
+      const auStdDetail = (
         readNullableString(entry.au_standard_details) ??
         (readNullableString(entry.other_standards)?.toLowerCase().includes('as4989')
           ? readNullableString(entry.other_standards)
-          : null);
+          : null)
+      )?.replace(/\bAS\s?4989/gi, 'AS 4989') ?? null;
       const auStdStatus = readAuStandardStatus(
         entry.meets_australian_standard,
         entry.au_standard_details,

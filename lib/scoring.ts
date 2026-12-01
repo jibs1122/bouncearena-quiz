@@ -339,12 +339,12 @@ function rawScoreFor(trampoline: Trampoline, answers: QuizAnswers): number {
 
 /**
  * Sizes of one model are separate entries in the catalogue (GeeTramp Force 7×10
- * and 8×12, Jumpflex Hero 10ft and 12ft, Springfree Medium and Large Square). A result set shows each model once, in
+ * and 8×12, Jumpflex Hero 10ft and 12ft, Springfree Medium and Large Oval). A result set shows each model once, in
  * the size that fits the answers best.
  */
 export function modelKey(trampoline: Trampoline): string {
   const model = compareMatchers[trampoline.slug]?.model ?? trampoline.displayName;
-  // Springfree puts the size in the model name: Medium Square and Large Square
+  // Springfree puts the size in the model name: Medium Oval and Large Oval
   // are one design in two sizes.
   return `${trampoline.brand}|${model.replace(/^(Mini|Compact|Medium|Large|Jumbo)\s+/, '')}`;
 }

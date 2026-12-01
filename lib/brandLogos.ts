@@ -18,6 +18,7 @@ const BRAND_LOGOS: Record<string, BrandLogo> = {
   'oz trampolines': { src: '/brand-logos/oz-trampolines.svg', darkBackground: true },
   plum: { src: '/brand-logos/plum.svg' },
   springfree: { src: '/brand-logos/springfree.png', fullBleed: true },
+  'trampolines direct': { src: '/brand-logos/trampolines-direct.png' },
   vuly: { src: '/brand-logos/vuly.png', scale: 1.08 },
 };
 

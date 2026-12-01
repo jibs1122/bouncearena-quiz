@@ -42,6 +42,7 @@ export const revalidate = 86400;
 const SITE_URL = 'https://bouncearena.com.au';
 
 const GUIDE_LINKS: RelatedLink[] = [
+  { href: '/trampoline-weight-limits/', label: 'Trampoline weight limits in Australia' },
   { href: '/springless-vs-spring-trampolines/', label: 'Springless vs spring trampolines' },
   { href: '/trampoline-size/', label: 'Trampoline size guide' },
   { href: '/best-trampolines-australia-2025/', label: 'Best trampolines in Australia' },

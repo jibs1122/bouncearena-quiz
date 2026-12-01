@@ -24,6 +24,18 @@ type SpecRow = {
 };
 
 const DASH = '—';
+const NOT_PROVIDED = 'Not provided';
+
+export const WEIGHT_RATINGS_POST_HREF = '/trampoline-weight-limits/';
+
+// Copy for these strings comes from copydesk (weight-table-microcopy).
+const WEIGHT_QUALIFIER_MEETS = 'All sizes meet AS 4989:2015';
+const WEIGHT_QUALIFIER_CLAIM = 'Brand\'s own figure';
+const WEIGHT_QUALIFIER_MIXED = 'Some sizes meet AS 4989:2015';
+const WEIGHT_FOOTNOTE = 'Weight figures come from each brand. Only models listed as meeting AS 4989:2015, the voluntary Australian standard, have a per-jumper limit set by that standard\'s test, and combined weight limits are the brand\'s own because no standard tests them.';
+const WEIGHT_LINK_TEXT = 'What trampoline weight limits really mean';
+
+const WEIGHT_ROW_LABELS = new Set(['Max single jumper', 'Combined weight limit', 'Static weight rating']);
 
 function hasMeaningfulValue(value: ReactNode): boolean {
   return !(typeof value === 'string' && (value.trim() === '' || value.trim() === DASH));
@@ -51,6 +63,30 @@ function kgRange(values: Array<number | null>): string {
   const low = Math.min(...present);
   const high = Math.max(...present);
   return low === high ? `${low} kg` : `${low}-${high} kg`;
+}
+
+/**
+ * The per-jumper figure plus a line saying whether it was set under AS 4989:2015
+ * or is the brand's own figure. The same rule applies to every brand.
+ */
+function maxJumperValue(group: GroupedTrampoline): ReactNode {
+  const value = kgRange(group.variants.map((variant) => variant.maxWeightKg));
+  if (value === DASH) return DASH;
+
+  const meets = group.variants.filter((variant) => variant.auStdStatus === 'meets').length;
+  const qualifier =
+    meets === group.variants.length
+      ? WEIGHT_QUALIFIER_MEETS
+      : meets === 0
+        ? WEIGHT_QUALIFIER_CLAIM
+        : WEIGHT_QUALIFIER_MIXED;
+
+  return (
+    <>
+      {value}
+      <span className="mt-0.5 block text-[11px] leading-snug text-black/40">{qualifier}</span>
+    </>
+  );
 }
 
 function countRange(values: Array<number | null>): string {
@@ -155,7 +191,7 @@ const SPEC_ROWS: SpecRow[] = [
   { label: 'Overall footprint', getValue: footprintValue },
   { label: 'Jumping mat', getValue: matValue },
   { label: 'Total height', getValue: heightValue },
-  { label: 'Max single jumper', getValue: (g) => kgRange(g.variants.map((v) => v.maxWeightKg)) },
+  { label: 'Max single jumper', getValue: maxJumperValue },
   { label: 'Combined weight limit', getValue: (g) => kgRange(g.variants.map((v) => v.combinedWeightKg)) },
   { label: 'Static weight rating', getValue: (g) => kgRange(g.variants.map((v) => v.staticWeightKg)) },
   { label: 'Spring count', getValue: (g) => countRange(g.variants.map((v) => v.springCount)) },
@@ -198,11 +234,17 @@ export default function ComparisonTable({
   if (groups.length === 0) return null;
 
   const annotated = SPEC_ROWS.map((row) => {
-    const values = groups.map((group) => row.getValue(group));
+    const raw = groups.map((group) => row.getValue(group));
+    const hasData = raw.some(hasMeaningfulValue);
+    // A weight figure one brand publishes and another doesn't reads "Not provided", not a dash.
+    const values =
+      hasData && WEIGHT_ROW_LABELS.has(row.label)
+        ? raw.map((value) => (hasMeaningfulValue(value) ? value : NOT_PROVIDED))
+        : raw;
     return {
       row,
       values,
-      hasData: values.some(hasMeaningfulValue),
+      hasData,
       allSame: new Set(values.map(nodeText)).size === 1,
     };
   });
@@ -216,6 +258,9 @@ export default function ComparisonTable({
   if (diffRows.length === 0 && sharedRows.length === 0) return null;
 
   const hiddenTotal = a.hidden + b.hidden;
+  const hasWeightRating = annotated.some(
+    ({ row, hasData }) => hasData && WEIGHT_ROW_LABELS.has(row.label),
+  );
   const hasStaticWeightRating = groups.some((group) =>
     group.variants.some((variant) => variant.staticWeightKg !== null),
   );
@@ -295,12 +340,20 @@ export default function ComparisonTable({
         <p className="text-xs text-black/40">
           Showing the {groups.length} closest models.{' '}
           <Link href="/models/" className="text-[#247f7a] hover:underline">
-            See all {hiddenTotal} other sizes in the full comparison table →
+            See {hiddenTotal === 1 ? 'the 1 other size' : `all ${hiddenTotal} other sizes`} in the full comparison table →
           </Link>
         </p>
       )}
 
       <p className="text-xs text-black/35">{PRICE_FOOTNOTE}</p>
+      {hasWeightRating && (
+        <p className="text-xs text-black/35">
+          {WEIGHT_FOOTNOTE}{' '}
+          <Link href={WEIGHT_RATINGS_POST_HREF} className="text-[#247f7a] hover:underline">
+            {WEIGHT_LINK_TEXT}
+          </Link>
+        </p>
+      )}
       {hasStaticWeightRating && (
         <p className="text-xs text-black/35">
           Static weight ratings are test loads, not combined-user weight limits.

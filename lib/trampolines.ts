@@ -82,7 +82,7 @@ const baseTrampolines: QuizTrampolineSeed[] = [
     isVuly: true,
     fitsYard: { small: true, medium: true, large: true, longNarrow: false },
     bestFor: 'Families wanting the Pro version of Vuly\'s springless Thunder.',
-    metricScores: { bounce: 8, durability: 10, value: 4, warranty: 9 },
+    metricScores: { bounce: 8, durability: 10, value: 4, warranty: 8 },
     matchReasons: {
       springless: 'Springless leaf-spring system, with no exposed metal coil springs on the frame',
       safetyEssential: 'Curved poles angle away from jumpers, springs sit outside the net and the frame sits away from the jump zone',
@@ -91,8 +91,8 @@ const baseTrampolines: QuizTrampolineSeed[] = [
       smallYard: 'Available in 10ft, which fits a smaller backyard (allow 1m clearance on all sides)',
       mediumYard: 'Available in 12ft, which suits a medium-sized backyard',
       largeYard: 'Available up to 14ft for a large backyard',
-      durability: '10-year frame warranty, the longest Vuly offers',
-      warranty: 'Backed by Vuly\'s 10-year frame warranty',
+      durability: '8-year frame warranty, as long as any Vuly trampoline offers',
+      warranty: '8-year frame, 4-year mat and 1-year net warranty',
     },
   },
 
@@ -112,7 +112,7 @@ const baseTrampolines: QuizTrampolineSeed[] = [
     isVuly: true,
     fitsYard: { small: true, medium: true, large: true, longNarrow: false },
     bestFor: 'Families wanting a springless Vuly at a lower entry price than the Pro.',
-    metricScores: { bounce: 8, durability: 8, value: 6, warranty: 9 },
+    metricScores: { bounce: 8, durability: 8, value: 6, warranty: 8 },
     matchReasons: {
       springless: 'Springless leaf-spring system, with no exposed metal coil springs',
       safetyEssential: 'Curved poles and a springless design remove exposed springs and hard pole edges',
@@ -120,9 +120,9 @@ const baseTrampolines: QuizTrampolineSeed[] = [
       meetsStandards: 'Meets Australian AS 4989:2015 safety standard',
       smallYard: 'Available in 10ft, which fits smaller backyards',
       mediumYard: 'Available in 12ft, which suits a medium-sized backyard',
-      largeYard: 'Available up to 14ft for your large backyard',
-      durability: '10-year frame warranty on the Thunder 2',
-      warranty: '10-year frame warranty from Vuly',
+      largeYard: 'Comes in XXL, 529 cm across, for a large backyard',
+      durability: 'Leaf-spring round with an 8-year frame warranty',
+      warranty: 'Comes with an 8-year frame warranty',
     },
   },
 
@@ -142,7 +142,7 @@ const baseTrampolines: QuizTrampolineSeed[] = [
     isVuly: true,
     fitsYard: { small: true, medium: true, large: true, longNarrow: false },
     bestFor: 'Buyers who want the Pro version of Vuly\'s coil-spring Ultra.',
-    metricScores: { bounce: 8, durability: 8, value: 7, warranty: 8 },
+    metricScores: { bounce: 8, durability: 8, value: 7, warranty: 7 },
     matchReasons: {
       traditional: 'Traditional coil-spring system with a familiar bounce',
       safetyEssential: 'Curved safety poles and an enclosed jump area',
@@ -152,7 +152,7 @@ const baseTrampolines: QuizTrampolineSeed[] = [
       mediumYard: 'Available in 12ft, which suits a medium-sized backyard',
       largeYard: 'Available up to 14ft for your large backyard',
       valueForMoney: 'Mid-range price for the Pro version of the Ultra',
-      warranty: '10-year frame warranty from Vuly',
+      warranty: '8-year frame warranty, as long as any Vuly frame warranty',
     },
   },
 
@@ -172,7 +172,7 @@ const baseTrampolines: QuizTrampolineSeed[] = [
     isVuly: true,
     fitsYard: { small: true, medium: true, large: true, longNarrow: false },
     bestFor: 'Families after a mid-range Vuly spring model with broad appeal.',
-    metricScores: { bounce: 8, durability: 7, value: 8, warranty: 8 },
+    metricScores: { bounce: 8, durability: 7, value: 8, warranty: 7 },
     matchReasons: {
       traditional: 'Traditional coil-spring system with a familiar bounce',
       safetyNiceToHave: 'Full enclosure net around the jump area',
@@ -201,14 +201,14 @@ const baseTrampolines: QuizTrampolineSeed[] = [
     isVuly: true,
     fitsYard: { small: true, medium: true, large: true, longNarrow: false },
     bestFor: 'Budget-conscious families who want Vuly\'s entry-level model.',
-    metricScores: { bounce: 8, durability: 7, value: 9, warranty: 7 },
+    metricScores: { bounce: 8, durability: 7, value: 9, warranty: 6 },
     matchReasons: {
       traditional: 'Traditional spring system with a familiar bounce',
       meetsStandards: 'Meets Australian AS 4989:2015 safety standard',
       smallYard: 'The Medium size has a 340cm overall diameter',
       mediumYard: 'Available in Medium (340cm overall) or Large (386cm overall)',
       largeYard: 'The Large size has a 386cm overall diameter',
-      valueForMoney: 'Vuly\'s lowest-priced trampoline',
+      valueForMoney: 'Vuly\'s cheapest full-size trampoline, under $500 for the M',
       warranty: 'Backed by Vuly\'s warranty',
     },
   },
@@ -447,36 +447,6 @@ const baseTrampolines: QuizTrampolineSeed[] = [
   },
 
   {
-    id: 'springfree-medium-square',
-    displayName: 'Medium Square',
-    brand: 'Springfree',
-    springType: 'springless',
-    shape: 'square',
-    advancedSafety: true,
-    meetsUSStandards: true,
-    availableIn: ['AU'],
-    sizes: [9],
-    displaySize: '2.7m × 2.7m',
-    image: '/images/springfree/medium-square.jpg',
-    slug: 'springfree-medium-square',
-    isVuly: false,
-    fitsYard: { small: true, medium: true, large: false, longNarrow: false },
-    bestFor: 'Medium yards wanting a square springless jump area.',
-    metricScores: { bounce: 8, durability: 10, value: 5, warranty: 10 },
-    matchReasons: {
-      springless: 'Composite rod system with no exposed springs',
-      safetyEssential: 'Composite rods, SoftEdge mat and a frame hidden below the mat',
-      safetyNiceToHave: 'Springfree\'s composite rod system replaces metal springs',
-      meetsStandards: 'Meets Australian AS 4989:2015 safety standard',
-      shapeRectangle: 'Square 2.7m × 2.7m mat: a straight-edged jump area in a springless design',
-      smallYard: '2.7m × 2.7m square, which fits small to medium backyards',
-      mediumYard: '2.7m × 2.7m square, with usable corners for medium backyards',
-      durability: '10-year warranty on the frame, mat, net and rods',
-      warranty: 'Springfree covers all components for 10 years',
-    },
-  },
-
-  {
     id: 'springfree-large-square',
     displayName: 'Large Square',
     brand: 'Springfree',
@@ -491,7 +461,7 @@ const baseTrampolines: QuizTrampolineSeed[] = [
     slug: 'springfree-large-square',
     isVuly: false,
     fitsYard: { small: false, medium: true, large: true, longNarrow: false },
-    bestFor: 'Larger backyards wanting the largest Springfree square.',
+    bestFor: 'Best for families who want a square, 3.4 m on each side.',
     metricScores: { bounce: 8, durability: 10, value: 4, warranty: 10 },
     matchReasons: {
       springless: 'Composite rod system with no exposed springs',
@@ -932,8 +902,8 @@ const baseTrampolines: QuizTrampolineSeed[] = [
     matchReasons: {
       traditional: 'Traditional spring setup with a familiar bounce',
       meetsStandards: 'Meets Australian AS 4989:2015 standard',
-      smallYard: '8ft, one of the smallest sizes sold, for tight spaces',
-      valueForMoney: 'Most affordable way to get an AU-standards-compliant trampoline into a small yard',
+      smallYard: '245 cm across, so it fits a smaller backyard',
+      valueForMoney: 'An 8 ft round that meets the Australian standard for under $750',
     },
   },
 
@@ -958,7 +928,7 @@ const baseTrampolines: QuizTrampolineSeed[] = [
       traditional: 'Traditional spring setup with a familiar bounce',
       meetsStandards: 'Meets Australian AS 4989:2015 standard',
       smallYard: '10ft, which fits small to medium yards',
-      valueForMoney: 'Most affordable 10ft option from an AU-standards-compliant brand',
+      valueForMoney: 'A 10 ft round that meets the Australian standard for under $900',
     },
   },
 
@@ -982,8 +952,8 @@ const baseTrampolines: QuizTrampolineSeed[] = [
     matchReasons: {
       traditional: 'Traditional spring setup with a familiar bounce',
       meetsStandards: 'Meets Australian AS 4989:2015 standard',
-      mediumYard: '12ft, which fits medium-sized backyards, at the lowest price point',
-      valueForMoney: 'Most affordable 12ft option that meets AU standards',
+      mediumYard: '366 cm across, a round that suits a medium backyard',
+      valueForMoney: 'A 12 ft round that meets the Australian standard for under $1,000',
     },
   },
 
@@ -1013,35 +983,6 @@ const baseTrampolines: QuizTrampolineSeed[] = [
   },
 
   // ─── GeeTramp ──────────────────────────────────────────────────────────────
-
-  {
-    id: 'geetramp-curve',
-    displayName: 'Curve',
-    brand: 'GeeTramp',
-    springType: 'traditional',
-    shape: 'round',
-    advancedSafety: false,
-    meetsUSStandards: false,
-    availableIn: ['AU'],
-    sizes: [10, 12],
-    displaySize: '10ft or 12ft',
-    image: '/images/geetramp/curve-12-ft.webp',
-    slug: 'geetramp-curve',
-    isVuly: false,
-    fitsYard: { small: true, medium: true, large: false, longNarrow: false },
-    bestFor: 'Value-focused families who want a round with a 10-year frame warranty.',
-    metricScores: { bounce: 8, durability: 8, value: 9, warranty: 8 },
-    matchReasons: {
-      traditional: 'Traditional coil-spring system with a familiar bounce',
-      shapeRound: 'Classic round shape with an even, centre-guiding bounce',
-      meetsStandards: 'Meets Australian AS 4989:2015 safety standard',
-      smallYard: 'Available in 10ft, which fits smaller backyards',
-      mediumYard: 'Available in 12ft, which suits a medium-sized backyard',
-      valueForMoney: '10-year frame warranty at a budget-round price',
-      durability: 'Heavier-gauge frame than most budget rounds, backed by a 10-year frame warranty',
-      warranty: '10-year frame and 3-year mat warranty from GeeTramp',
-    },
-  },
 
   {
     id: 'geetramp-force-7x10',
@@ -1275,6 +1216,67 @@ const baseTrampolines: QuizTrampolineSeed[] = [
       warranty: '10-year frame and 5-year mat warranty',
     },
   },
+
+  // ─── Trampolines Direct ───────────────────────────────────────────────────
+
+  {
+    id: 'trampolines-direct-round',
+    displayName: 'Round',
+    brand: 'Trampolines Direct',
+    springType: 'traditional',
+    shape: 'round',
+    advancedSafety: false,
+    meetsUSStandards: false,
+    availableIn: ['AU'],
+    sizes: [10, 12],
+    displaySize: '10ft or 12ft',
+    image: '/images/trampolines-direct/round.webp',
+    slug: 'trampolines-direct-round',
+    isVuly: false,
+    fitsYard: { small: true, medium: true, large: false, longNarrow: false },
+    bestFor: 'Best for smaller and medium yards, and the springs sit outside the net.',
+    metricScores: { bounce: 7, durability: 6, value: 10, warranty: 3 },
+    matchReasons: {
+      traditional: 'Traditional coil-spring system with a familiar bounce',
+      shapeRound: 'A round trampoline in 10 ft and 12 ft sizes',
+      safetyNiceToHave: 'The net sits inside the springs, so they\'re out of reach',
+      meetsStandards: 'Meets Australian Standard AS 4989:2015',
+      smallYard: 'The 10 ft is 304 cm across, so it suits a smaller backyard',
+      mediumYard: 'The 12 ft is 366 cm across, so it suits a medium backyard',
+      valueForMoney: 'Meets the Australian standard from under $450, but the listing states no warranty',
+    },
+  },
+
+  {
+    id: 'trampolines-direct-rectangle',
+    displayName: 'Rectangle',
+    brand: 'Trampolines Direct',
+    springType: 'traditional',
+    shape: 'rectangle',
+    advancedSafety: false,
+    meetsUSStandards: false,
+    availableIn: ['AU'],
+    sizes: [10, 12, 14],
+    displaySize: '7×10, 8×12 or 9×14ft',
+    image: '/images/trampolines-direct/rectangle.webp',
+    slug: 'trampolines-direct-rectangle',
+    isVuly: false,
+    fitsYard: { small: true, medium: true, large: true, longNarrow: true },
+    bestFor: 'Best for a long, narrow yard, with a 10-year frame warranty.',
+    metricScores: { bounce: 9, durability: 7, value: 9, warranty: 8 },
+    matchReasons: {
+      traditional: 'Traditional coil springs on a rectangle frame',
+      shapeRectangle: 'A rectangle in 7x10, 8x12 and 9x14 ft sizes',
+      meetsStandards: 'Meets Australian Standard AS 4989:2015',
+      smallYard: '7x10 ft size, a rectangle that fits a smaller backyard',
+      mediumYard: 'Comes in 8x12 ft for a medium backyard',
+      largeYard: 'Comes in 9x14 ft for a larger backyard',
+      longNarrowYard: 'Rectangle shape, from 7x10 ft, for a long, narrow yard',
+      valueForMoney: 'Meets the Australian standard from under $700, with a 10-year frame warranty',
+      durability: 'TenCate Permatron mat and a 10-year frame warranty',
+      warranty: '10-year frame, 3-year mat and springs, 2-year net and pads warranty',
+    },
+  },
 ];
 
 type CompareMatcher = {
@@ -1297,7 +1299,6 @@ export const compareMatchers: Record<string, CompareMatcher> = {
   'springfree-medium-oval': { brand: 'Springfree', model: 'Medium Oval Trampoline' },
   'springfree-large-oval': { brand: 'Springfree', model: 'Large Oval Trampoline' },
   'springfree-jumbo-oval': { brand: 'Springfree', model: 'Jumbo Oval Trampoline' },
-  'springfree-medium-square': { brand: 'Springfree', model: 'Medium Square Trampoline' },
   'springfree-large-square': { brand: 'Springfree', model: 'Large Square Trampoline' },
   'jumpflex-flex-10ft': { brand: 'Jumpflex', model: 'FLEX', size: '10 ft' },
   'jumpflex-flex-12ft': { brand: 'Jumpflex', model: 'FLEX', size: '12 ft' },
@@ -1318,7 +1319,6 @@ export const compareMatchers: Record<string, CompareMatcher> = {
   'oz-summit-10ft': { brand: 'Oz Trampolines', model: 'Summit Round', size: '10 ft' },
   'oz-summit-12ft': { brand: 'Oz Trampolines', model: 'Summit Round', size: '12 ft' },
   'oz-summit-14ft': { brand: 'Oz Trampolines', model: 'Summit Round', size: '14 ft' },
-  'geetramp-curve': { brand: 'GeeTramp', model: 'Curve' },
   'geetramp-force-7x10': { brand: 'GeeTramp', model: 'Force', size: '7 x 10 ft' },
   'geetramp-force-8x12': { brand: 'GeeTramp', model: 'Force', size: '8 x 12 ft' },
   'geetramp-force-9x14': { brand: 'GeeTramp', model: 'Force', size: '9 x 14 ft' },
@@ -1327,6 +1327,8 @@ export const compareMatchers: Record<string, CompareMatcher> = {
   'acon-air-gen2': { brand: 'ACON', model: 'Air GEN2' },
   'acon-16-hd-10x17': { brand: 'ACON', model: '16 HD', size: '10 x 17 ft' },
   'acon-x-10x17': { brand: 'ACON', model: 'X', size: '10 x 17 ft' },
+  'trampolines-direct-round': { brand: 'Trampolines Direct', model: 'Round' },
+  'trampolines-direct-rectangle': { brand: 'Trampolines Direct', model: 'Rectangle' },
 };
 
 function getCompareRows(slug: string): CompareTrampoline[] {
@@ -1341,18 +1343,20 @@ function getCompareRows(slug: string): CompareTrampoline[] {
   });
 }
 
-const SIZE_AWARE_SLUGS = new Set(['vuly-flare', 'acon-air-gen2']);
+const SIZE_AWARE_SLUGS = new Set(['vuly-flare', 'acon-air-gen2', 'trampolines-direct-round', 'trampolines-direct-rectangle']);
 
 function approximateFeet(row: CompareTrampoline): number | null {
   const feetMatch = row.size.match(/^(\d+(?:\.\d+)?)\s*ft$/i);
   if (feetMatch) return Number(feetMatch[1]);
+  const rectMatch = row.size.match(/^(\d+(?:\.\d+)?)\s*x\s*(\d+(?:\.\d+)?)\s*ft$/i);
+  if (rectMatch) return Math.max(Number(rectMatch[1]), Number(rectMatch[2]));
   if (row.overallDiamCm !== null) return Math.round(row.overallDiamCm / 30.48);
   return null;
 }
 
 function sizeDisplayLabel(row: CompareTrampoline): string {
-  const compactSize = row.size.replace(/\s+ft$/i, 'ft');
-  if (/^[SMLX]+$/i.test(row.size) && row.overallDiamCm !== null) {
+  const compactSize = row.size.replace(/\s+ft$/i, 'ft').replace(/\s*x\s*/i, '×');
+  if (/^([SMLX]+|Junior)$/i.test(row.size) && row.overallDiamCm !== null) {
     return `${row.size} (${row.overallDiamCm}cm overall)`;
   }
   return compactSize;

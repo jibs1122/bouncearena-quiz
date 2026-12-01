@@ -9,6 +9,8 @@ export const SPRINGFREE_TRAMPOLINES_AFFILIATE_URL =
   'https://t.cfjump.com/59728/t/87128?Url=https%3a%2f%2fwww.springfreetrampoline.com.au%2fcollections%2ftrampolines';
 export const SPRINGFREE_SAFETY_AFFILIATE_URL =
   'https://t.cfjump.com/59728/t/87128?Url=https%3a%2f%2fwww.springfreetrampoline.com.au%2fpages%2fsafety';
+export const SPRINGFREE_FAQ_AFFILIATE_URL =
+  'https://t.cfjump.com/59728/t/87128?Url=https%3a%2f%2fwww.springfreetrampoline.com.au%2fpages%2ffaq';
 export const SPRINGFREE_MEDIUM_ROUND_AFFILIATE_URL =
   'https://t.cfjump.com/59728/t/87128?Url=https%3a%2f%2fwww.springfreetrampoline.com.au%2fproducts%2fexclusive-round-bundles%3fvariant%3d52174104297840';
 
@@ -27,6 +29,7 @@ export type LinkSlug =
   | 'springfree'
   | 'springfree-trampolines'
   | 'springfree-safety'
+  | 'springfree-faq'
   | 'springfree-mini-round'
   | 'springfree-compact-round'
   | 'springfree-medium-round'
@@ -72,6 +75,9 @@ export type LinkSlug =
   | 'acon-air-gen2'
   | 'acon-16-hd-10x17'
   | 'acon-x-10x17'
+  // Trampolines Direct
+  | 'trampolines-direct-round'
+  | 'trampolines-direct-rectangle'
   // Guides
   | 'webandwarehouse-round-vs-rectangle';
 
@@ -92,6 +98,7 @@ const VULY_LINK_SLUG_SET = new Set<string>(VULY_LINK_SLUGS);
 const SPRINGFREE_LINK_SLUGS = [
   'springfree',
   'springfree-trampolines',
+  'springfree-faq',
   'springfree-mini-round',
   'springfree-compact-round',
   'springfree-medium-round',
@@ -218,6 +225,11 @@ export const links: Record<LinkSlug, LinkConfig> = {
     affiliate: true,
     destination: { AU: SPRINGFREE_SAFETY_AFFILIATE_URL },
   },
+  'springfree-faq': {
+    label: 'Springfree FAQ',
+    affiliate: true,
+    destination: { AU: SPRINGFREE_FAQ_AFFILIATE_URL },
+  },
   'springfree-mini-round': {
     label: 'Springfree Mini Round',
     affiliate: true,
@@ -258,8 +270,9 @@ export const links: Record<LinkSlug, LinkConfig> = {
     affiliate: true,
     destination: { AU: SPRINGFREE_TRAMPOLINES_AFFILIATE_URL },
   },
+  // Medium Square is discontinued; old links land on the Springfree range.
   'springfree-medium-square': {
-    label: 'Springfree Medium Square',
+    label: 'Springfree Medium Square (discontinued)',
     affiliate: true,
     destination: { AU: SPRINGFREE_TRAMPOLINES_AFFILIATE_URL },
   },
@@ -373,10 +386,12 @@ export const links: Record<LinkSlug, LinkConfig> = {
     destination: { AU: 'https://www.oztrampolines.com.au/trampolines/14ft-round-trampoline' },
   },
   // ─── GeeTramp (affiliate, AU only, via Web & Warehouse) ──────────────────────
+  // The Curve is discontinued. Old /go/geetramp-curve links land on the same
+  // round trampoline, now sold as the Trampolines Direct 10 ft round.
   'geetramp-curve': {
-    label: 'GeeTramp Curve',
+    label: 'Trampolines Direct 10ft Round (was GeeTramp Curve)',
     affiliate: true,
-    destination: { AU: 'https://webandwarehouse.com.au/products/geetramp-curve-10ft-round-trampoline-forest-green-12239?tracking=6a9550e65374c' },
+    destination: { AU: 'https://webandwarehouse.com.au/products/trampolines-direct-10ft-round-trampoline-beige-12370?tracking=6a9550e65374c' },
   },
   'geetramp-force-7x10': {
     label: 'GeeTramp Force 7x10',
@@ -418,6 +433,17 @@ export const links: Record<LinkSlug, LinkConfig> = {
     label: 'ACON X',
     affiliate: true,
     destination: { AU: 'https://webandwarehouse.com.au/products/acon-x-17ft-trampoline-with-net-enclosure-and-ladder-black-11982?tracking=6a9550e65374c' },
+  },
+  // ─── Trampolines Direct (affiliate, AU only, via Web & Warehouse) ───────────
+  'trampolines-direct-round': {
+    label: 'Trampolines Direct Round',
+    affiliate: true,
+    destination: { AU: 'https://webandwarehouse.com.au/products/trampolines-direct-10ft-round-trampoline-beige-12370?tracking=6a9550e65374c' },
+  },
+  'trampolines-direct-rectangle': {
+    label: 'Trampolines Direct Rectangle',
+    affiliate: true,
+    destination: { AU: 'https://webandwarehouse.com.au/products/trampolines-direct-8ft-x-12ft-rectangle-trampoline-12374?tracking=6a9550e65374c' },
   },
 
   // ─── Guides (affiliate) ──────────────────────────────────────────────────────
