@@ -273,6 +273,8 @@ export default function ComparisonTable({
         </table>
       </div>
 
+      {/* The table sets the block's width; the notes below wrap to it rather than widening it. */}
+      <div className="space-y-3 [contain:inline-size]">
       {sharedRows.length > 0 && (
         <div className="rounded-2xl border border-black/[0.08] bg-[#f7f8f8] px-4 py-4">
           <p className="mb-3 text-sm font-medium text-black/50">Shared across these models</p>
@@ -304,6 +306,7 @@ export default function ComparisonTable({
           Static weight ratings are test loads, not combined-user weight limits.
         </p>
       )}
+      </div>
     </div>
   );
 }
