@@ -1,0 +1,910 @@
+{
+  "checked": "1 December 2026",
+  "brands": [
+    {
+      "brand": "Vuly",
+      "status": "dropped",
+      "reason": "Vuly: no codeNotes entry for promo code BOUNCEFREE in scripts/deals/brands.ts.",
+      "facts": null,
+      "droppedFacts": [],
+      "paragraph": null,
+      "prices": null
+    },
+    {
+      "brand": "Springfree",
+      "status": "published",
+      "reason": null,
+      "facts": {
+        "trampolineDeal": true,
+        "saleName": "CYBER MONDAY",
+        "ends": null,
+        "offers": [
+          {
+            "offer": "Save up to $1000 on trampolines",
+            "source": "text",
+            "evidence": "SAVE UP TO $1000"
+          },
+          {
+            "offer": "Cyber Monday sale on trampolines",
+            "source": "text",
+            "evidence": "Shop Trampolines - CYBER MONDAY ON NOW!"
+          }
+        ],
+        "examples": [
+          {
+            "product": "Jumbo Oval Trampoline",
+            "saving": "$1000 off (was $4399, now $3399)",
+            "source": "structured",
+            "evidence": "Jumbo Oval Trampoline, variant Classic, price 3399, was 4399, saving 1000, savingPercent 23"
+          },
+          {
+            "product": "Large Square Trampoline",
+            "saving": "$200 off (was $2699, now $2499)",
+            "source": "structured",
+            "evidence": "Large Square Trampoline, variant Classic, price 2499, was 2699, saving 200, savingPercent 7"
+          },
+          {
+            "product": "Large Oval Trampoline",
+            "saving": "$200 off (was $2299, now $2099)",
+            "source": "structured",
+            "evidence": "Large Oval Trampoline, variant Classic, price 2099, was 2299, saving 200, savingPercent 9"
+          },
+          {
+            "product": "Medium Oval Trampoline",
+            "saving": "$200 off (was $1999, now $1799)",
+            "source": "structured",
+            "evidence": "Medium Oval Trampoline, variant Classic, price 1799, was 1999, saving 200, savingPercent 10"
+          }
+        ],
+        "conditions": []
+      },
+      "droppedFacts": [],
+      "paragraph": "The Cyber Monday sale takes up to $1000 off trampolines, with the full $1000 off the Jumbo Oval. The Large Square, Large Oval and Medium Oval models each have $200 off.",
+      "prices": [
+        {
+          "product": "Jumbo Oval Trampoline",
+          "variant": "Classic",
+          "price": 3399,
+          "was": 4399,
+          "saving": 1000,
+          "savingPercent": 23
+        },
+        {
+          "product": "Jumbo Round Trampoline",
+          "variant": "Classic",
+          "price": 3199,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "Large Square Trampoline",
+          "variant": "Classic",
+          "price": 2499,
+          "was": 2699,
+          "saving": 200,
+          "savingPercent": 7
+        },
+        {
+          "product": "Large Square Trampoline",
+          "variant": "Pure Black",
+          "price": 2699,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "Medium Round Trampoline",
+          "variant": "Classic",
+          "price": 2099,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "Medium Round Trampoline",
+          "variant": "Pure Black",
+          "price": 2099,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "Large Oval Trampoline",
+          "variant": "Classic",
+          "price": 2099,
+          "was": 2299,
+          "saving": 200,
+          "savingPercent": 9
+        },
+        {
+          "product": "Large Oval Trampoline",
+          "variant": "Gunmetal",
+          "price": 2299,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "Large Oval Trampoline",
+          "variant": "Green",
+          "price": 2299,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "Large Oval Trampoline",
+          "variant": "Pink",
+          "price": 2299,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "Large Oval Trampoline",
+          "variant": "Minty Blue",
+          "price": 2299,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "Large Oval Trampoline",
+          "variant": "Steely Wind",
+          "price": 2299,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "Medium Oval Trampoline",
+          "variant": "Classic",
+          "price": 1799,
+          "was": 1999,
+          "saving": 200,
+          "savingPercent": 10
+        },
+        {
+          "product": "Medium Oval Trampoline",
+          "variant": "Blue",
+          "price": 1999,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "Medium Oval Trampoline",
+          "variant": "Gunmetal",
+          "price": 1999,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "Medium Oval Trampoline",
+          "variant": "Pink",
+          "price": 1999,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "Medium Oval Trampoline",
+          "variant": "Red",
+          "price": 1799,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "Medium Oval Trampoline",
+          "variant": "Minty Blue",
+          "price": 1999,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "Medium Oval Trampoline",
+          "variant": "Steely Wind",
+          "price": 1999,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "Compact Oval Trampoline",
+          "variant": "Classic",
+          "price": 1749,
+          "was": 1799,
+          "saving": 50,
+          "savingPercent": 3
+        },
+        {
+          "product": "Compact Oval Trampoline",
+          "variant": "Pure Black",
+          "price": 1799,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "Compact Round Trampoline",
+          "variant": "Classic",
+          "price": 1649,
+          "was": 1699,
+          "saving": 50,
+          "savingPercent": 3
+        },
+        {
+          "product": "Mini Round Trampoline",
+          "variant": "Classic",
+          "price": 999,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "Mini Round Trampoline",
+          "variant": "Pure Black",
+          "price": 999,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        }
+      ]
+    },
+    {
+      "brand": "Lifespan Kids",
+      "status": "published",
+      "reason": null,
+      "facts": {
+        "trampolineDeal": true,
+        "saleName": "Black Friday Deals",
+        "ends": "Dec 7th",
+        "offers": [
+          {
+            "offer": "Black Friday Deals spend & save - up to $350 off",
+            "source": "text",
+            "evidence": "BLACK FRIDAY DEALS! Spend & Save - Up to $350 Off - Ends Dec 7th"
+          },
+          {
+            "offer": "Spend & save tiers: Spend Over $300 Get $15 Off, Spend Over $500 Get $30 Off, Spend Over $1,000 Get $70 Off, Spend Over $1,500 Get $120 Off, Spend Over $2,000 Get $200 Off, Spend Over $3,000 Get $350 Off",
+            "source": "image",
+            "evidence": "Spend Over $300 Get $15 Off ... Spend Over $500 Get $30 Off ... Spend Over $1,000 Get $70 Off ... Spend Over $1,500 Get $120 Off ... Spend Over $2,000 Get $200 Off ... Spend Over $3,000 Get $350 Off"
+          },
+          {
+            "offer": "Trampolines reduced below RRP, with discounts up to 39% off",
+            "source": "text",
+            "evidence": "-39%\nBounceZone M Rectangular Spring Trampoline Set\n$1,478.00$899.00"
+          }
+        ],
+        "examples": [
+          {
+            "product": "BounceZone M Rectangular Spring Trampoline Set",
+            "saving": "-39% (RRP $1,478.00, now $899.00)",
+            "source": "text",
+            "evidence": "-39%\nBounceZone M Rectangular Spring Trampoline Set\n$1,478.00$899.00"
+          },
+          {
+            "product": "BounceZone Round Spring Trampoline - S (8ft)",
+            "saving": "-35% (RRP $719.00, now $469.00)",
+            "source": "text",
+            "evidence": "-35%\nBounceZone Round Spring Trampoline - S (8ft)\n$719.00$469.00"
+          },
+          {
+            "product": "BounceZone Round Spring Trampoline - L (12ft)",
+            "saving": "-30% (RRP $1,099.00, now $769.00)",
+            "source": "text",
+            "evidence": "-30%\nBounceZone Round Spring Trampoline - L (12ft)\n$1,099.00$769.00"
+          },
+          {
+            "product": "8ft HyperJump3 Springless Trampoline",
+            "saving": "-29% (RRP $749.00, now $529.00)",
+            "source": "text",
+            "evidence": "-29%\n8ft HyperJump3 Springless Trampoline\n$749.00$529.00"
+          }
+        ],
+        "conditions": [
+          {
+            "condition": "Spend & save offer is valid on selected items only",
+            "source": "image",
+            "evidence": "Offer Valid on selected items only. T&Cs Apply."
+          },
+          {
+            "condition": "Minimum spend of over $300 required for the smallest $15 discount, with $350 off requiring spend over $3,000",
+            "source": "image",
+            "evidence": "Spend Over $300 Get $15 Off ... Spend Over $3,000 Get $350 Off"
+          },
+          {
+            "condition": "Trampoline savings are measured against RRP",
+            "source": "text",
+            "evidence": "RRP $1,478.00\n$899.00"
+          }
+        ]
+      },
+      "droppedFacts": [],
+      "paragraph": "The Black Friday deals include a spend and save tier of up to $350 off, which needs a spend over $3,000, with $15 off starting at a spend over $300 on selected items. Trampolines are also reduced by up to 39% off RRP, including 39% off the BounceZone M Rectangular set and 35% off the 8ft round model. Ends 7 December.",
+      "prices": [
+        {
+          "product": "Swish Basketball Ring with BR10 Bracket BounceZone Round Trampoline",
+          "variant": "",
+          "price": 105,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "Swish Basketball Ring with BR5 Bracket HJ Series Round Trampoline",
+          "variant": "",
+          "price": 105,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "Swish Basketball Ring with BR4 Bracket HJ-R and BounceZone R",
+          "variant": "",
+          "price": 99.99,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "Jurassic Jump Inflatable Jumping Castle",
+          "variant": "",
+          "price": 659,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "Palace Jumping Castle - Pastel Pink",
+          "variant": "",
+          "price": 469,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "BounceZone M Rectangular Spring Trampoline Set",
+          "variant": "",
+          "price": 899,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "Palace Jumping Castle - White",
+          "variant": "",
+          "price": 469,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "BounceZone Round Spring Trampoline - S (8ft)",
+          "variant": "",
+          "price": 469,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "BounceZone Round Spring Trampoline - XL (14ft)",
+          "variant": "",
+          "price": 869,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "BounceZone Round Spring Trampoline - L (12ft)",
+          "variant": "",
+          "price": 769,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "BounceZone Round Spring Trampoline - M (10ft)",
+          "variant": "",
+          "price": 649,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "14ft Springless Frame Rail (HJP/HJ2/HJ3/HJ4, Top)",
+          "variant": "",
+          "price": 44,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "8ft Springless Frame Rail (HJP/HJ2/HJ3/HJ4, Top)",
+          "variant": "",
+          "price": 33,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "16ft Frame Rail (HJP/HJ2/HJ3/HJ4, Bottom)",
+          "variant": "",
+          "price": 44,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "14ft Frame Rail (HJP/HJ2/HJ3/HJ4, Bottom)",
+          "variant": "",
+          "price": 44,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "12ft Frame Rail (HJP/HJ2/HJ3/HJ4, Bottom)",
+          "variant": "",
+          "price": 38.5,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "8ft Frame Rail (HJP/HJ2/HJ3/HJ4, Bottom)",
+          "variant": "",
+          "price": 33,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "10-16ft Spring Frame Leg (HJP/HJ2/HJ3/HJ4) (8 Pack)",
+          "variant": "",
+          "price": 144,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "8ft Springless Frame Leg (HJP/HJ2/HJ3/HJ4) (6 Pack)",
+          "variant": "",
+          "price": 108,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "8ft Spring Frame Leg (HJP/HJ2/HJ3/HJ4) (6 Pack)",
+          "variant": "",
+          "price": 108,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "Leg Base (HJP/HJ2/HJ3/HJ4) (8 Pack)",
+          "variant": "",
+          "price": 64,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "Leg Base (HJP/HJ2/HJ3/HJ4) (6 Pack)",
+          "variant": "",
+          "price": 54,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "Leg Base Ball Connector 35x60mm (HJP/HJ2/HJ3/HJ4) (8 Pack)",
+          "variant": "",
+          "price": 38.4,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "Leg Base Ball Connector 35x60mm (HJP/HJ2/HJ3/HJ4) (6 Pack)",
+          "variant": "",
+          "price": 32.4,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "Leg Base Ball Connector 35x60mm (HJP/HJ2/HJ3/HJ4)",
+          "variant": "",
+          "price": 6,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "Swish Trampoline Basketball Ring with Junior Jungle Adaptor",
+          "variant": "",
+          "price": 119,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "BR5 Adjustable Basketball Ring Bracket (For HJ3/HJ4)",
+          "variant": "",
+          "price": 29.99,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "7x10ft Safety Nets (HyperJump-R)",
+          "variant": "",
+          "price": 104.5,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "7x10ft Top Ring (HyperJump-R)",
+          "variant": "",
+          "price": 38.5,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "7ft HyperJump Hoppy Trampoline",
+          "variant": "",
+          "price": 419,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "Lil' Hopper Childrens 40\" Mini Trampoline",
+          "variant": "",
+          "price": 129,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "8ft Safety Nets (HJ3)",
+          "variant": "",
+          "price": 88,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "10ft Safety Nets (HyperJump 3)",
+          "variant": "",
+          "price": 99,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "16ft Safety Nets (HyperJump 3)",
+          "variant": "",
+          "price": 132,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "14ft Safety Nets (HyperJump 3)",
+          "variant": "",
+          "price": 104.5,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "12ft Safety Nets (HyperJump 3)",
+          "variant": "",
+          "price": 104.5,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "12ft HyperJump3 Springless Trampoline",
+          "variant": "",
+          "price": 799,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "10ft HyperJump3 Springless Trampoline",
+          "variant": "",
+          "price": 639,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "8ft HyperJump3 Springless Trampoline",
+          "variant": "",
+          "price": 529,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "14ft Trampoline Spring Set (SS/HJ/HJP/HJ2, 178mm, 80 pieces)",
+          "variant": "",
+          "price": 88,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "12ft Trampoline Spring Set (SS/HJ/HJP/HJ2, 178mm, 72 pieces)",
+          "variant": "",
+          "price": 79.2,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "8ft Trampoline Spring Set (CL/SS/HJ/HJP/HJ2, 140mm, 42 pieces)",
+          "variant": "",
+          "price": 60.5,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "16ft Trampoline Spring Set (SS/HJ, 214mm, 108 pieces)",
+          "variant": "",
+          "price": 118.8,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "10ft Trampoline Spring Set (CL/SS/HJ/HJP/HJ2, 140mm, 60 pieces)",
+          "variant": "",
+          "price": 66,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "Trampoline Spring 178mm 12-14ft",
+          "variant": "",
+          "price": 3.3,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "Trampoline Spring 214mm 16ft",
+          "variant": "",
+          "price": 3.3,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "Trampoline Pole Padding (Single)",
+          "variant": "",
+          "price": 4,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "16ft Trampoline Spring Set (HJP/HJ2, 214mm, 112 pieces)",
+          "variant": "",
+          "price": 123.2,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "8ft Springless Frame Leg  (HJP/HJ2/HJ3/HJ4)",
+          "variant": "",
+          "price": 20,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "10-16ft Spring Frame Leg  (HJP/HJ2/HJ3)",
+          "variant": "",
+          "price": 20,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "8ft Spring Frame Leg  (HJP/HJ2/HJ3/HJ4)",
+          "variant": "",
+          "price": 20,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "Leg Base (HJP/HJ2/HJ3/HJ4)",
+          "variant": "",
+          "price": 10,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "10ft Frame Rail (HJP/HJ2/HJ3/HJ4, Bottom)",
+          "variant": "",
+          "price": 33,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "10ft Springless Frame Rail (HJP/HJ2/HJ3/HJ4, Top)",
+          "variant": "",
+          "price": 33,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        },
+        {
+          "product": "Trampoline Spring 140mm (CL) 8-14ft (Other) 8-10ft",
+          "variant": "",
+          "price": 3.3,
+          "was": null,
+          "saving": null,
+          "savingPercent": null
+        }
+      ]
+    },
+    {
+      "brand": "Web and Warehouse",
+      "status": "published",
+      "reason": null,
+      "facts": {
+        "trampolineDeal": true,
+        "saleName": "Black Friday Sale",
+        "ends": null,
+        "offers": [
+          {
+            "offer": "Up to 40% off in the Black Friday Sale",
+            "source": "text",
+            "evidence": "BLACK FRIDAY SALE: SAVE UP TO 40%"
+          },
+          {
+            "offer": "Trampolines Direct trampolines from $449",
+            "source": "image",
+            "evidence": "BLACK FRIDAY SALE Up to 40% off Trampolines Direct from $449"
+          }
+        ],
+        "examples": [
+          {
+            "product": "ACON X 17ft Trampoline with Net Enclosure and Ladder - Black - Peak Performance Bundle",
+            "saving": "Save $1,598",
+            "source": "text",
+            "evidence": "$7,199\nwas $8,797\nSave $1,598\n+ Free delivery*\nFree delivery to many addresses. Check yours.\nACON X 17ft Trampoline with Net Enclosure and Ladder - Black - Peak Performance Bundle"
+          },
+          {
+            "product": "ACON 16 HD Rectangle Trampoline Fun Bundle",
+            "saving": "Save $799",
+            "source": "text",
+            "evidence": "$3,299\nwas $4,098\nSave $799\n+ Free delivery*\nFree delivery to many addresses. Check yours.\nACON 16 HD Rectangle Trampoline Fun Bundle"
+          },
+          {
+            "product": "GeeTramp Force Pro 14ft x 16ft Rectangle Trampoline Essentials Bundle",
+            "saving": "Save $744",
+            "source": "text",
+            "evidence": "$3,499\nwas $4,243\nSave $744\n+ Free delivery*\nFree delivery to many addresses. Check yours.\nGeeTramp Force Pro 14ft x 16ft Rectangle Trampoline Essentials Bundle"
+          },
+          {
+            "product": "Trampolines Direct 9ft x 14ft Rectangle Trampoline - Family Fun Bundle",
+            "saving": "Save $568",
+            "source": "text",
+            "evidence": "$975\nwas $1,543\nSave $568\n+ Free delivery*\nFree delivery to many addresses. Check yours.\nTrampolines Direct 9ft x 14ft Rectangle Trampoline - Family Fun Bundle"
+          }
+        ],
+        "conditions": []
+      },
+      "droppedFacts": [],
+      "paragraph": "The Black Friday sale takes up to 40% off, with $1,598 off the ACON X 17ft Peak Performance Bundle and $799 off the ACON 16 HD Rectangle Fun Bundle. The GeeTramp Force Pro 14ft x 16ft Essentials Bundle is $744 off, and the Trampolines Direct 9ft x 14ft Family Fun Bundle is $568 off.",
+      "prices": null
+    },
+    {
+      "brand": "Jumpflex",
+      "status": "published",
+      "reason": null,
+      "facts": {
+        "trampolineDeal": true,
+        "saleName": null,
+        "ends": null,
+        "offers": [
+          {
+            "offer": "Free JUMPSLIDE™ worth $179.95 with every trampoline",
+            "source": "text",
+            "evidence": "FREE JUMPSLIDE™ worth $179.95 with every trampoline! + FREE SHIPPING*"
+          }
+        ],
+        "examples": [],
+        "conditions": []
+      },
+      "droppedFacts": [],
+      "paragraph": "Every trampoline comes with a free JUMPSLIDE worth $179.95.",
+      "prices": null
+    },
+    {
+      "brand": "Oz Trampolines",
+      "status": "published",
+      "reason": null,
+      "facts": {
+        "trampolineDeal": true,
+        "saleName": null,
+        "ends": null,
+        "offers": [
+          {
+            "offer": "Save up to 30% and free express delivery across the site",
+            "source": "text",
+            "evidence": "Sale Now On! Save up to 30% and free express delivery"
+          },
+          {
+            "offer": "OzUltimate Trampolines packages: save up to $495 or 30%, including free delivery, anchor kit, ladder and children's safety tip book",
+            "source": "text",
+            "evidence": "OZULTIMATE TRAMPOLINES PACKAGES SAVE UP TO $495 OR 30%* ... + FREE DELIVERY ... + ANCHOR KIT ... + LADDER ... + FULL OF BOUNCE Childrens safety tip book."
+          },
+          {
+            "offer": "Summit Trampolines packages: save up to $395 or 30%, including free delivery, anchor kit, ladder and children's safety tip book",
+            "source": "text",
+            "evidence": "SUMMIT TRAMPOLINES PACKAGES SAVE UP TO $395 OR 30%* ... + FREE DELIVERY ... + ANCHOR KIT ... + LADDER ... + FULL OF BOUNCE Childrens safety tip book."
+          },
+          {
+            "offer": "In-Ground Trampoline packages: save up to $350 plus free extras, including free delivery and children's safety tip book",
+            "source": "text",
+            "evidence": "IN-GROUND TRAMPOLINE PACKAGES SAVE UP TO $350 PLUS FREE EXTRAS ... + FREE DELIVERY ... + FULL OF BOUNCE Childrens safety tip book."
+          },
+          {
+            "offer": "North Trampolines bonus offer: save up to $750 plus free extras, including free delivery and anchor kit",
+            "source": "text",
+            "evidence": "NORTH TRAMPOLINES BONUS OFFER SAVE UP TO $750 PLUS FREE EXTRAS* ... + FREE DELIVERY ... + ANCHOR KIT"
+          }
+        ],
+        "examples": [],
+        "conditions": [
+          {
+            "condition": "OzUltimate savings are based on RRP of products and the average delivery cost of a 14ft OzUltimate Trampoline",
+            "source": "text",
+            "evidence": "*Savings based on RRP of products and the average delivery cost of a 14ft OzUltimate Trampoline."
+          },
+          {
+            "condition": "Summit savings are based on RRP of products and the average delivery cost of a 16ft Summit Trampoline",
+            "source": "text",
+            "evidence": "*Savings based on RRP of products and the average delivery cost of a 16ft Summit Trampoline."
+          },
+          {
+            "condition": "In-ground savings are based on RRP of products and the average delivery cost of a 10 x 14FT In-Ground Trampoline",
+            "source": "text",
+            "evidence": "*Savings based on RRP of products and the average delivery cost of a 10 x 14FT In-Ground Trampoline."
+          },
+          {
+            "condition": "North Trampolines savings are based on RRP of products and the average delivery cost of a North Explorer Rectangular 460 Trampoline",
+            "source": "text",
+            "evidence": "*Savings based on RRP of products and the average delivery cost of a North Explorer Rectangular 460 Trampoline."
+          }
+        ]
+      },
+      "droppedFacts": [],
+      "paragraph": "North Trampolines packages have up to $750 off with free delivery and an anchor kit, while OzUltimate packages take up to $495 off and Summit packages up to $395 off, both with free delivery, an anchor kit, ladder and children's safety tip book. In-ground trampoline packages have up to $350 off plus free delivery and a safety tip book, and the rest of the site is up to 30% off with free express delivery.",
+      "prices": null
+    }
+  ]
+}
