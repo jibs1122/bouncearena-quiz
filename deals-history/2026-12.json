@@ -1,57 +1,275 @@
 {
-  "checked": "1 December 2026",
+  "checked": "3 December 2026",
   "brands": [
     {
       "brand": "Vuly",
-      "status": "dropped",
-      "reason": "Vuly: no codeNotes entry for promo code BOUNCEFREE in scripts/deals/brands.ts.",
-      "facts": null,
+      "status": "published",
+      "reason": null,
+      "ends": "2026-12-08",
+      "facts": {
+        "trampolineDeal": true,
+        "saleName": "Cyber Week Sale",
+        "ends": "08/12/2026",
+        "offers": [
+          {
+            "offer": "Save 15% - 45% on selected trampolines",
+            "source": "text",
+            "evidence": "Save 15% - 45%\nFree Delivery info_outline | Free Ladder info_outline | Cyber Week Sale Ends 08/12/2026"
+          },
+          {
+            "offer": "Free ladder with trampoline purchase",
+            "source": "text",
+            "evidence": "Total Bundle Savings: $455\n+\nFREE\nTrampoline Ladder\nList Price: $75 - Sale $0"
+          },
+          {
+            "offer": "Free delivery with trampoline purchase",
+            "source": "text",
+            "evidence": "Free Delivery info_outline | Free Ladder info_outline | Cyber Week Sale Ends 08/12/2026 ... FREE Delivery*\nT&C Apply"
+          }
+        ],
+        "examples": [
+          {
+            "product": "Thunder 2 Pro Trampoline Extra Large",
+            "saving": "$1,080 off",
+            "source": "structured",
+            "evidence": "Thunder 2 Pro Trampoline, Extra Large: price 2019, was 3099, saving 1080, savingPercent 35"
+          },
+          {
+            "product": "Thunder 2 Trampoline Medium",
+            "saving": "$580 off",
+            "source": "structured",
+            "evidence": "Thunder 2 Trampoline, Medium: price 819, was 1399, saving 580, savingPercent 41"
+          },
+          {
+            "product": "Ultra 2 Pro Trampoline Medium",
+            "saving": "$480 off",
+            "source": "structured",
+            "evidence": "Ultra 2 Pro Trampoline, Medium: price 719, was 1199, saving 480, savingPercent 40"
+          },
+          {
+            "product": "Ultra 2 Trampoline Small",
+            "saving": "$380 off",
+            "source": "structured",
+            "evidence": "Ultra 2 Trampoline, Small: price 419, was 799, saving 380, savingPercent 48"
+          }
+        ],
+        "conditions": [
+          {
+            "condition": "Available in Australia only",
+            "source": "image",
+            "evidence": "Available in Australia Only."
+          },
+          {
+            "condition": "The promotion runs from 00:00 AEST on 30/11/2026 until 23:59 AEST on 08/12/2026",
+            "source": "image",
+            "evidence": "The promotion commences at 00:00 AEST on 30/11/2026 and expires at 23:59 AEST on 08/12/2026."
+          },
+          {
+            "condition": "Free Ladder for all Trampolines except Thunder 2 Pro, Flare & Junior Trampoline models",
+            "source": "image",
+            "evidence": "Free Ladder for all Trampolines except Thunder 2 Pro, Flare & Junior Trampoline models."
+          },
+          {
+            "condition": "Free delivery applies to trampolines in selected locations; half-price shipping to NT, TAS and Australian islands/territories, and to WA for Ultra, Flare and Junior trampolines; additional delivery charges may apply to rural and remote locations",
+            "source": "image",
+            "evidence": "Free delivery applies to trampolines, swing sets, monkey bars, and playsets in selected locations. Half-price shipping to NT, TAS and Australian islands/territories, and to WA for Ultra, Flare and Junior trampolines*. Additional delivery charges may apply to rural and remote locations in any state or territory."
+          },
+          {
+            "condition": "Savings are compared to the price as of 29/11/2026",
+            "source": "text",
+            "evidence": "(Last sold at List Price: 29/11/2026)"
+          },
+          {
+            "condition": "Spare parts, legacy accessories for discontinued models, and delivery, installation and assembly fees are excluded from all percentage-based discounts",
+            "source": "image",
+            "evidence": "Exclusions: The following items are strictly excluded from all percentage-based discounts:\nSpare Parts: All replacement parts for all models.\nLegacy Accessories: Accessories specifically designed for discontinued models.\nService Fees: Delivery, installation, and assembly fees."
+          }
+        ]
+      },
       "droppedFacts": [],
-      "paragraph": null,
-      "prices": null
+      "paragraph": "The Cyber week sale takes 15% to 45% off selected trampolines, including $1,080 off the extra large Thunder 2 Pro and $380 off the small Ultra 2. Orders come with free delivery to selected locations, plus a free ladder on all trampolines except the Thunder 2 Pro, Flare and Junior models. The sale ends 08/12/2026.",
+      "prices": [
+        {
+          "product": "Junior Trampoline",
+          "variant": "Junior Trampoline",
+          "price": 319,
+          "was": 399,
+          "saving": 80,
+          "savingPercent": 20
+        },
+        {
+          "product": "Flare Trampoline",
+          "variant": "Medium",
+          "price": 419,
+          "was": 499,
+          "saving": 80,
+          "savingPercent": 16
+        },
+        {
+          "product": "Flare Trampoline",
+          "variant": "Large",
+          "price": 499,
+          "was": 599,
+          "saving": 100,
+          "savingPercent": 17
+        },
+        {
+          "product": "Ultra 2 Trampoline",
+          "variant": "Small",
+          "price": 419,
+          "was": 799,
+          "saving": 380,
+          "savingPercent": 48
+        },
+        {
+          "product": "Ultra 2 Trampoline",
+          "variant": "Medium",
+          "price": 519,
+          "was": 899,
+          "saving": 380,
+          "savingPercent": 42
+        },
+        {
+          "product": "Ultra 2 Trampoline",
+          "variant": "Large",
+          "price": 619,
+          "was": 999,
+          "saving": 380,
+          "savingPercent": 38
+        },
+        {
+          "product": "Ultra 2 Trampoline",
+          "variant": "Extra Large",
+          "price": 719,
+          "was": 1099,
+          "saving": 380,
+          "savingPercent": 35
+        },
+        {
+          "product": "Ultra 2 Pro Trampoline",
+          "variant": "Medium",
+          "price": 719,
+          "was": 1199,
+          "saving": 480,
+          "savingPercent": 40
+        },
+        {
+          "product": "Ultra 2 Pro Trampoline",
+          "variant": "Large",
+          "price": 819,
+          "was": 1299,
+          "saving": 480,
+          "savingPercent": 37
+        },
+        {
+          "product": "Ultra 2 Pro Trampoline",
+          "variant": "Extra Large",
+          "price": 919,
+          "was": 1399,
+          "saving": 480,
+          "savingPercent": 34
+        },
+        {
+          "product": "Thunder 2 Trampoline",
+          "variant": "Medium",
+          "price": 819,
+          "was": 1399,
+          "saving": 580,
+          "savingPercent": 41
+        },
+        {
+          "product": "Thunder 2 Trampoline",
+          "variant": "Large",
+          "price": 1019,
+          "was": 1599,
+          "saving": 580,
+          "savingPercent": 36
+        },
+        {
+          "product": "Thunder 2 Trampoline",
+          "variant": "Extra Large",
+          "price": 1219,
+          "was": 1799,
+          "saving": 580,
+          "savingPercent": 32
+        },
+        {
+          "product": "Thunder 2 Trampoline",
+          "variant": "XXL",
+          "price": 1419,
+          "was": 1999,
+          "saving": 580,
+          "savingPercent": 29
+        },
+        {
+          "product": "Thunder 2 Pro Trampoline",
+          "variant": "Medium",
+          "price": 1369,
+          "was": 2099,
+          "saving": 730,
+          "savingPercent": 35
+        },
+        {
+          "product": "Thunder 2 Pro Trampoline",
+          "variant": "Large",
+          "price": 1719,
+          "was": 2599,
+          "saving": 880,
+          "savingPercent": 34
+        },
+        {
+          "product": "Thunder 2 Pro Trampoline",
+          "variant": "Extra Large",
+          "price": 2019,
+          "was": 3099,
+          "saving": 1080,
+          "savingPercent": 35
+        }
+      ]
     },
     {
       "brand": "Springfree",
       "status": "published",
       "reason": null,
+      "ends": "2026-12-03",
       "facts": {
         "trampolineDeal": true,
         "saleName": "CYBER MONDAY",
-        "ends": null,
+        "ends": "3RD DEC",
         "offers": [
           {
-            "offer": "Save up to $1000 on trampolines",
-            "source": "text",
-            "evidence": "SAVE UP TO $1000"
+            "offer": "Up to $1000 off trampolines",
+            "source": "image",
+            "evidence": "CYBER MONDAY UP TO $1000 OFF"
           },
           {
-            "offer": "Cyber Monday sale on trampolines",
+            "offer": "Selected trampolines reduced, including Jumbo Oval, Large Square, Large Oval, Medium Oval, Compact Oval and Compact Round",
             "source": "text",
-            "evidence": "Shop Trampolines - CYBER MONDAY ON NOW!"
+            "evidence": "Shop Trampolines - CYBER MONDAY ON NOW! ... Jumbo Oval TRAMPOLINE ... $4399 $3399 ... Large Square TRAMPOLINE ... $2699 $2499 ... Large Oval TRAMPOLINE ... $2299 $2099 ... Medium Oval TRAMPOLINE ... $1999 $1799 ... Compact Oval TRAMPOLINE ... $1799 $1749 ... Compact Round TRAMPOLINE ... $1699 $1649"
           }
         ],
         "examples": [
           {
             "product": "Jumbo Oval Trampoline",
-            "saving": "$1000 off (was $4399, now $3399)",
+            "saving": "$1000 off",
             "source": "structured",
             "evidence": "Jumbo Oval Trampoline, variant Classic, price 3399, was 4399, saving 1000, savingPercent 23"
           },
           {
             "product": "Large Square Trampoline",
-            "saving": "$200 off (was $2699, now $2499)",
+            "saving": "$200 off",
             "source": "structured",
             "evidence": "Large Square Trampoline, variant Classic, price 2499, was 2699, saving 200, savingPercent 7"
           },
           {
             "product": "Large Oval Trampoline",
-            "saving": "$200 off (was $2299, now $2099)",
+            "saving": "$200 off",
             "source": "structured",
             "evidence": "Large Oval Trampoline, variant Classic, price 2099, was 2299, saving 200, savingPercent 9"
           },
           {
             "product": "Medium Oval Trampoline",
-            "saving": "$200 off (was $1999, now $1799)",
+            "saving": "$200 off",
             "source": "structured",
             "evidence": "Medium Oval Trampoline, variant Classic, price 1799, was 1999, saving 200, savingPercent 10"
           }
@@ -59,7 +277,7 @@
         "conditions": []
       },
       "droppedFacts": [],
-      "paragraph": "The Cyber Monday sale takes up to $1000 off trampolines, with the full $1000 off the Jumbo Oval. The Large Square, Large Oval and Medium Oval models each have $200 off.",
+      "paragraph": "The Cyber Monday sale takes up to $1000 off trampolines, with $1000 off the Jumbo Oval and $200 off the Large Square, Large Oval and Medium Oval. The Compact Oval and Compact Round are also reduced. It ends 3 December.",
       "prices": [
         {
           "product": "Jumbo Oval Trampoline",
@@ -259,73 +477,69 @@
       "brand": "Lifespan Kids",
       "status": "published",
       "reason": null,
+      "ends": "2026-12-07",
       "facts": {
         "trampolineDeal": true,
         "saleName": "Black Friday Deals",
         "ends": "Dec 7th",
         "offers": [
           {
-            "offer": "Black Friday Deals spend & save - up to $350 off",
+            "offer": "Spend & Save - up to $350 off",
             "source": "text",
             "evidence": "BLACK FRIDAY DEALS! Spend & Save - Up to $350 Off - Ends Dec 7th"
           },
           {
-            "offer": "Spend & save tiers: Spend Over $300 Get $15 Off, Spend Over $500 Get $30 Off, Spend Over $1,000 Get $70 Off, Spend Over $1,500 Get $120 Off, Spend Over $2,000 Get $200 Off, Spend Over $3,000 Get $350 Off",
+            "offer": "Spend & Save tiers: Spend Over $300 Get $15 Off; Spend Over $500 Get $30 Off; Spend Over $1,000 Get $70 Off; Spend Over $1,500 Get $120 Off; Spend Over $2,000 Get $200 Off; Spend Over $3,000 Get $350 Off",
             "source": "image",
             "evidence": "Spend Over $300 Get $15 Off ... Spend Over $500 Get $30 Off ... Spend Over $1,000 Get $70 Off ... Spend Over $1,500 Get $120 Off ... Spend Over $2,000 Get $200 Off ... Spend Over $3,000 Get $350 Off"
           },
           {
-            "offer": "Trampolines reduced below RRP, with discounts up to 39% off",
+            "offer": "Trampolines reduced below RRP, up to 39% off",
             "source": "text",
-            "evidence": "-39%\nBounceZone M Rectangular Spring Trampoline Set\n$1,478.00$899.00"
+            "evidence": "-39% BounceZone M Rectangular Spring Trampoline Set $1,478.00$899.00"
           }
         ],
         "examples": [
           {
             "product": "BounceZone M Rectangular Spring Trampoline Set",
-            "saving": "-39% (RRP $1,478.00, now $899.00)",
+            "saving": "-39% ($1,478.00 to $899.00)",
             "source": "text",
-            "evidence": "-39%\nBounceZone M Rectangular Spring Trampoline Set\n$1,478.00$899.00"
+            "evidence": "-39% BounceZone M Rectangular Spring Trampoline Set $1,478.00$899.00"
           },
           {
             "product": "BounceZone Round Spring Trampoline - S (8ft)",
-            "saving": "-35% (RRP $719.00, now $469.00)",
+            "saving": "-35% ($719.00 to $469.00)",
             "source": "text",
-            "evidence": "-35%\nBounceZone Round Spring Trampoline - S (8ft)\n$719.00$469.00"
+            "evidence": "-35% BounceZone Round Spring Trampoline - S (8ft) $719.00$469.00"
           },
           {
             "product": "BounceZone Round Spring Trampoline - L (12ft)",
-            "saving": "-30% (RRP $1,099.00, now $769.00)",
+            "saving": "-30% ($1,099.00 to $769.00)",
             "source": "text",
-            "evidence": "-30%\nBounceZone Round Spring Trampoline - L (12ft)\n$1,099.00$769.00"
+            "evidence": "-30% BounceZone Round Spring Trampoline - L (12ft) $1,099.00$769.00"
           },
           {
             "product": "8ft HyperJump3 Springless Trampoline",
-            "saving": "-29% (RRP $749.00, now $529.00)",
+            "saving": "-29% ($749.00 to $529.00)",
             "source": "text",
-            "evidence": "-29%\n8ft HyperJump3 Springless Trampoline\n$749.00$529.00"
+            "evidence": "-29% 8ft HyperJump3 Springless Trampoline $749.00$529.00"
           }
         ],
         "conditions": [
           {
-            "condition": "Spend & save offer is valid on selected items only",
+            "condition": "Spend & Save offer valid on selected items only",
             "source": "image",
             "evidence": "Offer Valid on selected items only. T&Cs Apply."
           },
           {
-            "condition": "Minimum spend of over $300 required for the smallest $15 discount, with $350 off requiring spend over $3,000",
-            "source": "image",
-            "evidence": "Spend Over $300 Get $15 Off ... Spend Over $3,000 Get $350 Off"
-          },
-          {
-            "condition": "Trampoline savings are measured against RRP",
+            "condition": "Trampoline sale prices are measured against RRP",
             "source": "text",
-            "evidence": "RRP $1,478.00\n$899.00"
+            "evidence": "BounceZone Round Spring Trampoline - S (8ft) In stock RRP $719.00 $469.00"
           }
         ]
       },
       "droppedFacts": [],
-      "paragraph": "The Black Friday deals include a spend and save tier of up to $350 off, which needs a spend over $3,000, with $15 off starting at a spend over $300 on selected items. Trampolines are also reduced by up to 39% off RRP, including 39% off the BounceZone M Rectangular set and 35% off the 8ft round model. Ends 7 December.",
+      "paragraph": "Black Friday deals include spend and save tiers worth up to $350 off selected items, starting with $15 off orders over $300. Trampolines are reduced by up to 39% below RRP, which covers the BounceZone M rectangular set, 35% off the 8ft round and 29% off the 8ft HyperJump3 springless. The sale ends 7 December.",
       "prices": [
         {
           "product": "Swish Basketball Ring with BR10 Bracket BounceZone Round Trampoline",
@@ -771,22 +985,28 @@
     },
     {
       "brand": "Web and Warehouse",
-      "status": "published",
-      "reason": null,
+      "status": "no-end-date",
+      "reason": "no end date (none shown)",
+      "ends": null,
       "facts": {
         "trampolineDeal": true,
         "saleName": "Black Friday Sale",
         "ends": null,
         "offers": [
           {
-            "offer": "Up to 40% off in the Black Friday Sale",
+            "offer": "Black Friday Sale: save up to 40%",
             "source": "text",
-            "evidence": "BLACK FRIDAY SALE: SAVE UP TO 40%"
+            "evidence": "BLACK FRIDAY SALE: SAVE UP TO 40% ... Shop the Black Friday sale"
           },
           {
-            "offer": "Trampolines Direct trampolines from $449",
+            "offer": "Christmas Savings: save up to 30%",
             "source": "image",
-            "evidence": "BLACK FRIDAY SALE Up to 40% off Trampolines Direct from $449"
+            "evidence": "CHRISTMAS SAVINGS SAVE UP TO 30% SHOP NOW"
+          },
+          {
+            "offer": "Discounts on trampolines and trampoline bundle deals across the Sale range",
+            "source": "text",
+            "evidence": "Sale ... You can also save big with our bundle deals!"
           }
         ],
         "examples": [
@@ -794,116 +1014,130 @@
             "product": "ACON X 17ft Trampoline with Net Enclosure and Ladder - Black - Peak Performance Bundle",
             "saving": "Save $1,598",
             "source": "text",
-            "evidence": "$7,199\nwas $8,797\nSave $1,598\n+ Free delivery*\nFree delivery to many addresses. Check yours.\nACON X 17ft Trampoline with Net Enclosure and Ladder - Black - Peak Performance Bundle"
+            "evidence": "$7,199 was $8,797 Save $1,598 ... ACON X 17ft Trampoline with Net Enclosure and Ladder - Black - Peak Performance Bundle"
           },
           {
-            "product": "ACON 16 HD Rectangle Trampoline Fun Bundle",
+            "product": "ACON Freestyle Mini Trampoline Peak Tumble Bundle",
             "saving": "Save $799",
             "source": "text",
-            "evidence": "$3,299\nwas $4,098\nSave $799\n+ Free delivery*\nFree delivery to many addresses. Check yours.\nACON 16 HD Rectangle Trampoline Fun Bundle"
+            "evidence": "$1,199 was $1,998 Save $799 ... ACON Freestyle Mini Trampoline Peak Tumble Bundle"
+          },
+          {
+            "product": "ACON 16 HD Rectangle Trampoline Sun Bundle",
+            "saving": "Save $749",
+            "source": "text",
+            "evidence": "$3,099 was $3,848 Save $749 ... ACON 16 HD Rectangle Trampoline Sun Bundle"
           },
           {
             "product": "GeeTramp Force Pro 14ft x 16ft Rectangle Trampoline Essentials Bundle",
-            "saving": "Save $744",
+            "saving": "Save $544",
             "source": "text",
-            "evidence": "$3,499\nwas $4,243\nSave $744\n+ Free delivery*\nFree delivery to many addresses. Check yours.\nGeeTramp Force Pro 14ft x 16ft Rectangle Trampoline Essentials Bundle"
-          },
-          {
-            "product": "Trampolines Direct 9ft x 14ft Rectangle Trampoline - Family Fun Bundle",
-            "saving": "Save $568",
-            "source": "text",
-            "evidence": "$975\nwas $1,543\nSave $568\n+ Free delivery*\nFree delivery to many addresses. Check yours.\nTrampolines Direct 9ft x 14ft Rectangle Trampoline - Family Fun Bundle"
+            "evidence": "$3,699 was $4,243 Save $544 ... GeeTramp Force Pro 14ft x 16ft Rectangle Trampoline Essentials Bundle"
           }
         ],
-        "conditions": []
+        "conditions": [
+          {
+            "condition": "Advertised savings are measured against the listed \"was\" prices",
+            "source": "text",
+            "evidence": "$1,699 was $1,999 Save $300"
+          }
+        ]
       },
       "droppedFacts": [],
-      "paragraph": "The Black Friday sale takes up to 40% off, with $1,598 off the ACON X 17ft Peak Performance Bundle and $799 off the ACON 16 HD Rectangle Fun Bundle. The GeeTramp Force Pro 14ft x 16ft Essentials Bundle is $744 off, and the Trampolines Direct 9ft x 14ft Family Fun Bundle is $568 off.",
+      "paragraph": null,
       "prices": null
     },
     {
       "brand": "Jumpflex",
-      "status": "published",
-      "reason": null,
+      "status": "no-end-date",
+      "reason": "no end date (\"Sunday\" could not be read as a date)",
+      "ends": null,
       "facts": {
         "trampolineDeal": true,
-        "saleName": null,
-        "ends": null,
+        "saleName": "XMAS COUNTDOWN",
+        "ends": "Sunday",
         "offers": [
           {
-            "offer": "Free JUMPSLIDE™ worth $179.95 with every trampoline",
+            "offer": "Free PROJAM Basketball Hoop & Ball as a weekend bonus",
             "source": "text",
-            "evidence": "FREE JUMPSLIDE™ worth $179.95 with every trampoline! + FREE SHIPPING*"
-          }
-        ],
-        "examples": [],
-        "conditions": []
-      },
-      "droppedFacts": [],
-      "paragraph": "Every trampoline comes with a free JUMPSLIDE worth $179.95.",
-      "prices": null
-    },
-    {
-      "brand": "Oz Trampolines",
-      "status": "published",
-      "reason": null,
-      "facts": {
-        "trampolineDeal": true,
-        "saleName": null,
-        "ends": null,
-        "offers": [
-          {
-            "offer": "Save up to 30% and free express delivery across the site",
-            "source": "text",
-            "evidence": "Sale Now On! Save up to 30% and free express delivery"
-          },
-          {
-            "offer": "OzUltimate Trampolines packages: save up to $495 or 30%, including free delivery, anchor kit, ladder and children's safety tip book",
-            "source": "text",
-            "evidence": "OZULTIMATE TRAMPOLINES PACKAGES SAVE UP TO $495 OR 30%* ... + FREE DELIVERY ... + ANCHOR KIT ... + LADDER ... + FULL OF BOUNCE Childrens safety tip book."
-          },
-          {
-            "offer": "Summit Trampolines packages: save up to $395 or 30%, including free delivery, anchor kit, ladder and children's safety tip book",
-            "source": "text",
-            "evidence": "SUMMIT TRAMPOLINES PACKAGES SAVE UP TO $395 OR 30%* ... + FREE DELIVERY ... + ANCHOR KIT ... + LADDER ... + FULL OF BOUNCE Childrens safety tip book."
-          },
-          {
-            "offer": "In-Ground Trampoline packages: save up to $350 plus free extras, including free delivery and children's safety tip book",
-            "source": "text",
-            "evidence": "IN-GROUND TRAMPOLINE PACKAGES SAVE UP TO $350 PLUS FREE EXTRAS ... + FREE DELIVERY ... + FULL OF BOUNCE Childrens safety tip book."
-          },
-          {
-            "offer": "North Trampolines bonus offer: save up to $750 plus free extras, including free delivery and anchor kit",
-            "source": "text",
-            "evidence": "NORTH TRAMPOLINES BONUS OFFER SAVE UP TO $750 PLUS FREE EXTRAS* ... + FREE DELIVERY ... + ANCHOR KIT"
+            "evidence": "XMAS COUNTDOWN! LOW PRICES | Weekend Bonus: FREE PROJAM Basketball Hoop & Ball ends Sunday! While stocks last."
           }
         ],
         "examples": [],
         "conditions": [
           {
-            "condition": "OzUltimate savings are based on RRP of products and the average delivery cost of a 14ft OzUltimate Trampoline",
+            "condition": "While stocks last",
+            "source": "text",
+            "evidence": "Weekend Bonus: FREE PROJAM Basketball Hoop & Ball ends Sunday! While stocks last."
+          }
+        ]
+      },
+      "droppedFacts": [],
+      "paragraph": null,
+      "prices": null
+    },
+    {
+      "brand": "Oz Trampolines",
+      "status": "no-end-date",
+      "reason": "no end date (none shown)",
+      "ends": null,
+      "facts": {
+        "trampolineDeal": true,
+        "saleName": null,
+        "ends": null,
+        "offers": [
+          {
+            "offer": "Save up to 30% and free express delivery",
+            "source": "text",
+            "evidence": "Sale Now On!\nSave up to 30%\nand free express delivery"
+          },
+          {
+            "offer": "OzUltimate Trampolines packages: save up to $495 or 30%, including free delivery, anchor kit, ladder and children's safety tip book",
+            "source": "text",
+            "evidence": "OZULTIMATE TRAMPOLINES PACKAGES\nSAVE UP TO $495 OR 30%* ... + FREE DELIVERY ... + ANCHOR KIT ... + LADDER ... + FULL OF BOUNCE\nChildrens safety tip book."
+          },
+          {
+            "offer": "Summit Trampolines packages: save up to $395 or 30%, including free delivery, anchor kit, ladder and children's safety tip book",
+            "source": "text",
+            "evidence": "SUMMIT TRAMPOLINES PACKAGES\nSAVE UP TO $395 OR 30%* ... + FREE DELIVERY ... + ANCHOR KIT ... + LADDER ... + FULL OF BOUNCE\nChildrens safety tip book."
+          },
+          {
+            "offer": "In-Ground Trampoline packages: save up to $350 plus free extras, including free delivery and children's safety tip book",
+            "source": "text",
+            "evidence": "IN-GROUND TRAMPOLINE PACKAGES\nSAVE UP TO $350 PLUS FREE EXTRAS ... + FREE DELIVERY ... + FULL OF BOUNCE\nChildrens safety tip book."
+          },
+          {
+            "offer": "North Trampolines bonus offer: save up to $750 plus free extras, including free delivery and anchor kit",
+            "source": "text",
+            "evidence": "NORTH TRAMPOLINES BONUS OFFER\nSAVE UP TO $750 PLUS FREE EXTRAS* ... + FREE DELIVERY ... + ANCHOR KIT"
+          }
+        ],
+        "examples": [],
+        "conditions": [
+          {
+            "condition": "OzUltimate saving is based on RRP of products and the average delivery cost of a 14ft OzUltimate Trampoline",
             "source": "text",
             "evidence": "*Savings based on RRP of products and the average delivery cost of a 14ft OzUltimate Trampoline."
           },
           {
-            "condition": "Summit savings are based on RRP of products and the average delivery cost of a 16ft Summit Trampoline",
+            "condition": "Summit saving is based on RRP of products and the average delivery cost of a 16ft Summit Trampoline",
             "source": "text",
             "evidence": "*Savings based on RRP of products and the average delivery cost of a 16ft Summit Trampoline."
           },
           {
-            "condition": "In-ground savings are based on RRP of products and the average delivery cost of a 10 x 14FT In-Ground Trampoline",
+            "condition": "In-ground saving is based on RRP of products and the average delivery cost of a 10 x 14FT In-Ground Trampoline",
             "source": "text",
             "evidence": "*Savings based on RRP of products and the average delivery cost of a 10 x 14FT In-Ground Trampoline."
           },
           {
-            "condition": "North Trampolines savings are based on RRP of products and the average delivery cost of a North Explorer Rectangular 460 Trampoline",
+            "condition": "North saving is based on RRP of products and the average delivery cost of a North Explorer Rectangular 460 Trampoline",
             "source": "text",
             "evidence": "*Savings based on RRP of products and the average delivery cost of a North Explorer Rectangular 460 Trampoline."
           }
         ]
       },
       "droppedFacts": [],
-      "paragraph": "North Trampolines packages have up to $750 off with free delivery and an anchor kit, while OzUltimate packages take up to $495 off and Summit packages up to $395 off, both with free delivery, an anchor kit, ladder and children's safety tip book. In-ground trampoline packages have up to $350 off plus free delivery and a safety tip book, and the rest of the site is up to 30% off with free express delivery.",
+      "paragraph": null,
       "prices": null
     }
   ]
