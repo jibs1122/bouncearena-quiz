@@ -15,6 +15,7 @@ import MonthYear from '@/components/MonthYear';
 import SmartLink from '@/components/SmartLink';
 import YouTubeEmbed from '@/components/YouTubeEmbed';
 import MdxTable from '@/components/MdxTable';
+import BuyButton from '@/components/BuyButton';
 import { Deal, LiveDeals } from '@/components/LiveDeals';
 import { StaticLoadTestDiagram } from '@/components/WeightDiagrams';
 
@@ -239,7 +240,7 @@ export default async function PostPage(
         prose-blockquote:border-[#247f7a] prose-blockquote:text-black/60">
         <MDXRemote
           source={body}
-          components={{ YouTubeEmbed, ArticleQuizCta, MonthYear, Deal, LiveDeals, StaticLoadTestDiagram, a: SmartLink, table: MdxTable }}
+          components={{ YouTubeEmbed, ArticleQuizCta, BuyButton, MonthYear, Deal, LiveDeals, StaticLoadTestDiagram, a: SmartLink, table: MdxTable }}
           options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }}
         />
       </div>
