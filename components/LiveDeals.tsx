@@ -10,12 +10,14 @@ function todayIso(): string {
   }).format(new Date());
 }
 
+/** A sale with no end date stays live until the monthly run rewrites the section. */
 function isLive(ends: unknown): boolean {
+  if (ends === undefined) return true;
   return typeof ends === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(ends) && ends >= todayIso();
 }
 
-/** One sale in the deals post. Renders nothing once its end date has passed. */
-export function Deal({ ends, children }: { brand?: string; ends: string; children: ReactNode }) {
+/** One sale in the deals post. Renders nothing once its end date, if it has one, has passed. */
+export function Deal({ ends, children }: { brand?: string; ends?: string; children: ReactNode }) {
   return isLive(ends) ? <>{children}</> : null;
 }
 
@@ -31,7 +33,7 @@ export function LiveDeals({ checked, children }: { checked: string; children?: R
   return (
     <>
       <p>We last checked brand sites on {checked} and check on the 1st of each month.</p>
-      {live.length > 0 ? live : <p>No trampoline sale with a published end date is running right now.</p>}
+      {live.length > 0 ? live : <p>No trampoline sale is running right now.</p>}
     </>
   );
 }

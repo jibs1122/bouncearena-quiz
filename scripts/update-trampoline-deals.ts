@@ -2,8 +2,9 @@
  * Rewrites the "sales on now" section of content/blog/trampoline-deals-sales.mdx and adds last
  * month's brands to the "Previous sales" list.
  *
- * Only sales with an end date that hasn't passed are published, and each one hides itself on
- * the page once its end date passes. A sale with no end date is left out and listed in the report.
+ * Sales that haven't ended are published. A dated sale hides itself on the page once its end
+ * date passes; a sale with no end date says so and stays until the next run. A brand we hold a
+ * promo code for is still listed with its code, under "Promo codes", when it has no sale on.
  *
  * For each brand: load its pages in a real browser, read structured price data where the
  * store exposes it, have Claude record the trampoline deal as facts, keep only facts that
@@ -24,7 +25,7 @@ import { capturePage, launchBrowser, type PageCapture } from './deals/capture';
 import { extractFacts, transcribeBanners, writeParagraph, type Facts } from './deals/claude';
 import { checkParagraph, factsForWriter, verifyFacts, type DroppedFact } from './deals/checks';
 import { parseEndDate } from './deals/endDate';
-import { dealBlock, liveSection, previousLine, updatePost } from './deals/page';
+import { codeOnlyBlock, dealBlock, liveSection, previousLine, updatePost } from './deals/page';
 import {
   fetchShopifyTrampolines,
   parseVulyTiles,
@@ -38,7 +39,7 @@ const HISTORY_DIR = path.join(ROOT, 'deals-history');
 const CACHE_DIR = path.join(ROOT, '.deals-cache');
 const TIME_ZONE = 'Australia/Melbourne';
 
-type Status = 'published' | 'no-end-date' | 'no-deal' | 'dropped';
+type Status = 'published' | 'no-deal' | 'dropped';
 
 type BrandResult = {
   brand: Brand;
@@ -134,14 +135,15 @@ async function processBrand(brand: Brand, browser: Browser, dates: ReturnType<ty
   const endsIso = parseEndDate(verified.facts.ends, dates.iso);
   if (!endsIso) {
     const shown = verified.facts.ends ? `"${verified.facts.ends}" could not be read as a date` : 'none shown';
-    return Object.assign(result, { status: 'no-end-date' as const, reason: `no end date (${shown})` });
-  }
-  if (endsIso < dates.iso) {
+    result.reason = `published without an end date (${shown})`;
+  } else if (endsIso < dates.iso) {
     return Object.assign(result, { status: 'no-deal' as const, reason: `sale ended ${endsIso}`, endsIso });
   }
-  result.endsIso = endsIso;
+  result.endsIso = endsIso ?? undefined;
 
-  const writerFacts = factsForWriter(verified.facts);
+  // An end date we couldn't read ("Sunday") would mislead once the week has passed, so the
+  // writer doesn't see it and the block says no end date was given.
+  const writerFacts = { ...factsForWriter(verified.facts), ends: endsIso ? verified.facts.ends : null };
   let paragraph = await writeParagraph(brand.name, dates.monthYear, writerFacts);
   let problems = checkParagraph(paragraph, writerFacts, pageText, dates.fullDate);
   if (problems.length > 0) {
@@ -155,7 +157,7 @@ async function processBrand(brand: Brand, browser: Browser, dates: ReturnType<ty
   if (!(await linkLoads(browser, brand.saleLink.checkUrl, captures))) {
     return drop(`link target did not load: ${brand.saleLink.checkUrl}`);
   }
-  return Object.assign(result, { status: 'published' as const, block: dealBlock(brand, paragraph, endsIso) });
+  return Object.assign(result, { status: 'published' as const, block: dealBlock(brand, paragraph, endsIso ?? null) });
 }
 
 /** Brands that had a sale in the most recent run before this month, for the previous-sales list. */
@@ -193,8 +195,7 @@ function report(results: BrandResult[], dates: ReturnType<typeof dateParts>): st
   const lines = [`# Trampoline deals: ${dates.monthYear}`, '', `Checked ${dates.fullDate}.`, ''];
   for (const result of results) {
     const label = {
-      published: 'Published',
-      'no-end-date': 'Left out (sale has no end date)',
+      published: result.endsIso ? 'Published' : 'Published (no end date given)',
       'no-deal': 'Left out (no trampoline sale running)',
       dropped: 'Left out (failed a check)',
     }[result.status];
@@ -257,10 +258,10 @@ async function main() {
     await fs.appendFile(process.env.GITHUB_OUTPUT, `needs_attention=${needsAttention}\n`);
   }
 
-  // Soonest-ending first.
+  // Soonest-ending first, then sales with no end date.
   const blocks = results
     .filter((r) => r.status === 'published')
-    .sort((a, b) => (a.endsIso as string).localeCompare(b.endsIso as string))
+    .sort((a, b) => (a.endsIso ?? '9999').localeCompare(b.endsIso ?? '9999'))
     .map((r) => r.block as string);
 
   if (results.every((r) => r.status === 'dropped')) {
@@ -269,7 +270,13 @@ async function main() {
     return;
   }
 
-  const section = liveSection(dates.fullDate, blocks);
+  // A brand we hold a code for is still listed with its code when it has no sale on.
+  const codeBlocks = results
+    .filter((r) => r.status === 'no-deal')
+    .map((r) => codeOnlyBlock(r.brand))
+    .filter((block): block is string => block !== null);
+
+  const section = liveSection(dates.fullDate, blocks, codeBlocks);
   if (options.dryRun) {
     console.log(`\n${section}\n${reportText}`);
     return;

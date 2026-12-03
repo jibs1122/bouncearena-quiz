@@ -29,22 +29,45 @@ function linkLine(link: DealLink, partner: boolean): string {
     : `<a href="${link.href}" target="_blank" rel="nofollow noopener noreferrer">${link.label}</a>`;
 }
 
+const NO_END_DATE = 'No end date is given.';
+
 /**
  * One live sale. <Deal> hides itself once `ends` has passed (Melbourne time), so a sale that
- * finishes between monthly runs drops off the page at the next daily revalidation.
+ * finishes between monthly runs drops off the page at the next daily revalidation. A sale with
+ * no end date has no `ends`, says so, and stays until the next run rewrites the section.
  */
-export function dealBlock(brand: Brand, paragraph: string, endsIso: string): string {
+export function dealBlock(brand: Brand, paragraph: string, endsIso: string | null): string {
   const code = codeSentence(brand);
-  const body = code ? `${paragraph} ${code}` : paragraph;
-  return `<Deal brand="${brand.name}" ends="${endsIso}">\n\n### ${brand.name}\n\n${body}\n\n${linkLine(brand.saleLink, brand.partner)}\n\n</Deal>`;
+  const body = [paragraph, endsIso ? null : NO_END_DATE, code].filter(Boolean).join(' ');
+  const ends = endsIso ? ` ends="${endsIso}"` : '';
+  return `<Deal brand="${brand.name}"${ends}>\n\n### ${brand.name}\n\n${body}\n\n${linkLine(brand.saleLink, brand.partner)}\n\n</Deal>`;
 }
 
-export function liveSection(checkedOn: string, blocks: string[]): string {
+/**
+ * A brand we hold a code for that has no sale on. It sits outside <LiveDeals>, and the next
+ * monthly run rewrites it.
+ */
+export function codeOnlyBlock(brand: Brand): string | null {
+  const code = codeSentence(brand);
+  if (!code || !brand.promo) return null;
+  // A retailer code covers the makers it stocks, so name them.
+  const stocked = (brand.promo.appliesTo ?? []).filter((name) => name !== brand.name);
+  const stocks = stocked.length > 1
+    ? `${brand.name} stocks ${stocked.slice(0, -1).join(', ')} and ${stocked.at(-1)}. `
+    : '';
+  return `### ${brand.name}\n\n${stocks}${code}\n\n${linkLine(brand.noSaleLink, brand.partner)}`;
+}
+
+export const CODES_HEADING = '## Promo codes';
+const CODES_INTRO = 'These stores have a promo code but no sale on.';
+
+export function liveSection(checkedOn: string, blocks: string[], codeBlocks: string[] = []): string {
   return [
     LIVE_HEADING,
     `<LiveDeals checked="${checkedOn}">`,
     ...blocks,
     '</LiveDeals>',
+    ...(codeBlocks.length > 0 ? [CODES_HEADING, CODES_INTRO, ...codeBlocks] : []),
     QUIZ_CTA_BLOCK,
   ].join('\n\n');
 }

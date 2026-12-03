@@ -55,7 +55,7 @@ export default function AboutPage() {
               your yard, jumpers and budget.
             </li>
             <li>
-              <strong className="text-black">Deals.</strong> Trampoline sales that have an end date.
+              <strong className="text-black">Deals.</strong> Trampoline sales running in Australia, checked each month.
             </li>
           </ul>
         </section>

@@ -59,7 +59,7 @@ For each brand in `scripts/deals/brands.ts`, the script:
 3. Has Claude record the trampoline deal as facts, each with the exact words it came from.
 4. Keeps only facts whose quotes and numbers appear in the captured evidence. A fact read only from a banner image must also appear in a second, independent transcription of the banners.
 5. Has Claude write the paragraph from those facts alone, so it never sees the brand's own wording. The paragraph is checked for invented numbers, sale prices (savings only), hype and calls to action, em dashes, and any 8-word run copied from the brand's page. It gets one rewrite; a second failure leaves the brand out.
-6. Adds the link and promo code in code. Links come from `brands.ts` (partner links carry affiliate tracking), and codes come from `lib/promoCtas.ts`. A brand with a code but no sale is still listed with its code.
+6. Adds the link and promo code in code. Links come from `brands.ts` (partner links carry affiliate tracking), and codes come from `lib/promoCtas.ts`. A brand with a code but no sale is still listed with its code under **Promo codes**, linked through its affiliate link.
 7. Opens the link target in the browser before publishing.
 
 A brand that fails a step is left out rather than published. The workflow opens a GitHub issue listing what was left out and why, and keeps the screenshots, page text and report as a run artifact for 90 days. Each run's facts and prices are saved to `deals-history/YYYY-MM.json`.
