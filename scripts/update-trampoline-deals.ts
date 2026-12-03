@@ -1,5 +1,9 @@
 /**
- * Adds this month's section to content/blog/trampoline-deals-sales.mdx.
+ * Rewrites the "sales on now" section of content/blog/trampoline-deals-sales.mdx and adds last
+ * month's brands to the "Previous sales" list.
+ *
+ * Only sales with an end date that hasn't passed are published, and each one hides itself on
+ * the page once its end date passes. A sale with no end date is left out and listed in the report.
  *
  * For each brand: load its pages in a real browser, read structured price data where the
  * store exposes it, have Claude record the trampoline deal as facts, keep only facts that
@@ -19,7 +23,8 @@ import { BRANDS, type Brand } from './deals/brands';
 import { capturePage, launchBrowser, type PageCapture } from './deals/capture';
 import { extractFacts, transcribeBanners, writeParagraph, type Facts } from './deals/claude';
 import { checkParagraph, factsForWriter, verifyFacts, type DroppedFact } from './deals/checks';
-import { brandBlock, insertMonthSection, monthSection } from './deals/page';
+import { parseEndDate } from './deals/endDate';
+import { dealBlock, liveSection, previousLine, updatePost } from './deals/page';
 import {
   fetchShopifyTrampolines,
   parseVulyTiles,
@@ -33,7 +38,7 @@ const HISTORY_DIR = path.join(ROOT, 'deals-history');
 const CACHE_DIR = path.join(ROOT, '.deals-cache');
 const TIME_ZONE = 'Australia/Melbourne';
 
-type Status = 'published' | 'code-only' | 'no-deal' | 'dropped';
+type Status = 'published' | 'no-end-date' | 'no-deal' | 'dropped';
 
 type BrandResult = {
   brand: Brand;
@@ -42,6 +47,8 @@ type BrandResult = {
   block?: string;
   paragraph?: string;
   facts?: Facts;
+  /** The sale's end date as YYYY-MM-DD, when one could be read. */
+  endsIso?: string;
   droppedFacts: DroppedFact[];
   copyProblems: string[];
   structured?: StructuredData;
@@ -68,6 +75,7 @@ function dateParts(now: Date) {
     month: format({ month: 'long' }),
     day: format({ day: 'numeric', month: 'long' }),
     fullDate: format({ day: 'numeric', month: 'long', year: 'numeric' }),
+    iso: `${format({ year: 'numeric' })}-${format({ month: '2-digit' })}-${format({ day: '2-digit' })}`,
     key: `${format({ year: 'numeric' })}-${format({ month: '2-digit' })}`,
   };
 }
@@ -110,11 +118,7 @@ async function processBrand(brand: Brand, browser: Browser, dates: ReturnType<ty
   result.facts = facts;
   const pageText = loaded.map((capture) => capture.text).join('\n');
 
-  if (!facts.trampolineDeal) {
-    if (!brand.promo) return Object.assign(result, { status: 'no-deal' as const });
-    const paragraph = `${brand.name} wasn't running a trampoline sale on ${dates.day}.`;
-    return finish(result, brand, browser, captures, paragraph, false, 'code-only');
-  }
+  if (!facts.trampolineDeal) return Object.assign(result, { status: 'no-deal' as const });
 
   const usesImages = [...facts.offers, ...facts.examples, ...facts.conditions].some((f) => f.source === 'image');
   const bannerText = usesImages ? await transcribeBanners(loaded.flatMap((capture) => capture.screenshots)) : [];
@@ -127,6 +131,16 @@ async function processBrand(brand: Brand, browser: Browser, dates: ReturnType<ty
     return drop('a sale was found but none of its details could be traced to the evidence');
   }
 
+  const endsIso = parseEndDate(verified.facts.ends, dates.iso);
+  if (!endsIso) {
+    const shown = verified.facts.ends ? `"${verified.facts.ends}" could not be read as a date` : 'none shown';
+    return Object.assign(result, { status: 'no-end-date' as const, reason: `no end date (${shown})` });
+  }
+  if (endsIso < dates.iso) {
+    return Object.assign(result, { status: 'no-deal' as const, reason: `sale ended ${endsIso}`, endsIso });
+  }
+  result.endsIso = endsIso;
+
   const writerFacts = factsForWriter(verified.facts);
   let paragraph = await writeParagraph(brand.name, dates.monthYear, writerFacts);
   let problems = checkParagraph(paragraph, writerFacts, pageText, dates.fullDate);
@@ -138,23 +152,30 @@ async function processBrand(brand: Brand, browser: Browser, dates: ReturnType<ty
   result.copyProblems = problems;
   if (problems.length > 0) return drop('the paragraph failed the copy checks twice');
 
-  return finish(result, brand, browser, captures, paragraph, true, 'published');
+  if (!(await linkLoads(browser, brand.saleLink.checkUrl, captures))) {
+    return drop(`link target did not load: ${brand.saleLink.checkUrl}`);
+  }
+  return Object.assign(result, { status: 'published' as const, block: dealBlock(brand, paragraph, endsIso) });
 }
 
-async function finish(
-  result: BrandResult,
-  brand: Brand,
-  browser: Browser,
-  captures: PageCapture[],
-  paragraph: string,
-  onSale: boolean,
-  status: Status,
-): Promise<BrandResult> {
-  const link = onSale ? brand.saleLink : brand.noSaleLink;
-  if (!(await linkLoads(browser, link.checkUrl, captures))) {
-    return Object.assign(result, { status: 'dropped' as const, reason: `link target did not load: ${link.checkUrl}` });
+/** Brands that had a sale in the most recent run before this month, for the previous-sales list. */
+async function lastMonthLine(key: string): Promise<string | null> {
+  let files: string[];
+  try {
+    files = await fs.readdir(HISTORY_DIR);
+  } catch {
+    return null;
   }
-  return Object.assign(result, { status, paragraph, block: brandBlock(brand, paragraph, onSale) });
+  const last = files.filter((f) => /^\d{4}-\d{2}\.json$/.test(f) && f.slice(0, 7) < key).sort().at(-1);
+  if (!last) return null;
+  const history = JSON.parse(await fs.readFile(path.join(HISTORY_DIR, last), 'utf8')) as {
+    brands: { brand: string; status: string; facts: { trampolineDeal: boolean } | null }[];
+  };
+  const [year, month] = last.slice(0, 7).split('-').map(Number);
+  const monthYear = new Intl.DateTimeFormat('en-AU', { month: 'long', year: 'numeric', timeZone: 'UTC' })
+    .format(new Date(Date.UTC(year, month - 1, 15)));
+  const hadSale = history.brands.filter((b) => b.facts?.trampolineDeal && b.status !== 'dropped').map((b) => b.brand);
+  return previousLine(monthYear, hadSale);
 }
 
 async function saveCaptures(key: string, brand: Brand, captures: PageCapture[]) {
@@ -173,8 +194,8 @@ function report(results: BrandResult[], dates: ReturnType<typeof dateParts>): st
   for (const result of results) {
     const label = {
       published: 'Published',
-      'code-only': 'Published (no sale, promo code only)',
-      'no-deal': 'Left out (no trampoline sale)',
+      'no-end-date': 'Left out (sale has no end date)',
+      'no-deal': 'Left out (no trampoline sale running)',
       dropped: 'Left out (failed a check)',
     }[result.status];
     lines.push(`## ${result.brand.name}: ${label}`, '');
@@ -236,32 +257,35 @@ async function main() {
     await fs.appendFile(process.env.GITHUB_OUTPUT, `needs_attention=${needsAttention}\n`);
   }
 
-  // Sales first, then brands listed only for their promo code.
-  const blocks = [
-    ...results.filter((r) => r.status === 'published'),
-    ...results.filter((r) => r.status === 'code-only'),
-  ].map((r) => r.block as string);
+  // Soonest-ending first.
+  const blocks = results
+    .filter((r) => r.status === 'published')
+    .sort((a, b) => (a.endsIso as string).localeCompare(b.endsIso as string))
+    .map((r) => r.block as string);
 
-  if (blocks.length === 0) {
-    console.error('Nothing passed the checks, so the post was not changed. See .deals-cache/report.md.');
+  if (results.every((r) => r.status === 'dropped')) {
+    console.error('Every brand failed a check, so the post was not changed. See .deals-cache/report.md.');
     process.exitCode = 1;
     return;
   }
 
-  const section = monthSection(dates.monthYear, blocks);
+  const section = liveSection(dates.fullDate, blocks);
   if (options.dryRun) {
     console.log(`\n${section}\n${reportText}`);
     return;
   }
 
   const post = await fs.readFile(POST_FILE, 'utf8');
-  await fs.writeFile(POST_FILE, insertMonthSection(post, section, dates.monthYear));
+  const updated = updatePost(post, section, await lastMonthLine(dates.key))
+    .replace(/^date: ".*"$/m, `date: "${dates.iso}"`);
+  await fs.writeFile(POST_FILE, updated);
 
   await fs.mkdir(HISTORY_DIR, { recursive: true });
   const history = results.map((r) => ({
     brand: r.brand.name,
     status: r.status,
     reason: r.reason ?? null,
+    ends: r.endsIso ?? null,
     facts: r.facts ?? null,
     droppedFacts: r.droppedFacts,
     paragraph: r.paragraph ?? null,
@@ -272,7 +296,7 @@ async function main() {
     `${JSON.stringify({ checked: dates.fullDate, brands: history }, null, 2)}\n`,
   );
 
-  console.log(`\nUpdated ${path.relative(ROOT, POST_FILE)} with ${blocks.length} brand(s).\n\n${reportText}`);
+  console.log(`\nUpdated ${path.relative(ROOT, POST_FILE)} with ${blocks.length} live sale(s).\n\n${reportText}`);
 }
 
 main().catch((error) => {

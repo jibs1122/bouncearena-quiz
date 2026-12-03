@@ -15,6 +15,7 @@ import MonthYear from '@/components/MonthYear';
 import SmartLink from '@/components/SmartLink';
 import YouTubeEmbed from '@/components/YouTubeEmbed';
 import MdxTable from '@/components/MdxTable';
+import { Deal, LiveDeals } from '@/components/LiveDeals';
 
 export const revalidate = 86400;
 
@@ -233,10 +234,21 @@ export default async function PostPage(
         prose-blockquote:border-[#247f7a] prose-blockquote:text-black/60">
         <MDXRemote
           source={body}
-          components={{ YouTubeEmbed, ArticleQuizCta, MonthYear, a: SmartLink, table: MdxTable }}
+          components={{ YouTubeEmbed, ArticleQuizCta, MonthYear, Deal, LiveDeals, a: SmartLink, table: MdxTable }}
           options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }}
         />
       </div>
+
+      {post.category === 'reviews' && (
+        <section className="mt-10 rounded-2xl border border-black/[0.08] bg-black/[0.02] p-6 text-black/70 leading-relaxed">
+          <h2 className="text-lg font-bold text-black mb-2">Review disclosure</h2>
+          <p>
+            We paid the reviewer a production fee for their time. The trampoline was already
+            owned by the reviewer and the opinions expressed are their own. The brand did not
+            approve or edit this review.
+          </p>
+        </section>
+      )}
 
       {/* Quiz CTA */}
       {!hasInlineQuizCta && <ArticleQuizCta className="mt-12" />}

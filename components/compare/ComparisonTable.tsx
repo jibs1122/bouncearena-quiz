@@ -211,7 +211,8 @@ function groupFootprint(group: GroupedTrampoline): number {
  * pages resolve to ten rows). Families are already collapsed by groupRows; this
  * caps how many columns one side contributes.
  */
-const MAX_COLUMNS_PER_SIDE = 5;
+// Six fits every Vuly family (Junior through Thunder 2 Pro).
+const MAX_COLUMNS_PER_SIDE = 6;
 
 function limitGroups(groups: GroupedTrampoline[]): { shown: GroupedTrampoline[]; hidden: number } {
   if (groups.length <= MAX_COLUMNS_PER_SIDE) return { shown: groups, hidden: 0 };

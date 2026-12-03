@@ -53,6 +53,12 @@ const SIZE_GAP_CM = 60;
 // A trampoline of at least this footprint counts as full-size for price/weight
 // comparisons, so a brand's toddler model never sets its headline numbers.
 const FULL_SIZE_CM = 300;
+/**
+ * The "starts lower" price line has to agree with the table's "from" price, so it counts any
+ * backyard trampoline (an 8 ft is about 290 cm overall) and only leaves out minis and junior
+ * trampolines.
+ */
+const PRICE_FLOOR_CM = 250;
 
 function formatAud(value: number): string {
   return `$${value.toLocaleString('en-AU')}`;
@@ -222,7 +228,7 @@ function possessive(name: string): string {
 function cheapestFullSize(summary: SideSummary): PricePick | null {
   return (
     summary.rows
-      .filter(isFullSize)
+      .filter((row) => (longestFootprintCm(row) ?? 0) >= PRICE_FLOOR_CM)
       .map((row) => (row.priceAud === null ? null : { row, price: row.priceAud }))
       .filter((pick): pick is PricePick => pick !== null)
       .sort((x, y) => x.price - y.price)[0] ?? null

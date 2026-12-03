@@ -41,7 +41,7 @@ const scoringSpec = {
       rules: [
         'backyardSize=not-sure: +12 if fitsYard.medium, else +8 if fitsYard.small, else -20 if fitsYard.large, else -10 if fitsYard.longNarrow, else -20.',
         'backyardSize=long-narrow: +40 for shape oval or rectangle, -10 for square, -20 for round.',
-        'backyardSize=small/medium/large: yard tier small=1, medium=2, large=3. A model fits if any fitsYard tier is <= the yard tier; otherwise -100 hard exclusion.',
+        'backyardSize=small/medium/large: yard tier small=1, medium=2, large=3. A model fits if any fitsYard tier is <= the yard tier; otherwise -100 hard exclusion. fitsYard is checked against the real overall footprint from the Aus tab (small <= 305cm, medium <= 370cm): bands below the smallest size are cleared.',
         'Target tier = yard tier, except jumpers=1-2 caps it at medium (2).',
         'Model offers the target tier: +30. Fits but only in bigger tiers than the target: +15. One tier smaller: +20 for 1-2 jumpers, otherwise +5. Two tiers smaller (small-only model, large yard, 3+ jumpers): -100.',
       ],
@@ -126,7 +126,7 @@ const scoringSpec = {
   ],
   recommendedSizeDisplay: [
     'Single-size models return displaySize.',
-    'Size-aware families and multi-size models choose the size closest to the target feet.',
+    'Size-aware families and multi-size models choose the size closest to the target feet, among the sizes whose overall footprint fits the yard.',
     'Targets: small=8ft (10ft for 3+ jumpers), medium=12ft, large=14ft (12ft for 1-2 jumpers), long-narrow=12ft, not-sure=12ft.',
   ],
   resultBehavior: [

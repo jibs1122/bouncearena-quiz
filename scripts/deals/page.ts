@@ -7,7 +7,8 @@ Our Trampoline Quiz guides you through the key decisions you should make when ch
 
 [Take the Quiz](/quiz)`;
 
-const MONTH_HEADING_PREFIX = '## Australia Trampoline Sales ';
+export const LIVE_HEADING = '## Trampoline sales on now';
+export const PREVIOUS_HEADING = '## Previous sales';
 
 export function codeSentence(brand: Brand): string | null {
   if (!brand.promo) return null;
@@ -28,31 +29,55 @@ function linkLine(link: DealLink, partner: boolean): string {
     : `<a href="${link.href}" target="_blank" rel="nofollow noopener noreferrer">${link.label}</a>`;
 }
 
-export function brandBlock(brand: Brand, paragraph: string, onSale: boolean): string {
+/**
+ * One live sale. <Deal> hides itself once `ends` has passed (Melbourne time), so a sale that
+ * finishes between monthly runs drops off the page at the next daily revalidation.
+ */
+export function dealBlock(brand: Brand, paragraph: string, endsIso: string): string {
   const code = codeSentence(brand);
   const body = code ? `${paragraph} ${code}` : paragraph;
-  return `### ${brand.name}\n\n${body}\n\n${linkLine(onSale ? brand.saleLink : brand.noSaleLink, brand.partner)}`;
+  return `<Deal brand="${brand.name}" ends="${endsIso}">\n\n### ${brand.name}\n\n${body}\n\n${linkLine(brand.saleLink, brand.partner)}\n\n</Deal>`;
 }
 
-export function monthSection(monthYear: string, blocks: string[]): string {
-  return `${MONTH_HEADING_PREFIX}${monthYear}\n\n${blocks.join('\n\n')}\n\n${QUIZ_CTA_BLOCK}\n`;
+export function liveSection(checkedOn: string, blocks: string[]): string {
+  return [
+    LIVE_HEADING,
+    `<LiveDeals checked="${checkedOn}">`,
+    ...blocks,
+    '</LiveDeals>',
+    QUIZ_CTA_BLOCK,
+  ].join('\n\n');
 }
 
-function escapeRegExp(value: string): string {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+/** "- **November 2026:** Vuly, Springfree and Jumpflex." */
+export function previousLine(monthYear: string, brands: string[]): string | null {
+  if (brands.length === 0) return null;
+  const list = brands.length === 1 ? brands[0] : `${brands.slice(0, -1).join(', ')} and ${brands.at(-1)}`;
+  return `- **${monthYear}:** ${list}.`;
 }
 
-/** Replaces this month's section if it exists, otherwise adds it above the previous months. */
-export function insertMonthSection(post: string, section: string, monthYear: string): string {
-  const withoutQuiz = post.replace(new RegExp(`${escapeRegExp(QUIZ_CTA_BLOCK)}\\s*`, 'g'), '').trimEnd();
-  const thisMonth = new RegExp(
-    `^${escapeRegExp(MONTH_HEADING_PREFIX + monthYear)}\\n[\\s\\S]*?(?=^${escapeRegExp(MONTH_HEADING_PREFIX)}|(?![\\s\\S]))`,
-    'm',
-  );
-  const rest = withoutQuiz.replace(thisMonth, '').replace(/\n{3,}/g, '\n\n').trimEnd();
+/**
+ * Swaps the live section for a new one and, when given, adds last month's line to the top of
+ * the previous-sales list (unless that month is already listed).
+ */
+export function updatePost(post: string, live: string, previous: string | null): string {
+  const liveAt = post.indexOf(LIVE_HEADING);
+  const previousAt = post.indexOf(PREVIOUS_HEADING);
+  if (liveAt === -1 || previousAt === -1 || previousAt < liveAt) {
+    throw new Error(`The deals post needs "${LIVE_HEADING}" followed by "${PREVIOUS_HEADING}".`);
+  }
 
-  const firstMonth = rest.search(new RegExp(`^${escapeRegExp(MONTH_HEADING_PREFIX)}`, 'm'));
-  if (firstMonth === -1) throw new Error(`No "${MONTH_HEADING_PREFIX}..." heading found in the deals post.`);
-
-  return `${rest.slice(0, firstMonth)}${section}\n${rest.slice(firstMonth)}`.trimEnd() + '\n';
+  const head = post.slice(0, liveAt);
+  let tail = post.slice(previousAt);
+  if (previous) {
+    const month = previous.match(/\*\*(.+?):\*\*/)?.[1];
+    const listed = month ? tail.includes(`**${month}:**`) : false;
+    if (!listed) {
+      const firstItem = tail.search(/^- /m);
+      tail = firstItem === -1
+        ? `${tail.trimEnd()}\n\n${previous}\n`
+        : `${tail.slice(0, firstItem)}${previous}\n${tail.slice(firstItem)}`;
+    }
+  }
+  return `${head}${live}\n\n${tail.trimEnd()}\n`;
 }

@@ -1,8 +1,10 @@
 import type { Country } from '@/lib/geolocation';
 import { resolveQuizCountry } from '@/lib/geolocation';
-import { getLink } from '@/lib/links';
+import { getLink, isAffiliateLink } from '@/lib/links';
 import {
   compareMatchers,
+  fitYardToFootprints,
+  footprintFitsYard,
   getEligibleTrampolines,
   type MatchReasonBank,
   type SpringType,
@@ -106,6 +108,22 @@ function targetTier(backyardSize: 'small' | 'medium' | 'large', jumpers: JumperC
 
 function largestSizeFt(trampoline: Trampoline): number {
   return Math.max(...trampoline.sizes);
+}
+
+/**
+ * Indexes into `sizes` (and `footprintsCm`) of the sizes whose real footprint
+ * fits the yard. Long-narrow and not-sure yards have no size cap. A model with
+ * no fitting size returns every size; scoreSize already excludes it.
+ */
+function fittingSizeIndexes(trampoline: Trampoline, backyardSize: BackyardSize): number[] {
+  const all = trampoline.sizes.map((_, index) => index);
+  if (backyardSize !== 'small' && backyardSize !== 'medium' && backyardSize !== 'large') return all;
+  const fitting = all.filter((index) => footprintFitsYard(trampoline.footprintsCm[index], backyardSize));
+  return fitting.length > 0 ? fitting : all;
+}
+
+function fittingSizesFt(trampoline: Trampoline, backyardSize: BackyardSize): number[] {
+  return fittingSizeIndexes(trampoline, backyardSize).map((index) => trampoline.sizes[index]);
 }
 
 /** Smallest trampoline (approximate ft) shown to three or more jumpers. */
@@ -268,11 +286,15 @@ export function resolveTrampolineForAnswers(
     return trampoline;
   }
 
+  const footprintsCm = confirmedOptions.map((option) => option.footprintCm);
   return {
     ...trampoline,
     meetsAUStandards: true,
     priceFrom: Math.min(...confirmedOptions.map((option) => option.priceAud)),
     sizes: confirmedOptions.map((option) => option.approximateFt),
+    footprintsCm,
+    // Dropping the smaller sizes can push the model out of a yard band.
+    fitsYard: fitYardToFootprints(trampoline.fitsYard, footprintsCm),
     displaySize: joinSizeOptionLabels(confirmedOptions.map((option) => option.displayLabel)),
     sizeOptions: confirmedOptions,
   };
@@ -323,7 +345,7 @@ function baseMeritScore(trampoline: Trampoline): number {
  */
 function sizeGap(trampoline: Trampoline, answers: QuizAnswers): number {
   const target = targetFeet(answers.backyardSize, answers.jumpers);
-  return Math.min(...trampoline.sizes.map((size) => Math.abs(size - target)));
+  return Math.min(...fittingSizesFt(trampoline, answers.backyardSize).map((size) => Math.abs(size - target)));
 }
 
 function rawScoreFor(trampoline: Trampoline, answers: QuizAnswers): number {
@@ -418,8 +440,15 @@ export function getRecommendedSizeDisplay(
 ): string {
   const targetFt = targetFeet(backyardSize, jumpers);
 
+  // Only sizes whose real footprint fits the yard are recommended.
   if (trampoline.sizeOptions?.length) {
-    const closest = trampoline.sizeOptions.reduce((best, option) =>
+    const fittingOptions = trampoline.sizeOptions.filter(
+      (option) =>
+        !(backyardSize === 'small' || backyardSize === 'medium' || backyardSize === 'large') ||
+        footprintFitsYard(option.footprintCm, backyardSize),
+    );
+    const options = fittingOptions.length > 0 ? fittingOptions : trampoline.sizeOptions;
+    const closest = options.reduce((best, option) =>
       Math.abs(option.approximateFt - targetFt) < Math.abs(best.approximateFt - targetFt)
         ? option
         : best,
@@ -430,8 +459,8 @@ export function getRecommendedSizeDisplay(
   // Single-size models always use their displaySize
   if (trampoline.sizes.length === 1) return trampoline.displaySize;
 
-  // Multi-size models: pick the closest approximate ft size to the target
-  const closest = trampoline.sizes.reduce((best, size) =>
+  // Multi-size models: pick the fitting size closest to the target
+  const closest = fittingSizesFt(trampoline, backyardSize).reduce((best, size) =>
     Math.abs(size - targetFt) < Math.abs(best - targetFt) ? size : best,
   );
   return `${closest}ft`;
@@ -626,14 +655,18 @@ export interface PartnerPick {
   whyNotTop3: string;
 }
 
-/** The order partner brands are tried in. */
-export const PARTNER_BRANDS = ['Vuly', 'GeeTramp'] as const;
+/**
+ * Brands that can fill the partner slot. Each is sold through an affiliate link
+ * (Vuly and Springfree direct; GeeTramp, Trampolines Direct and ACON through Web
+ * and Warehouse). A brand already in the top 3 is never used. The order only
+ * breaks exact ties.
+ */
+export const PARTNER_BRANDS = ['Vuly', 'Springfree', 'GeeTramp', 'Trampolines Direct', 'ACON'] as const;
 
 /**
- * The best-fitting model from a partner brand that meets every answer and scored
- * close to the third match. Brands that aren't in the top 3 are tried first,
- * Vuly then GeeTramp. If neither has one, a different model from a brand already
- * in the top 3 can take the slot, in the same order. It never changes the top 3.
+ * The best-fitting partner-brand model that meets every answer and scored close
+ * to the third match. The brand is never one already in the top 3, so the card
+ * never repeats a brand from the list above it. It never changes the top 3.
  * Australia only.
  */
 export function getPartnerPick(answers: QuizAnswers, recs: ScoredTrampoline[]): PartnerPick | null {
@@ -641,38 +674,26 @@ export function getPartnerPick(answers: QuizAnswers, recs: ScoredTrampoline[]): 
   if (country !== 'AU' || recs.length < 3 || countSignals(answers) <= 1) return null;
   const third = recs[2];
   const shownBrands = new Set(recs.map((rec) => rec.brand));
-  const shownModels = new Set(recs.map(modelKey));
+  const partnerBrands: readonly string[] = PARTNER_BRANDS;
 
-  const eligible = scoreAll(answers)
+  const entry = scoreAll(answers)
+    .filter((trampoline) => partnerBrands.includes(trampoline.brand) && !shownBrands.has(trampoline.brand))
     .filter((trampoline) => trampoline.rawScore > 0 && scoreBudget(trampoline, answers.budget) >= 0)
     .filter((trampoline) => third.rawScore - trampoline.rawScore <= PARTNER_PICK_MARGIN)
-    .filter((trampoline) => !shownModels.has(modelKey(trampoline)) && getLink(trampoline.slug, country))
-    .sort(compareFit(answers));
+    .filter((trampoline) => isAffiliateLink(trampoline.slug) && getLink(trampoline.slug, country))
+    .sort(
+      (a, b) =>
+        compareFit(answers)(a, b) || partnerBrands.indexOf(a.brand) - partnerBrands.indexOf(b.brand),
+    )[0];
+  if (!entry) return null;
 
-  const brandOrder = [
-    ...PARTNER_BRANDS.filter((brand) => !shownBrands.has(brand)),
-    ...PARTNER_BRANDS.filter((brand) => shownBrands.has(brand)),
-  ];
-  for (const brand of brandOrder) {
-    const entry = eligible.find((trampoline) => trampoline.brand === brand);
-    if (!entry) continue;
-    // A model ranked above the third match only misses out because the top 3
-    // makes room for another brand when scores are close.
-    const heldBackByBrand = shownBrands.has(brand) && compareFit(answers)(entry, third) < 0;
-    const gap = heldBackByBrand
-      ? {
-          part: null,
-          sentence: `It scored ${entry.rawScore > third.rawScore ? 'higher than' : 'the same as'} your third match, but your top 3 already has a ${brand} and we include other brands when scores are close.`,
-        }
-      : partnerGapReason(entry, third, answers);
-    return {
-      entry,
-      // A size reason would contradict a "why" that says the size is off.
-      reasons: selectMatchReasons(entry, answers, country, { omitSize: gap.part === 'size' }),
-      whyNotTop3: gap.sentence,
-    };
-  }
-  return null;
+  const gap = partnerGapReason(entry, third, answers);
+  return {
+    entry,
+    // A size reason would contradict a "why" that says the size is off.
+    reasons: selectMatchReasons(entry, answers, country, { omitSize: gap.part === 'size' }),
+    whyNotTop3: gap.sentence,
+  };
 }
 
 /** Names the answer that cost the partner model the most points against the third match. */
@@ -698,7 +719,7 @@ function partnerGapReason(
 
   if (part === 'size') {
     const target = targetFeet(answers.backyardSize, answers.jumpers);
-    const ft = partner.sizes.reduce((best, size) =>
+    const ft = fittingSizesFt(partner, answers.backyardSize).reduce((best, size) =>
       Math.abs(size - target) < Math.abs(best - target) ? size : best,
     );
     const elongated = partner.shape === 'rectangle' || partner.shape === 'oval';
@@ -716,7 +737,7 @@ function partnerGapReason(
         };
       }
     } else if (ft !== target) {
-      const size = partner.sizes.length > 1 ? `Its closest size is about ${ft}ft` : `It is about ${ft}ft${elongated ? ' long' : ''}`;
+      const size = fittingSizesFt(partner, answers.backyardSize).length > 1 ? `Its closest size is about ${ft}ft` : `It is about ${ft}ft${elongated ? ' long' : ''}`;
       const basis =
         answers.backyardSize === 'not-sure'
           ? 'when the backyard size is not set'

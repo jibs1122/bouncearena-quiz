@@ -76,6 +76,7 @@ export const BRANDS: Brand[] = [
     codeNotes: {
       BOUNCE15: 'gives a discount on any new Vuly trampoline at checkout',
       BOUNCESURGE: 'adds a free gift',
+      BOUNCEFREE: 'adds a free seat swing to Quest 2 monkey bars',
     },
   },
   {

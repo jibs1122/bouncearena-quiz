@@ -27,7 +27,13 @@ import {
   type ScoredTrampoline,
   modelKey,
 } from '@/lib/scoring';
-import { compareMatchers, getEligibleTrampolines, trampolines, type Trampoline } from '@/lib/trampolines';
+import {
+  compareMatchers,
+  getEligibleTrampolines,
+  trampolines,
+  YARD_MAX_FOOTPRINT_CM,
+  type Trampoline,
+} from '@/lib/trampolines';
 
 // ─── Scenario printout ────────────────────────────────────────────────────────
 
@@ -86,6 +92,26 @@ function asScored(trampoline: Trampoline, answers: QuizAnswers): ScoredTrampolin
 
 const top = (answers: QuizAnswers) => getRecommendations(answers);
 
+function catalogueRows(trampoline: Trampoline) {
+  const matcher = compareMatchers[trampoline.slug];
+  return COMPARE_ROWS.filter((row) =>
+    row.brand === matcher.brand
+      && row.model === matcher.model
+      && (!matcher.size || row.size === matcher.size),
+  );
+}
+
+/** Real overall footprint (cm) of the size a result card recommends. */
+function recommendedFootprintCm(result: ScoredTrampoline): number {
+  if (result.sizeOptions?.length) {
+    const option = result.sizeOptions.find((candidate) => candidate.displayLabel === result.recommendedSizeDisplay);
+    assert.ok(option, `${result.slug}: "${result.recommendedSizeDisplay}" is not one of its sizes`);
+    return option.footprintCm;
+  }
+  assert.equal(result.footprintsCm.length, 1, `${result.slug}: multi-size model needs size options`);
+  return result.footprintsCm[0];
+}
+
 // ─── Catalogue integrity ──────────────────────────────────────────────────────
 
 assert.ok(
@@ -126,8 +152,71 @@ assert.deepEqual(
   expectedFlareLabels,
   'Flare recommendations must use the current M/L catalogue sizes',
 );
-assert.equal(getRecommendedSizeDisplay(flare, 'small'), expectedFlareLabels[0]);
+assert.equal(getRecommendedSizeDisplay(flare, 'medium'), expectedFlareLabels[0]);
 assert.equal(getRecommendedSizeDisplay(flare, 'large'), expectedFlareLabels.at(-1));
+
+// ─── Yard fit uses the real footprint ─────────────────────────────────────────
+
+// The Flare M is 340cm overall, more than the 2.4–3m a small yard has room for.
+for (const jumpers of jumperCounts) {
+  assert.ok(scoreSize(flare, 'small', jumpers) <= -100, `The Flare must never be shown for a small yard (${jumpers})`);
+}
+
+for (const trampoline of trampolines) {
+  const rows = catalogueRows(trampoline);
+  const footprints = rows.map((row) =>
+    Math.max(...[row.overallDiamCm, row.overallLenCm, row.overallWidCm].filter((value): value is number => value !== null)),
+  );
+  assert.deepEqual(
+    [...trampoline.footprintsCm].sort((a, b) => a - b),
+    [...footprints].sort((a, b) => a - b),
+    `${trampoline.slug}: footprints must come from the Aus-tab overall sizes`,
+  );
+  for (const yard of ['small', 'medium'] as const) {
+    const fits = footprints.some((cm) => cm <= YARD_MAX_FOOTPRINT_CM[yard]);
+    if (!fits) {
+      assert.ok(!trampoline.fitsYard[yard], `${trampoline.slug}: marked as fitting a ${yard} yard but every size is too big`);
+      for (const jumpers of jumperCounts) {
+        assert.ok(scoreSize(trampoline, yard, jumpers) <= -100, `${trampoline.slug}: too big for a ${yard} yard`);
+      }
+    } else {
+      const answers: QuizAnswers = { ...baseAnswers, backyardSize: yard };
+      const cm = recommendedFootprintCm(asScored(trampoline, answers));
+      assert.ok(cm <= YARD_MAX_FOOTPRINT_CM[yard], `${trampoline.slug}: recommended size (${cm}cm) is too big for a ${yard} yard`);
+    }
+  }
+}
+
+// ─── Size labels match the catalogue ──────────────────────────────────────────
+
+const metricLabel = (size: string) => size.replace(/\s+m\b/g, 'm').replace(/\s*x\s*/i, ' × ');
+const feetLabel = (size: string) => size.replace(/\s+ft$/i, 'ft').replace(/\s*x\s*/i, '×');
+for (const trampoline of trampolines) {
+  const rows = catalogueRows(trampoline);
+  if (trampoline.sizeOptions) {
+    assert.deepEqual(
+      trampoline.sizeOptions.map((option) => option.displayLabel),
+      rows.map((row) =>
+        /^([SMLX]+|Junior)$/i.test(row.size) ? `${row.size} (${row.overallDiamCm}cm overall)` : feetLabel(row.size),
+      ),
+      `${trampoline.slug}: size labels must match the Aus-tab sizes`,
+    );
+    continue;
+  }
+  assert.equal(rows.length, 1, `${trampoline.slug}: a model without size options must be a single size`);
+  const [row] = rows;
+  const expected = /\bm$/.test(row.size) ? metricLabel(row.size) : feetLabel(row.size);
+  assert.ok(
+    trampoline.displaySize.includes(expected),
+    `${trampoline.slug}: label "${trampoline.displaySize}" does not match the Aus-tab size "${row.size}"`,
+  );
+}
+for (const trampoline of trampolines.filter((candidate) => candidate.brand === 'Vuly')) {
+  assert.doesNotMatch(trampoline.displaySize, /\d\s*ft\b/i, `${trampoline.slug}: Vuly sizes are lettered, not feet`);
+}
+const ultra2 = requireQuizModel('vuly-ultra-2');
+assert.equal(Math.min(...ultra2.sizes), 9.4, 'The smallest Vuly (Ultra 2 S, 288cm) is about 9.4ft');
+assert.equal(getRecommendedSizeDisplay(ultra2, 'small', '1-2'), 'S (288cm overall)');
 
 // ─── Questions ────────────────────────────────────────────────────────────────
 
@@ -190,21 +279,25 @@ assert.ok(teensRound.length > 0 && teensRound.every((result) => result.shape ===
 // ─── Number of jumpers and size ───────────────────────────────────────────────
 
 const thunder2 = requireQuizModel('vuly-thunder-2');
-assert.equal(getRecommendedSizeDisplay(thunder2, 'large', '1-2'), '12ft', '1–2 jumpers in a large yard get a 12ft');
-assert.equal(getRecommendedSizeDisplay(thunder2, 'large', '3-plus'), '14ft', '3+ jumpers in a large yard get a 14ft');
-assert.equal(getRecommendedSizeDisplay(thunder2, 'small', '3-plus'), '10ft');
+assert.equal(getRecommendedSizeDisplay(thunder2, 'large', '1-2'), 'M (349cm overall)', '1–2 jumpers in a large yard get the M');
+assert.equal(getRecommendedSizeDisplay(thunder2, 'large', '3-plus'), 'L (409cm overall)', '3+ jumpers in a large yard get the L');
+assert.ok(scoreSize(thunder2, 'small', '3-plus') <= -100, 'The smallest Thunder 2 (349cm) is too big for a small yard');
 
+// The Jumpflex Hero 12ft is 410cm overall, so it counts as a large-yard size;
+// the OZ Summit 12ft (366cm) is the medium-size comparison.
+const summit12 = requireQuizModel('oz-summit-12ft');
 const hero12 = requireQuizModel('jumpflex-hero-12ft');
 const hero15 = requireQuizModel('jumpflex-hero-15ft');
 assert.ok(
-  scoreSize(hero12, 'large', '1-2') > scoreSize(hero15, 'large', '1-2'),
-  'One or two jumpers in a large yard must prefer a 12ft over a 15ft',
+  scoreSize(summit12, 'large', '1-2') > scoreSize(hero15, 'large', '1-2'),
+  'One or two jumpers in a large yard must prefer a medium size over a 15ft',
 );
 assert.ok(
-  scoreSize(hero15, 'large', '3-plus') > scoreSize(hero12, 'large', '3-plus'),
+  scoreSize(hero15, 'large', '3-plus') > scoreSize(summit12, 'large', '3-plus'),
   'Three or more jumpers in a large yard must prefer the bigger trampoline',
 );
-assert.ok(scoreSize(hero12, 'large', '1-2') > 0, 'A medium trampoline still fits a large yard');
+assert.ok(scoreSize(summit12, 'large', '1-2') > 0, 'A medium trampoline still fits a large yard');
+assert.ok(scoreSize(hero12, 'medium', '1-2') <= -100, 'A 410cm trampoline must never be shown for a medium yard');
 assert.ok(scoreSize(hero15, 'small', '1-2') <= -100, 'A 15ft must never be shown for a small yard');
 for (const yard of backyardSizes) {
   assert.ok(
@@ -279,7 +372,7 @@ const thunderAnswers: QuizAnswers = { ...baseAnswers, backyardSize: 'large', age
 const thunderReasons = selectMatchReasons(asScored(thunder2, thunderAnswers), thunderAnswers, 'AU');
 assert.ok(thunderReasons.includes(thunder2.matchReasons.springless!), 'Under-8 reason must mention springless');
 assert.ok(
-  thunderReasons.includes('Recommended size: 12ft for 1 or 2 jumpers in a large yard'),
+  thunderReasons.includes('Recommended size: M (349cm overall) for 1 or 2 jumpers in a large yard'),
   'Size reason must match the recommended size',
 );
 assert.equal(new Set(thunderReasons).size, thunderReasons.length, 'Reasons must not repeat');
@@ -349,6 +442,10 @@ for (const country of ['AU', 'US'] as const) {
               }
               if (backyardSize === 'small') assert.ok(result.fitsYard.small, `${label}: ${result.slug} too big`);
               if (backyardSize === 'medium') assert.ok(result.fitsYard.small || result.fitsYard.medium, `${label}: ${result.slug} too big`);
+              if (backyardSize === 'small' || backyardSize === 'medium') {
+                const cm = recommendedFootprintCm(result);
+                assert.ok(cm <= YARD_MAX_FOOTPRINT_CM[backyardSize], `${label}: ${result.slug} ${result.recommendedSizeDisplay} (${cm}cm) too big`);
+              }
               assert.ok(selectMatchReasons(result, answers, country).length > 0, `${label}: ${result.slug} reasons`);
               if (jumpers === '3-plus') {
                 assert.ok(
@@ -378,16 +475,10 @@ for (const country of ['AU', 'US'] as const) {
               assert.ok(PARTNER_BRANDS.some((brand) => brand === entry.brand), `${label}: ${entry.brand} is not a partner`);
               assert.equal(country, 'AU', `${label}: the partner slot is Australia only`);
               assert.ok(!results.some((result) => modelKey(result) === modelKey(entry)), `${label}: partner model already in the top 3`);
-              if (shownBrands.includes(entry.brand)) {
-                partnerRepeats += 1;
-              } else {
-                assert.ok(entry.rawScore <= results[2].rawScore, `${label}: new-brand partner outscores the third match`);
-              }
-              assert.equal(
-                /already has a/.test(whyNotTop3),
-                shownBrands.includes(entry.brand) && (entry.rawScore > results[2].rawScore || /the same as your third match, but/.test(whyNotTop3)),
-                `${label}: brand reason only when the brand held it back`,
-              );
+              if (shownBrands.includes(entry.brand)) partnerRepeats += 1;
+              assert.ok(!shownBrands.includes(entry.brand), `${label}: partner brand ${entry.brand} is already in the top 3`);
+              assert.ok(entry.rawScore <= results[2].rawScore, `${label}: partner outscores the third match`);
+              assert.doesNotMatch(whyNotTop3, /already has a/, `${label}: partner copy must not refer to a brand in the top 3`);
               assert.ok(results[2].rawScore - entry.rawScore <= PARTNER_PICK_MARGIN, `${label}: partner is not a near miss`);
               assert.ok(isAffiliateLink(entry.slug) && getLink(entry.slug, country), `${label}: ${entry.slug} needs a partner link`);
               assert.ok(reasons.length > 0 && whyNotTop3, `${label}: ${entry.slug} partner copy`);
@@ -397,6 +488,9 @@ for (const country of ['AU', 'US'] as const) {
               if (standards === 'yes') assert.ok(entry.meetsAUStandards, `${label}: partner standard`);
               if (budgetId !== 'flexible') assert.ok(entry.priceFrom <= budgetRanges[budgetId][1], `${label}: partner budget`);
               if (backyardSize === 'small') assert.ok(entry.fitsYard.small, `${label}: partner too big`);
+              if (backyardSize === 'small' || backyardSize === 'medium') {
+                assert.ok(recommendedFootprintCm(entry) <= YARD_MAX_FOOTPRINT_CM[backyardSize], `${label}: partner size too big`);
+              }
               partnerReasons.add(whyNotTop3);
               const key = `${country} ${entry.brand} ${entry.displayName}`;
               partnerCounts.set(key, (partnerCounts.get(key) ?? 0) + 1);
@@ -416,6 +510,7 @@ console.log(`\nChecked ${combinations} answer combinations. Empty results: ${emp
 assert.equal(auEmpty.length, 0, 'Every AU answer set must return results');
 
 console.log(`\nPartner picks from a brand already in the top 3: ${partnerRepeats}`);
+assert.equal(partnerRepeats, 0, 'The partner pick must never repeat a brand from the top 3');
 console.log('Partner picks:', Object.fromEntries([...partnerCounts].sort((a, b) => b[1] - a[1])));
 console.log([...partnerReasons].sort().join('\n'));
 assert.ok(

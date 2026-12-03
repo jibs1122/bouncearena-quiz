@@ -30,6 +30,8 @@ export interface MatchReasonBank {
 export interface QuizSizeOption {
   /** Approximate footprint in feet, used only to choose a yard-size recommendation. */
   approximateFt: number;
+  /** Real overall footprint (longest side or diameter, frame and pads included) in cm. */
+  footprintCm: number;
   /** Catalogue label shown to the user, including metric context where useful. */
   displayLabel: string;
   priceAud: number;
@@ -48,19 +50,26 @@ export interface Trampoline {
   availableIn: Array<'AU' | 'US'>;
   priceFrom: number;
   sizes: number[]; // ft (approximate for metric models); used for multi-size selection
+  /** Real overall footprint in cm for each entry in `sizes`, from the Aus-tab catalogue. */
+  footprintsCm: number[];
   displaySize: string; // shown on results card e.g. "12ft" or "2.4m × 3.4m oval"
   /** Authoritative per-size facts for model families whose variants differ materially. */
   sizeOptions?: QuizSizeOption[];
   image: string; // path under /images/
   slug: string;
   isVuly: boolean;
+  /**
+   * Yard bands the model suits. small/medium/large are checked against the real
+   * footprint (see YARD_MAX_FOOTPRINT_CM): a band below the smallest size's band is
+   * always cleared, so nothing larger than a yard band is recommended for it.
+   */
   fitsYard: { small: boolean; medium: boolean; large: boolean; longNarrow: boolean };
   bestFor: string;
   metricScores: Record<PriorityId, number>;
   matchReasons: MatchReasonBank;
 }
 
-type QuizTrampolineSeed = Omit<Trampoline, 'priceFrom' | 'meetsAUStandards' | 'sizeOptions'>;
+type QuizTrampolineSeed = Omit<Trampoline, 'priceFrom' | 'meetsAUStandards' | 'sizeOptions' | 'footprintsCm'>;
 
 const baseTrampolines: QuizTrampolineSeed[] = [
 
@@ -75,12 +84,12 @@ const baseTrampolines: QuizTrampolineSeed[] = [
     advancedSafety: true,
     meetsUSStandards: true,
     availableIn: ['AU', 'US'],
-    sizes: [10, 12, 14],
-    displaySize: '10ft, 12ft or 14ft',
+    sizes: [11.6, 13.6, 15.6],
+    displaySize: 'M (355cm overall), L (415cm overall) or XL (475cm overall)',
     image: '/images/vuly/thunder-2-pro.webp',
     slug: 'vuly-thunder-2-pro',
     isVuly: true,
-    fitsYard: { small: true, medium: true, large: true, longNarrow: false },
+    fitsYard: { small: false, medium: true, large: true, longNarrow: false },
     bestFor: 'Families wanting the Pro version of Vuly\'s springless Thunder.',
     metricScores: { bounce: 8, durability: 10, value: 4, warranty: 8 },
     matchReasons: {
@@ -88,9 +97,8 @@ const baseTrampolines: QuizTrampolineSeed[] = [
       safetyEssential: 'Curved poles angle away from jumpers, springs sit outside the net and the frame sits away from the jump zone',
       safetyNiceToHave: 'Safety features include curved poles and an external spring system',
       meetsStandards: 'Meets Australian AS 4989:2015 safety standard',
-      smallYard: 'Available in 10ft, which fits a smaller backyard (allow 1m clearance on all sides)',
-      mediumYard: 'Available in 12ft, which suits a medium-sized backyard',
-      largeYard: 'Available up to 14ft for a large backyard',
+      mediumYard: 'The M is 355 cm across, so it fits a medium yard',
+      largeYard: 'The XL is 475 cm across, wider than 4.3 m, so measure your yard first',
       durability: '8-year frame warranty, as long as any Vuly trampoline offers',
       warranty: '8-year frame, 4-year mat and 1-year net warranty',
     },
@@ -105,12 +113,12 @@ const baseTrampolines: QuizTrampolineSeed[] = [
     advancedSafety: true,
     meetsUSStandards: true,
     availableIn: ['AU', 'US'],
-    sizes: [10, 12, 14, 16],
-    displaySize: '10ft, 12ft, 14ft or 16ft',
+    sizes: [11.5, 13.4, 15.4, 17.4],
+    displaySize: 'M (349cm overall), L (409cm overall), XL (469cm overall) or XXL (529cm overall)',
     image: '/images/vuly/thunder-2.webp',
     slug: 'vuly-thunder-2',
     isVuly: true,
-    fitsYard: { small: true, medium: true, large: true, longNarrow: false },
+    fitsYard: { small: false, medium: true, large: true, longNarrow: false },
     bestFor: 'Families wanting a springless Vuly at a lower entry price than the Pro.',
     metricScores: { bounce: 8, durability: 8, value: 6, warranty: 8 },
     matchReasons: {
@@ -118,9 +126,8 @@ const baseTrampolines: QuizTrampolineSeed[] = [
       safetyEssential: 'Curved poles and a springless design remove exposed springs and hard pole edges',
       safetyNiceToHave: 'Curved poles and a springless design',
       meetsStandards: 'Meets Australian AS 4989:2015 safety standard',
-      smallYard: 'Available in 10ft, which fits smaller backyards',
-      mediumYard: 'Available in 12ft, which suits a medium-sized backyard',
-      largeYard: 'Comes in XXL, 529 cm across, for a large backyard',
+      mediumYard: 'The M is 349 cm across, so it fits a medium yard',
+      largeYard: 'The XXL is 529 cm across, well over the 4.3 m minimum, so measure first',
       durability: 'Leaf-spring round with an 8-year frame warranty',
       warranty: 'Comes with an 8-year frame warranty',
     },
@@ -135,12 +142,12 @@ const baseTrampolines: QuizTrampolineSeed[] = [
     advancedSafety: true,
     meetsUSStandards: true,
     availableIn: ['AU', 'US'],
-    sizes: [10, 12, 14],
-    displaySize: '10ft, 12ft or 14ft',
+    sizes: [11.5, 13.5, 15.6],
+    displaySize: 'M (352cm overall), L (412cm overall) or XL (474cm overall)',
     image: '/images/vuly/ultra-2-pro.webp',
     slug: 'vuly-ultra-2-pro',
     isVuly: true,
-    fitsYard: { small: true, medium: true, large: true, longNarrow: false },
+    fitsYard: { small: false, medium: true, large: true, longNarrow: false },
     bestFor: 'Buyers who want the Pro version of Vuly\'s coil-spring Ultra.',
     metricScores: { bounce: 8, durability: 8, value: 7, warranty: 7 },
     matchReasons: {
@@ -148,9 +155,8 @@ const baseTrampolines: QuizTrampolineSeed[] = [
       safetyEssential: 'Curved safety poles and an enclosed jump area',
       safetyNiceToHave: 'Safety features include curved poles',
       meetsStandards: 'Meets Australian AS 4989:2015 safety standard',
-      smallYard: 'Available in 10ft, which fits a smaller backyard',
-      mediumYard: 'Available in 12ft, which suits a medium-sized backyard',
-      largeYard: 'Available up to 14ft for your large backyard',
+      mediumYard: 'The M is 352 cm across, so it fits a medium yard',
+      largeYard: 'The XL is 474 cm across, wider than 4.3 m, so measure your yard first',
       valueForMoney: 'Mid-range price for the Pro version of the Ultra',
       warranty: '8-year frame warranty, as long as any Vuly frame warranty',
     },
@@ -165,8 +171,8 @@ const baseTrampolines: QuizTrampolineSeed[] = [
     advancedSafety: true,
     meetsUSStandards: true,
     availableIn: ['AU', 'US'],
-    sizes: [8, 10, 12, 14],
-    displaySize: '8ft, 10ft, 12ft or 14ft',
+    sizes: [9.4, 11.4, 13.4, 15.4],
+    displaySize: 'S (288cm overall), M (348cm overall), L (409cm overall) or XL (470cm overall)',
     image: '/images/vuly/ultra-2.webp',
     slug: 'vuly-ultra-2',
     isVuly: true,
@@ -177,9 +183,9 @@ const baseTrampolines: QuizTrampolineSeed[] = [
       traditional: 'Traditional coil-spring system with a familiar bounce',
       safetyNiceToHave: 'Full enclosure net around the jump area',
       meetsStandards: 'Meets Australian AS 4989:2015 safety standard',
-      smallYard: 'Available in 10ft, which fits smaller backyards',
-      mediumYard: 'Available in 12ft, which suits a medium-sized backyard',
-      largeYard: 'Available up to 14ft for your large backyard',
+      smallYard: 'The S is 288 cm across, so it fits only the roomiest small yards',
+      mediumYard: 'The M is 348 cm across, so it fits a medium yard',
+      largeYard: 'The XL is 470 cm across, wider than 4.3 m, so measure your yard first',
       valueForMoney: 'Mid-range price for a Vuly coil-spring model',
       warranty: '5-year frame warranty from Vuly',
     },
@@ -194,18 +200,17 @@ const baseTrampolines: QuizTrampolineSeed[] = [
     advancedSafety: false,
     meetsUSStandards: true,
     availableIn: ['AU', 'US'],
-    sizes: [11, 13],
-    displaySize: 'M or L',
+    sizes: [11.2, 12.7],
+    displaySize: 'M (340cm overall) or L (386cm overall)',
     image: '/images/vuly/flare.webp',
     slug: 'vuly-flare',
     isVuly: true,
-    fitsYard: { small: true, medium: true, large: true, longNarrow: false },
+    fitsYard: { small: false, medium: true, large: true, longNarrow: false },
     bestFor: 'Budget-conscious families who want Vuly\'s entry-level model.',
     metricScores: { bounce: 8, durability: 7, value: 9, warranty: 6 },
     matchReasons: {
       traditional: 'Traditional spring system with a familiar bounce',
       meetsStandards: 'Meets Australian AS 4989:2015 safety standard',
-      smallYard: 'The Medium size has a 340cm overall diameter',
       mediumYard: 'Available in Medium (340cm overall) or Large (386cm overall)',
       largeYard: 'The Large size has a 386cm overall diameter',
       valueForMoney: 'Vuly\'s cheapest full-size trampoline, under $500 for the M',
@@ -225,7 +230,7 @@ const baseTrampolines: QuizTrampolineSeed[] = [
     meetsUSStandards: true,
     availableIn: ['AU'],
     sizes: [6],
-    displaySize: '6ft (1.8m)',
+    displaySize: '6ft (1.9m)',
     image: '/images/springfree/mini-round.webp',
     slug: 'springfree-mini-round',
     isVuly: false,
@@ -237,7 +242,7 @@ const baseTrampolines: QuizTrampolineSeed[] = [
       safetyEssential: 'Composite rods, SoftEdge mat and a frame hidden below the mat',
       safetyNiceToHave: 'Composite rods replace metal springs entirely',
       meetsStandards: 'Meets Australian AS 4989:2015 safety standard',
-      smallYard: '6ft (1.8m), sized for tight urban backyards and young children',
+      smallYard: 'The Mini Round is 190 cm across, so it fits easily in a small yard',
       durability: '10-year warranty on the frame, mat, net and rods',
       warranty: 'Springfree covers all components for 10 years',
     },
@@ -322,7 +327,6 @@ const baseTrampolines: QuizTrampolineSeed[] = [
       safetyEssential: 'Composite rods and SoftEdge mat at jumbo scale',
       safetyNiceToHave: 'Springfree\'s composite rod system replaces metal springs',
       meetsStandards: 'Meets Australian AS 4989:2015 safety standard',
-      mediumYard: '13ft (4m), suited to medium to large yards',
       largeYard: '13ft (4m), sized for large backyards and whole-family use',
       durability: '10-year warranty on the frame, mat, net and rods',
       warranty: 'Springfree covers all components for 10 years',
@@ -338,7 +342,7 @@ const baseTrampolines: QuizTrampolineSeed[] = [
     advancedSafety: true,
     meetsUSStandards: true,
     availableIn: ['AU'],
-    sizes: [7],
+    sizes: [9],
     displaySize: '1.9m × 2.7m',
     image: '/images/springfree/compact-oval.webp',
     slug: 'springfree-compact-oval',
@@ -367,7 +371,7 @@ const baseTrampolines: QuizTrampolineSeed[] = [
     advancedSafety: true,
     meetsUSStandards: true,
     availableIn: ['AU'],
-    sizes: [9],
+    sizes: [11],
     displaySize: '2.4m × 3.4m',
     image: '/images/springfree/medium-oval.webp',
     slug: 'springfree-medium-oval',
@@ -396,12 +400,12 @@ const baseTrampolines: QuizTrampolineSeed[] = [
     advancedSafety: true,
     meetsUSStandards: true,
     availableIn: ['AU'],
-    sizes: [11],
+    sizes: [13],
     displaySize: '2.4m × 4m',
     image: '/images/springfree/large-oval.webp',
     slug: 'springfree-large-oval',
     isVuly: false,
-    fitsYard: { small: false, medium: true, large: true, longNarrow: true },
+    fitsYard: { small: false, medium: false, large: true, longNarrow: true },
     bestFor: 'Larger yards with a long narrow layout needing extra length.',
     metricScores: { bounce: 8, durability: 10, value: 5, warranty: 10 },
     matchReasons: {
@@ -409,7 +413,6 @@ const baseTrampolines: QuizTrampolineSeed[] = [
       safetyEssential: 'Composite rods, SoftEdge mat and a frame hidden below the mat',
       safetyNiceToHave: 'Springfree\'s composite rod system replaces metal springs',
       meetsStandards: 'Meets Australian AS 4989:2015 safety standard',
-      mediumYard: '2.4m × 4m, which fits medium to large yards',
       largeYard: '2.4m × 4m, an extra-long jumping surface for larger backyards',
       longNarrowYard: 'Oval shape (2.4m × 4m) suits long, narrow backyard layouts',
       durability: '10-year warranty on the frame, mat, net and rods',
@@ -426,7 +429,7 @@ const baseTrampolines: QuizTrampolineSeed[] = [
     advancedSafety: true,
     meetsUSStandards: true,
     availableIn: ['AU'],
-    sizes: [15],
+    sizes: [19],
     displaySize: '3.8m × 5.7m',
     image: '/images/springfree/jumbo-oval.webp',
     slug: 'springfree-jumbo-oval',
@@ -492,12 +495,12 @@ const baseTrampolines: QuizTrampolineSeed[] = [
     image: '/images/jumpflex/flex.png',
     slug: 'jumpflex-flex-10ft',
     isVuly: false,
-    fitsYard: { small: true, medium: false, large: false, longNarrow: false },
-    bestFor: 'Budget-conscious families with smaller yards who want a certified spring model.',
+    fitsYard: { small: false, medium: true, large: false, longNarrow: false },
+    bestFor: 'A coil-spring trampoline for families on a budget with a medium yard.',
     metricScores: { bounce: 8, durability: 6, value: 9, warranty: 6 },
     matchReasons: {
       traditional: 'Traditional spring system with a straightforward bounce',
-      smallYard: '10ft size, which fits smaller backyards',
+      mediumYard: 'The 10 ft is 350 cm across, so it fits a medium yard',
       valueForMoney: 'Good value for a basic family trampoline',
     },
   },
@@ -516,12 +519,12 @@ const baseTrampolines: QuizTrampolineSeed[] = [
     image: '/images/jumpflex/flex.png',
     slug: 'jumpflex-flex-12ft',
     isVuly: false,
-    fitsYard: { small: false, medium: true, large: false, longNarrow: false },
-    bestFor: 'Budget families with medium yards who want a dependable spring model.',
+    fitsYard: { small: false, medium: false, large: true, longNarrow: false },
+    bestFor: 'A coil-spring trampoline for families on a budget with a large yard.',
     metricScores: { bounce: 8, durability: 6, value: 9, warranty: 6 },
     matchReasons: {
       traditional: 'Traditional spring system with a familiar bounce',
-      mediumYard: '12ft, which suits a medium-sized backyard',
+      largeYard: 'The 12 ft is 400 cm across, so it fits a large yard',
       valueForMoney: 'Good value for a standard family trampoline',
     },
   },
@@ -540,14 +543,14 @@ const baseTrampolines: QuizTrampolineSeed[] = [
     image: '/images/jumpflex/hero.png',
     slug: 'jumpflex-hero-10ft',
     isVuly: false,
-    fitsYard: { small: true, medium: false, large: false, longNarrow: false },
-    bestFor: 'Families in smaller yards wanting a curved-pole spring trampoline without the springless price.',
+    fitsYard: { small: false, medium: true, large: false, longNarrow: false },
+    bestFor: 'A curved-pole trampoline for medium yards, cheaper than springless models.',
     metricScores: { bounce: 8, durability: 8, value: 8, warranty: 8 },
     matchReasons: {
       traditional: 'Traditional spring system with curved safety poles',
       safetyEssential: 'Curved poles, DualRing reinforced frame and TightWeave enclosure net',
       safetyNiceToHave: 'Curved poles and reinforced DualRing frame',
-      smallYard: '10ft, which fits smaller backyards',
+      mediumYard: 'The 10 ft is 350 cm across, so it fits a medium yard',
       durability: 'Reinforced DualRing frame with 10-year warranty',
       warranty: '10-year frame warranty from Jumpflex',
       valueForMoney: 'Curved-pole spring trampoline priced below the springless models',
@@ -568,14 +571,14 @@ const baseTrampolines: QuizTrampolineSeed[] = [
     image: '/images/jumpflex/hero.png',
     slug: 'jumpflex-hero-12ft',
     isVuly: false,
-    fitsYard: { small: false, medium: true, large: false, longNarrow: false },
-    bestFor: 'Medium-yard families wanting a curved-pole spring trampoline.',
+    fitsYard: { small: false, medium: false, large: true, longNarrow: false },
+    bestFor: 'A curved-pole coil-spring trampoline for large yards.',
     metricScores: { bounce: 8, durability: 8, value: 8, warranty: 8 },
     matchReasons: {
       traditional: 'Traditional spring system with curved safety poles',
       safetyEssential: 'Curved poles, DualRing reinforced frame and TightWeave enclosure net',
       safetyNiceToHave: 'Curved poles and reinforced DualRing frame',
-      mediumYard: '12ft, which suits a medium-sized backyard',
+      largeYard: 'The 12 ft is 410 cm across, so it fits a large yard',
       durability: 'Reinforced DualRing frame with 10-year warranty',
       warranty: '10-year frame warranty from Jumpflex',
       valueForMoney: 'Curved-pole spring trampoline priced below the springless models',
@@ -739,14 +742,14 @@ const baseTrampolines: QuizTrampolineSeed[] = [
     image: '/images/lifespan-kids/hyperjump3-10-ft.webp',
     slug: 'lifespan-hyperjump-3-10ft',
     isVuly: false,
-    fitsYard: { small: true, medium: false, large: false, longNarrow: false },
+    fitsYard: { small: false, medium: true, large: false, longNarrow: false },
     bestFor: 'Budget-minded families who want a lower-cost springless-style option.',
     metricScores: { bounce: 7, durability: 6, value: 9, warranty: 7 },
     matchReasons: {
       springless: 'Springless strap design removes exposed steel coil springs',
       safetyEssential: 'Springless straps and an enclosed jump area remove exposed springs',
       safetyNiceToHave: 'Springless design removes spring pinch points',
-      smallYard: '10ft footprint suits smaller backyards',
+      mediumYard: 'The 10 ft is 331 cm across, so it fits a medium yard',
       valueForMoney: 'One of the lower-priced springless trampolines',
       warranty: 'Long frame warranty for a budget model',
     },
@@ -1343,14 +1346,81 @@ function getCompareRows(slug: string): CompareTrampoline[] {
   });
 }
 
-const SIZE_AWARE_SLUGS = new Set(['vuly-flare', 'acon-air-gen2', 'trampolines-direct-round', 'trampolines-direct-rectangle']);
+const SIZE_AWARE_SLUGS = new Set([
+  'vuly-thunder-2-pro',
+  'vuly-thunder-2',
+  'vuly-ultra-2-pro',
+  'vuly-ultra-2',
+  'vuly-flare',
+  'acon-air-gen2',
+  'trampolines-direct-round',
+  'trampolines-direct-rectangle',
+]);
+
+// ─── Yard fit ─────────────────────────────────────────────────────────────────
+
+export type YardBand = 'small' | 'medium' | 'large';
+
+/**
+ * The largest overall footprint each yard band takes, matching the quiz options:
+ * small is "room for a 2.4–3m wide trampoline", medium "room for a 3.7m wide
+ * trampoline", large "4.3m+". Small allows 305cm so a nominal 10ft (3.05m) round
+ * counts as 3m. Large has no cap.
+ */
+export const YARD_MAX_FOOTPRINT_CM: Record<YardBand, number> = {
+  small: 305,
+  medium: 370,
+  large: Number.POSITIVE_INFINITY,
+};
+
+const YARD_BANDS: YardBand[] = ['small', 'medium', 'large'];
+
+/** Longest overall dimension (diameter, or length for ovals and rectangles), in cm. */
+function footprintCm(row: CompareTrampoline): number {
+  const dims = [row.overallDiamCm, row.overallLenCm, row.overallWidCm].filter(
+    (value): value is number => value !== null,
+  );
+  if (dims.length === 0) {
+    throw new Error(`${row.brand} ${row.model} ${row.size} has no overall size in the Aus tab`);
+  }
+  return Math.max(...dims);
+}
+
+/** The smallest yard band a footprint fits in. */
+export function yardBandForFootprint(cm: number): YardBand {
+  return YARD_BANDS.find((band) => cm <= YARD_MAX_FOOTPRINT_CM[band]) ?? 'large';
+}
+
+/** True when a footprint fits the yard band (any band up to and including it). */
+export function footprintFitsYard(cm: number, band: YardBand): boolean {
+  return cm <= YARD_MAX_FOOTPRINT_CM[band];
+}
+
+/**
+ * Clears yard bands that are smaller than the model's smallest size. If that
+ * leaves no band, the smallest size's own band is used.
+ */
+export function fitYardToFootprints(
+  fitsYard: Trampoline['fitsYard'],
+  footprints: number[],
+): Trampoline['fitsYard'] {
+  const smallestBand = yardBandForFootprint(Math.min(...footprints));
+  const minIndex = YARD_BANDS.indexOf(smallestBand);
+  const result = { ...fitsYard };
+  for (const [index, band] of YARD_BANDS.entries()) {
+    if (index < minIndex) result[band] = false;
+  }
+  if (!YARD_BANDS.some((band) => result[band])) result[smallestBand] = true;
+  return result;
+}
 
 function approximateFeet(row: CompareTrampoline): number | null {
   const feetMatch = row.size.match(/^(\d+(?:\.\d+)?)\s*ft$/i);
   if (feetMatch) return Number(feetMatch[1]);
   const rectMatch = row.size.match(/^(\d+(?:\.\d+)?)\s*x\s*(\d+(?:\.\d+)?)\s*ft$/i);
   if (rectMatch) return Math.max(Number(rectMatch[1]), Number(rectMatch[2]));
-  if (row.overallDiamCm !== null) return Math.round(row.overallDiamCm / 30.48);
+  // Lettered sizes (Vuly S/M/L/XL): the real overall diameter, to one decimal.
+  if (row.overallDiamCm !== null) return Math.round((row.overallDiamCm / 30.48) * 10) / 10;
   return null;
 }
 
@@ -1374,6 +1444,7 @@ function getSizeOptions(rows: CompareTrampoline[]): QuizSizeOption[] {
     if (approximateFt === null || row.priceAud === null) return [];
     return [{
       approximateFt,
+      footprintCm: footprintCm(row),
       displayLabel: sizeDisplayLabel(row),
       priceAud: row.priceAud,
       meetsAUStandards: row.meetsAuStd,
@@ -1397,13 +1468,21 @@ export const trampolines: Trampoline[] = baseTrampolines.map((trampoline) => {
     throw new Error(`Quiz model "${trampoline.slug}" has incomplete Aus-tab size facts`);
   }
 
+  const sizes = sizeOptions ? sizeOptions.map((option) => option.approximateFt) : trampoline.sizes;
+  const footprintsCm = sizeOptions ? sizeOptions.map((option) => option.footprintCm) : rows.map(footprintCm);
+  if (footprintsCm.length !== sizes.length) {
+    throw new Error(`Quiz model "${trampoline.slug}" lists ${sizes.length} sizes but matches ${rows.length} Aus-tab rows`);
+  }
+
   return {
     ...trampoline,
     priceFrom: Math.min(...prices),
     meetsAUStandards: rows.every((row) => row.meetsAuStd),
+    sizes,
+    footprintsCm,
+    fitsYard: fitYardToFootprints(trampoline.fitsYard, footprintsCm),
     ...(sizeOptions
       ? {
-          sizes: sizeOptions.map((option) => option.approximateFt),
           displaySize: joinSizeLabels(sizeOptions.map((option) => option.displayLabel)),
           sizeOptions,
         }
