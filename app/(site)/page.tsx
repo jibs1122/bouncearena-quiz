@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import BrandLogoAvatar from '@/components/BrandLogoAvatar';
+import NewBadge, { isNewBrand } from '@/components/NewBadge';
 import JsonLd from '@/components/compare/JsonLd';
 import { getPostsByCategory } from '@/lib/content';
 import { getAllPromos } from '@/lib/promoCtas';
@@ -37,7 +38,7 @@ export const metadata: Metadata = {
 };
 
 /** Partner brands first, then the most-compared others. */
-const POPULAR_BRANDS = ['Vuly', 'Springfree', 'GeeTramp', 'Lifespan Kids', 'ACON', 'BERG', 'Jumpflex', 'Oz Trampolines'];
+const POPULAR_BRANDS = ['Vuly', 'Springfree', 'GeeTramp', 'Lifespan Kids', 'ACON', 'Trampolines Direct', 'Jumpflex', 'Oz Trampolines'];
 
 /** Ways into the models page, with the same filters its quick picks set. */
 const TYPES: Array<{
@@ -198,7 +199,8 @@ export default function HomePage() {
             <ul className="grid grid-cols-2 gap-2 min-[420px]:grid-cols-4 sm:gap-3 lg:grid-cols-8">
               {brands.map((brand) => (
                 <li key={brand.slug} className="grid">
-                  <Link href={brand.href} className={`group flex flex-col items-center gap-2 rounded-2xl border border-black/10 bg-white p-2 text-center sm:gap-3 sm:p-3 ${cardHover}`}>
+                  <Link href={brand.href} className={`group relative flex flex-col items-center gap-2 rounded-2xl border border-black/10 bg-white p-2 text-center sm:gap-3 sm:p-3 ${cardHover}`}>
+                    {isNewBrand(brand.name) && <NewBadge className="pointer-events-none absolute left-2 top-2 z-10 shadow-sm" />}
                     <span aria-hidden="true" className="flex w-full items-center justify-center">
                       <BrandLogoAvatar name={brand.name} width={140} height={72} fluid imageClassName="p-2" />
                     </span>

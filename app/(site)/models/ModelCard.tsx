@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import BrandLogoAvatar from '@/components/BrandLogoAvatar';
+import NewBadge, { isNewBrand } from '@/components/NewBadge';
 import type { CatalogFamily, CatalogSize } from '@/lib/modelCatalogTypes';
 import { clearMetres, type Filters } from './catalogState';
 import { Price, PromoNote, ScaleDrawing, ShopLink, footprint, groundLabel, typicalNote, weightLimit, years } from './catalogUi';
@@ -43,9 +44,10 @@ export default function ModelCard({ family, size, matching, filters, onSize, onO
         <button type="button" onClick={onOpen} className="absolute inset-0" aria-label={`All specs for ${family.brand} ${family.name}`}>
           <ModelPhoto family={family} size={size} priority={priority} sizes="(min-width: 1280px) 320px, (min-width: 640px) 45vw, 92vw" className="p-3 sm:p-4" />
         </button>
+        {isNewBrand(family.brand) && <NewBadge className="pointer-events-none absolute left-2 top-2 z-10 shadow-sm" />}
         <ScaleDrawing size={size} className="pointer-events-none absolute bottom-2 right-3 h-14 w-14 rounded-lg ring-1 ring-black/10 sm:hidden" />
         {clear !== null && clear >= filters.gap - 0.005 && (
-          <span className="absolute left-3 top-3 rounded-full bg-[#dcebcf] px-2.5 py-1 text-xs font-semibold text-[#2f4a1a]">
+          <span className={`absolute left-3 ${isNewBrand(family.brand) ? 'top-10' : 'top-3'} rounded-full bg-[#dcebcf] px-2.5 py-1 text-xs font-semibold text-[#2f4a1a]`}>
             Fits, {Math.floor(clear * 10) / 10} m clear
           </span>
         )}

@@ -1,3 +1,4 @@
+import NewBadge, { isNewBrand } from '@/components/NewBadge';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -507,7 +508,10 @@ export default async function BrandPage({ params }: Props) {
             <span className="text-xs font-semibold uppercase tracking-wide text-[#247f7a]">Brand guide</span>
             {price && <span className="rounded-full bg-black/[0.04] px-2.5 py-1 text-xs font-medium text-black/55">{price}</span>}
           </div>
-          <h1 className="max-w-3xl text-3xl font-bold leading-tight text-black sm:text-4xl">{title}</h1>
+          <h1 className="max-w-3xl text-3xl font-bold leading-tight text-black sm:text-4xl">
+            {title}
+            {isNewBrand(brand.name) && <NewBadge large className="ml-3 -translate-y-1" />}
+          </h1>
         </div>
         <BrandLogoAvatar
           name={brand.name}

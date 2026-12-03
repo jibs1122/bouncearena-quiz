@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import BrandLogoAvatar from '@/components/BrandLogoAvatar';
+import NewBadge, { isNewBrand } from '@/components/NewBadge';
 import type { BrandRow, BrandShape } from '@/lib/brandDirectory';
 import { useUrlParams } from '@/lib/useUrlParams';
 
@@ -103,8 +104,9 @@ function BrandCard({ row, priority }: { row: Row; priority: boolean }) {
   const price = priceRange(row);
   const featureList = features(row);
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-black/10 bg-white transition-shadow hover:shadow-[0_8px_30px_rgba(23,48,46,0.10)]">
+    <article className="relative flex h-full flex-col overflow-hidden rounded-2xl border border-black/10 bg-white transition-shadow hover:shadow-[0_8px_30px_rgba(23,48,46,0.10)]">
       <Link href={row.href} className="group flex items-center gap-4 border-b border-black/[0.07] p-4">
+        {isNewBrand(row.name) && <NewBadge className="pointer-events-none absolute left-2 top-2 z-10 shadow-sm" />}
         <BrandLogoAvatar name={row.name} width={88} height={64} priority={priority} imageClassName="p-2" />
         <span className="min-w-0">
           <h2 className="text-lg font-semibold leading-tight text-black group-hover:underline">{row.name}</h2>
