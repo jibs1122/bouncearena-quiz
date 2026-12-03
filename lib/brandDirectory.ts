@@ -1,4 +1,5 @@
 import type { Trampoline } from '@/data/trampolines';
+import { weightBasisLabel } from '@/lib/weightBasis';
 import { getAllBrands, getBrandRows } from '@/lib/brands';
 import { comparePageBrands, getComparePages } from '@/lib/comparePages';
 import {
@@ -33,6 +34,8 @@ export type BrandRow = {
   maxLengthCm: number | null;
   /** Highest listed per-user weight limit, in kg. */
   topWeightKg: number | null;
+  /** How the top weight figure was set, e.g. "Meets AS 4989:2015". */
+  topWeightBasis: string | null;
   /** Longest listed frame warranty, in years. */
   topFrameYears: number | null;
   shapes: BrandShape[];
@@ -119,6 +122,7 @@ export function buildBrandDirectory(): BrandRow[] {
         minLengthCm: min(lengths),
         maxLengthCm: max(lengths),
         topWeightKg: max(rows.map((row) => row.maxWeightKg)),
+        topWeightBasis: topWeightBasis(rows),
         topFrameYears: max(rows.map((row) => row.warrantyFrameYrs)),
         shapes: SHAPE_ORDER.filter((shape) => shapes.has(shape)),
         springless:
@@ -128,4 +132,12 @@ export function buildBrandDirectory(): BrandRow[] {
         comparisons: coverage.get(brand.name) ?? 0,
       } satisfies BrandRow;
     });
+}
+
+function topWeightBasis(rows: Trampoline[]): string | null {
+  const top = max(rows.map((row) => row.maxWeightKg));
+  if (top === null) return null;
+  // Describe one size that carries the top figure, preferring one listed as meeting AS 4989:2015.
+  const atTop = rows.filter((row) => row.maxWeightKg === top);
+  return weightBasisLabel([atTop.find((row) => row.auStdStatus === 'meets') ?? atTop[0]]);
 }

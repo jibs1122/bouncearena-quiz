@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import type { CatalogFamily, CatalogShape } from '@/lib/modelCatalogTypes';
 import {
   MAX_COMPARE, NO_FILTERS, PAGE_SIZE, SORTS, SORT_VALUES, activeFilters, buildResults, compareNullable, toggle, useFilters, verdict,
@@ -166,6 +167,14 @@ export default function ModelsExplorer({ families }: { families: CatalogFamily[]
             ))}
             {active.length > 1 && <button type="button" onClick={clearAll} className="min-h-11 text-xs text-black/65 underline underline-offset-2 hover:text-black sm:min-h-9">Clear all</button>}
           </div>
+
+          {(filters.sort === 'weight' || filters.weight !== null) && (
+            // Draft wording. Goes through copydesk with the rest of the weight copy.
+            <p className="mt-3 rounded-xl bg-[#f4f8f7] px-4 py-2.5 text-sm text-black/75">
+              Weight limits come from each brand and aren&apos;t all set by the same test, so a higher figure isn&apos;t always a stronger trampoline. Each card says how its figure was set.{' '}
+              <Link href="/trampoline-weight-limits/" className="font-medium text-[#1c6662] underline underline-offset-2">How weight limits work</Link>
+            </p>
+          )}
 
           {unknownCount > 0 && (
             <p className="mt-3 rounded-xl bg-[#f4f8f7] px-4 py-2.5 text-sm text-black/75">

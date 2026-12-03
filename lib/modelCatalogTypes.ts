@@ -24,6 +24,11 @@ export interface CatalogSize {
   heightCm: number | null;
   /** Maximum single-jumper weight. */
   weightKg: number | null;
+  /** How weightKg was set, e.g. "Meets AS 4989:2015" or "Brand's own figure". */
+  weightBasis: string;
+  /** Sizes rank against each other on weight only when this key and brand rules allow (lib/weightBasis). */
+  weightBasisKey: string;
+  brand: string;
   combinedWeightKg: number | null;
   frameYears: number | null;
   matYears: number | null;

@@ -12,6 +12,7 @@ import {
   sizeLabel,
   type GroupedTrampoline,
 } from '@/lib/compareShared';
+import { weightBasisLabel } from '@/lib/weightBasis';
 
 /**
  * Spec table rendered from data/trampolines.ts at build time. Comparison pages never
@@ -29,10 +30,7 @@ const NOT_PROVIDED = 'Not provided';
 export const WEIGHT_RATINGS_POST_HREF = '/trampoline-weight-limits/';
 
 // Copy for these strings comes from copydesk (weight-table-microcopy).
-const WEIGHT_QUALIFIER_MEETS = 'All sizes meet AS 4989:2015';
-const WEIGHT_QUALIFIER_CLAIM = 'Brand\'s own figure';
-const WEIGHT_QUALIFIER_MIXED = 'Some sizes meet AS 4989:2015';
-const WEIGHT_FOOTNOTE = 'Weight figures come from each brand. Only models listed as meeting AS 4989:2015, the voluntary Australian standard, have a per-jumper limit set by that standard\'s test, and combined weight limits are the brand\'s own because no standard tests them.';
+const WEIGHT_FOOTNOTE = 'Weight figures come from each brand. Only models listed as meeting AS 4989:2015, the voluntary Australian standard, have a per-jumper limit set by that standard\'s test, and combined weight limits are the brand\'s own because none of the standards we cover sets one.';
 const WEIGHT_LINK_TEXT = 'What trampoline weight limits really mean';
 
 const WEIGHT_ROW_LABELS = new Set(['Max single jumper', 'Combined weight limit', 'Static weight rating']);
@@ -73,18 +71,12 @@ function maxJumperValue(group: GroupedTrampoline): ReactNode {
   const value = kgRange(group.variants.map((variant) => variant.maxWeightKg));
   if (value === DASH) return DASH;
 
-  const meets = group.variants.filter((variant) => variant.auStdStatus === 'meets').length;
-  const qualifier =
-    meets === group.variants.length
-      ? WEIGHT_QUALIFIER_MEETS
-      : meets === 0
-        ? WEIGHT_QUALIFIER_CLAIM
-        : WEIGHT_QUALIFIER_MIXED;
-
   return (
     <>
       {value}
-      <span className="mt-0.5 block text-[11px] leading-snug text-black/40">{qualifier}</span>
+      <span className="mt-0.5 block text-[11px] leading-snug text-black/40">
+        {weightBasisLabel(group.variants)}
+      </span>
     </>
   );
 }

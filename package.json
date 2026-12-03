@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "prebuild": "npm run validate:compare-data && npm run validate:comparisons && npm run validate:quiz && npm run validate:affiliate-links && npm run validate:search",
+    "prebuild": "npm run validate:compare-data && npm run validate:comparisons && npm run audit:weight-copy && npm run validate:quiz && npm run validate:affiliate-links && npm run validate:search",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
@@ -13,6 +13,7 @@
     "validate:quiz": "tsx scripts/quiz-smoke.ts",
     "validate:affiliate-links": "tsx scripts/validate-affiliate-links.ts",
     "validate:search": "tsx scripts/validate-search.ts",
+    "audit:weight-copy": "tsx scripts/audit-weight-copy.ts",
     "refresh:compare-data": "node scripts/refresh-compare-data.mjs",
     "fetch:model-images": "tsx scripts/fetch-model-images.ts",
     "update:trampoline-deals": "tsx scripts/update-trampoline-deals.ts"

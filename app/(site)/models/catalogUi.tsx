@@ -43,6 +43,29 @@ export function weightLimit(size: CatalogSize): string {
   return size.weightKg !== null ? `${size.weightKg} kg` : 'Not published';
 }
 
+/** "Meets AS 4989:2015" for a size listed as meeting the standard; nothing otherwise. */
+export function weightStandardNote(size: CatalogSize): string | null {
+  return size.weightKg !== null && size.weightBasisKey === 'as4989' ? size.weightBasis : null;
+}
+
+/** The weight limit, with "(Meets AS 4989:2015)" when the size meets it. */
+export function weightLimitWithBasis(size: CatalogSize): string {
+  if (size.weightKg === null) return 'Not published';
+  const note = weightStandardNote(size);
+  return note ? `${size.weightKg} kg (${note})` : `${size.weightKg} kg`;
+}
+
+/**
+ * Per-jumper limits only rank against each other when they were set the same way:
+ * all AS 4989:2015, or one brand on one basis. Mirrors weightsComparable in lib/weightBasis.
+ */
+export function weightsComparable(sizes: CatalogSize[]): boolean {
+  if (sizes.length < 2) return true;
+  const keys = new Set(sizes.map((size) => size.weightBasisKey));
+  if (keys.size !== 1) return false;
+  return keys.has('as4989') || new Set(sizes.map((size) => size.brand)).size === 1;
+}
+
 export function groundLabel(size: CatalogSize): string {
   return size.ground === 'in-ground' ? 'In-ground' : 'Above-ground';
 }

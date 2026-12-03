@@ -5,7 +5,7 @@ import BrandLogoAvatar from '@/components/BrandLogoAvatar';
 import NewBadge, { isNewBrand } from '@/components/NewBadge';
 import type { CatalogFamily, CatalogSize } from '@/lib/modelCatalogTypes';
 import { clearMetres, type Filters } from './catalogState';
-import { Price, PromoNote, ScaleDrawing, ShopLink, footprint, groundLabel, typicalNote, weightLimit, years } from './catalogUi';
+import { Price, PromoNote, ScaleDrawing, ShopLink, footprint, groundLabel, typicalNote, weightLimit, weightStandardNote, years } from './catalogUi';
 
 export function ModelPhoto({ family, size, sizes, className = '', priority = false }: {
   family: CatalogFamily; size: CatalogSize; sizes: string; className?: string; priority?: boolean;
@@ -85,7 +85,7 @@ export default function ModelCard({ family, size, matching, filters, onSize, onO
 
         <dl className="mt-3 grid grid-cols-3 gap-2 border-t border-black/[0.07] pt-3 text-xs">
           <div><dt className="text-black/55">Footprint</dt><dd className="mt-0.5 font-medium text-black/85">{footprint(size) ?? 'Not listed'}</dd></div>
-          <div><dt className="text-black/55">Weight limit</dt><dd className="mt-0.5 font-medium text-black/85">{weightLimit(size)}</dd></div>
+          <div><dt className="text-black/55">Weight limit</dt><dd className="mt-0.5 font-medium text-black/85">{weightLimit(size)}{weightStandardNote(size) && <span className="mt-0.5 block text-[11px] font-normal leading-snug text-black/50">{weightStandardNote(size)}</span>}</dd></div>
           <div><dt className="text-black/55">Frame warranty</dt><dd className="mt-0.5 font-medium text-black/85">{years(size.frameYears)}</dd></div>
         </dl>
         <p className="mt-2 text-xs text-black/60">

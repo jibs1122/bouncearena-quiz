@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import type { CatalogFamily, CatalogSize } from '@/lib/modelCatalogTypes';
 import { clearMetres, type Filters } from './catalogState';
-import { Price, PromoNote, ScaleDrawing, ShopLink, footprint, groundLabel, metres, standardLabel, typicalNote, weightLimit, years } from './catalogUi';
+import { Price, PromoNote, ScaleDrawing, ShopLink, footprint, groundLabel, metres, standardLabel, typicalNote, weightLimitWithBasis, years } from './catalogUi';
 import { ModelPhoto } from './ModelCard';
 import Dialog from './Dialog';
 
@@ -29,7 +29,7 @@ export default function ModelDetails({ family, size, filters, onSize, onClose, i
     ['Footprint', footprint(size) ?? 'Not listed'],
     [`Space with ${filters.gap} m clear`, spaceNeeded(size, filters.gap) ?? 'Not listed'],
     ['Total height', size.heightCm !== null ? `${metres(size.heightCm)} m` : 'Not listed'],
-    ['Weight limit, one jumper', weightLimit(size)],
+    ['Weight limit, one jumper', weightLimitWithBasis(size)],
     ...(size.combinedWeightKg !== null ? [['Combined weight limit', `${size.combinedWeightKg} kg`] as [string, string]] : []),
     ['Springs', [size.springCount ? `${size.springCount} ×` : '', size.springLabel || 'Not listed'].filter(Boolean).join(' ')],
     ['Type', groundLabel(size)],

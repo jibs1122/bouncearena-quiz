@@ -18,7 +18,12 @@ export type PostMeta = {
 /** A hand-picked related link: a post or compare slug, or an explicit href and label. */
 export type RelatedEntry = string | { href: string; label: string };
 
-export type Post = PostMeta & { content: string; related: RelatedEntry[] };
+export type Post = PostMeta & {
+  content: string;
+  related: RelatedEntry[];
+  /** Short credit shown under the featured image, e.g. "Photo: Vuly". */
+  featuredImageCredit: string;
+};
 
 const CONTENT_DIR = path.join(process.cwd(), 'content');
 const CATEGORIES: Category[] = ['reviews', 'comparisons', 'blog'];
@@ -72,6 +77,7 @@ export function getPost(slug: string): Post | null {
         category: data.category ?? category,
         description: fillMonthYear(data.description ?? ''),
         featuredImage: data.featuredImage ?? '',
+        featuredImageCredit: data.featuredImageCredit ?? '',
         content,
         related: Array.isArray(data.related) ? data.related : [],
       };

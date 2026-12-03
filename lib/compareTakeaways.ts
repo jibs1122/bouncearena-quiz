@@ -1,5 +1,6 @@
 import type { Trampoline } from '@/data/trampolines';
 import { formatFeet, longestFootprintCm } from '@/lib/compareShared';
+import { weightBasis, weightsComparable } from '@/lib/weightBasis';
 
 /**
  * Deterministic "key differences" generator. Every sentence is derived from
@@ -48,7 +49,6 @@ const WARRANTY_GAP_YEARS = 2;
 const WARRANTY_GAP_RATIO = 1.5;
 const WEIGHT_GAP_KG = 35;
 const WEIGHT_GAP_RATIO = 1.25;
-const COMBINED_WEIGHT_GAP_KG = 70;
 const SIZE_GAP_CM = 60;
 // A trampoline of at least this footprint counts as full-size for price/weight
 // comparisons, so a brand's toddler model never sets its headline numbers.
@@ -363,20 +363,27 @@ function buildWeightTakeaway(a: SideSummary, b: SideSummary): string | null {
         ? ''
         : ` on the ${shortModelName(lowerPick.row)}`;
 
+      // Figures set different ways are stated side by side, never ranked.
+      if (!weightsComparable([higherPick.row, lowerPick.row])) {
+        const aFirst = higher === a ? higherPick : lowerPick;
+        const bFirst = higher === a ? lowerPick : higherPick;
+        return `${a.name} lists ${aFirst.weight} kg per jumper${sideNamesModel(a.name, aFirst.row) ? '' : ` on the ${shortModelName(aFirst.row)}`}, ${weightBasisPhrase(aFirst.row)}. ${b.name} lists ${bFirst.weight} kg${sideNamesModel(b.name, bFirst.row) ? '' : ` on the ${shortModelName(bFirst.row)}`}, ${weightBasisPhrase(bFirst.row)}. The two figures weren't set by the same test.`;
+      }
+
       return `${higher.name} ${higherSubject} to ${higherPick.weight} kg per jumper; ${lower.name} lists ${lowerPick.weight} kg${lowerObject}.`;
     }
   }
 
-  if (a.maxCombinedWeightKg === null || b.maxCombinedWeightKg === null) return null;
-  if (a.maxCombinedWeightKg === b.maxCombinedWeightKg) return null;
+  // Combined limits are never compared: none of the standards we cover sets one.
+  return null;
+}
 
-  const higher = a.maxCombinedWeightKg > b.maxCombinedWeightKg ? a : b;
-  const lower = higher === a ? b : a;
-  const higherWeight = higher.maxCombinedWeightKg!;
-  const lowerWeight = lower.maxCombinedWeightKg!;
-
-  if (higherWeight - lowerWeight < COMBINED_WEIGHT_GAP_KG) return null;
-  return `${higher.name} lists a higher combined weight capacity: ${higherWeight} kg against ${lowerWeight} kg.`;
+// Draft wording. Goes through copydesk with the rest of the weight copy.
+function weightBasisPhrase(row: Trampoline): string {
+  const basis = weightBasis(row);
+  if (basis.kind === 'as4989') return 'listed as meeting AS 4989:2015';
+  if (basis.kind === 'named') return `its own figure, citing ${basis.standards}`;
+  return 'its own figure';
 }
 
 function formatShapeList(shapes: Set<string>): string {

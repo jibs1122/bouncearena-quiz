@@ -1,4 +1,5 @@
 import { TRAMPOLINES, type Trampoline } from '@/data/trampolines';
+import { basisKey, weightBasis, weightBasisLabel } from '@/lib/weightBasis';
 import { isAffiliateRow } from '@/lib/affiliate';
 import { brandSlug, modelImage } from '@/lib/brands';
 import { comparePageHref, getComparePages, resolveSideRows } from '@/lib/comparePages';
@@ -62,6 +63,9 @@ function toSize(t: Trampoline): CatalogSize {
     springCount: t.springCount,
     heightCm: t.totalHeightCm,
     weightKg: t.maxWeightKg,
+    weightBasis: weightBasisLabel([t]),
+    weightBasisKey: basisKey(weightBasis(t)),
+    brand: t.brand,
     combinedWeightKg: t.combinedWeightKg,
     frameYears: t.warrantyFrameYrs,
     matYears: t.warrantyMatYrs,

@@ -16,6 +16,7 @@ import SmartLink from '@/components/SmartLink';
 import YouTubeEmbed from '@/components/YouTubeEmbed';
 import MdxTable from '@/components/MdxTable';
 import { Deal, LiveDeals } from '@/components/LiveDeals';
+import { StaticLoadTestDiagram } from '@/components/WeightDiagrams';
 
 export const revalidate = 86400;
 
@@ -214,6 +215,10 @@ export default async function PostPage(
             sizes="(max-width: 768px) 100vw, 896px"
           />
 
+          {post.featuredImageCredit && (
+            <p className="mt-2 text-xs text-black/40">{post.featuredImageCredit}</p>
+          )}
+
           <p className="mt-4 text-sm leading-relaxed text-black/45">
             {AFFILIATE_DISCLOSURE}
           </p>
@@ -234,7 +239,7 @@ export default async function PostPage(
         prose-blockquote:border-[#247f7a] prose-blockquote:text-black/60">
         <MDXRemote
           source={body}
-          components={{ YouTubeEmbed, ArticleQuizCta, MonthYear, Deal, LiveDeals, a: SmartLink, table: MdxTable }}
+          components={{ YouTubeEmbed, ArticleQuizCta, MonthYear, Deal, LiveDeals, StaticLoadTestDiagram, a: SmartLink, table: MdxTable }}
           options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }}
         />
       </div>

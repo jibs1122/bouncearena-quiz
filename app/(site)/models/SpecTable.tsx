@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { MAX_COMPARE, type Entry, type Filters, type SortKey } from './catalogState';
-import { Price, ScaleDrawing, ShopLink, footprint, groundLabel, weightLimit, years, PromoNote } from './catalogUi';
+import { Price, ScaleDrawing, ShopLink, footprint, groundLabel, weightLimit, weightStandardNote, years, PromoNote } from './catalogUi';
 
 const COLUMNS: Array<{ label: string; sort?: [SortKey, SortKey?] }> = [
   { label: 'Trampoline' },
@@ -81,7 +81,7 @@ export default function SpecTable({ entries, filters, update, onOpen, onCompare 
                 <td className={`${td} px-2.5`}>
                   <span className="flex items-center gap-2 whitespace-nowrap"><ScaleDrawing size={size} className="h-9 w-9 shrink-0" />{footprint(size) ?? 'Not listed'}</span>
                 </td>
-                <td className={`${td} px-2.5`}>{weightLimit(size)}</td>
+                <td className={`${td} px-2.5`}>{weightLimit(size)}{weightStandardNote(size) && <span className="mt-0.5 block text-[11px] leading-snug text-black/50">{weightStandardNote(size)}</span>}</td>
                 <td className={`${td} whitespace-nowrap px-2.5`}>{years(size.frameYears)}</td>
                 <td className={`${td} px-2.5`}>{size.springLabel || 'Not listed'}</td>
                 <td className={`${td} px-2.5`}>{groundLabel(size)}</td>

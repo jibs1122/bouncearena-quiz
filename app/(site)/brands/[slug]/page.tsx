@@ -1,5 +1,6 @@
 import NewBadge, { isNewBrand } from '@/components/NewBadge';
 import type { Metadata } from 'next';
+import { weightBasisLabel } from '@/lib/weightBasis';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import ArticleQuizCta from '@/components/ArticleQuizCta';
@@ -341,7 +342,10 @@ function SpecTable({ rows }: { rows: Trampoline[] }) {
               <td className="px-4 py-3 text-black/60">{sizeLabel(row)}</td>
               <td className="px-4 py-3 text-black/60">{matLabel(row)}</td>
               <td className="px-4 py-3 text-black/60">{cmLabel(row.totalHeightCm)}</td>
-              <td className="px-4 py-3 text-black/60">{kgLabel(row.maxWeightKg)}</td>
+              <td className="px-4 py-3 text-black/60">
+                {kgLabel(row.maxWeightKg)}
+                {row.maxWeightKg !== null && <span className="mt-0.5 block text-[11px] leading-snug text-black/45">{weightBasisLabel([row])}</span>}
+              </td>
               <td className="px-4 py-3 text-black/60">{kgLabel(row.combinedWeightKg)}</td>
               <td className="px-4 py-3 text-black/60">{row.springCount ?? '-'}</td>
               <td className="px-4 py-3 text-black/60">{warrantyLabel(row.warrantyFrameYrs)}</td>

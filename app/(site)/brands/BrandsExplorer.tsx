@@ -130,7 +130,7 @@ function BrandCard({ row, priority }: { row: Row; priority: boolean }) {
               {lengthsM(row) && <span className="block font-normal text-black/55">{lengthsM(row)}</span>}
             </dd>
           </div>
-          <div><dt className="text-black/55">Top weight limit</dt><dd className="mt-0.5 font-medium text-black/85">{weight(row)}</dd></div>
+          <div><dt className="text-black/55">Top weight limit</dt><dd className="mt-0.5 font-medium text-black/85">{weight(row)}{row.topWeightBasis && <span className="mt-0.5 block text-[11px] font-normal leading-snug text-black/50">{row.topWeightBasis}</span>}</dd></div>
           <div><dt className="text-black/55">Longest frame warranty</dt><dd className="mt-0.5 font-medium text-black/85">{years(row.topFrameYears)}</dd></div>
         </dl>
 
@@ -194,7 +194,7 @@ function BrandTable({ rows }: { rows: Row[] }) {
                 {lengthsFt(row)}
                 {lengthsM(row) && <span className="block text-xs text-black/55">{lengthsM(row)}</span>}
               </td>
-              <td className={cell}>{weight(row)}</td>
+              <td className={cell}>{weight(row)}{row.topWeightBasis && <span className="mt-0.5 block text-[11px] leading-snug text-black/50">{row.topWeightBasis}</span>}</td>
               <td className={cell}>{years(row.topFrameYears)}</td>
               <td className={cell}>
                 <span className="flex gap-1">
@@ -283,6 +283,14 @@ export default function BrandsExplorer({ rows }: { rows: Row[] }) {
           return <Pill key={pick.id} pressed={on} count={count} onClick={() => togglePick(pick.id)}>{pick.label}</Pill>;
         })}
       </div>
+
+      {sort.id === 'weight' && (
+        // Draft wording. Goes through copydesk with the rest of the weight copy.
+        <p className="mt-3 rounded-xl bg-[#f4f8f7] px-4 py-2.5 text-sm text-black/75">
+          Weight limits come from each brand and aren&apos;t all set by the same test, so a higher figure isn&apos;t always a stronger trampoline.{' '}
+          <Link href="/trampoline-weight-limits/" className="font-medium text-[#1c6662] underline underline-offset-2">How weight limits work</Link>
+        </p>
+      )}
 
       <div className="mt-3 flex flex-wrap items-center gap-2 sm:mt-4">
         <p aria-live="polite" className="mr-1 text-sm text-black/70">

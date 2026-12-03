@@ -3,12 +3,12 @@
 import { useState, type CSSProperties, type ReactNode } from 'react';
 import Link from 'next/link';
 import type { Entry, Filters } from './catalogState';
-import { Price, ScaleDrawing, ShopLink, footprint, groundLabel, metres, standardLabel, typicalNote, weightLimit, years } from './catalogUi';
+import { Price, ScaleDrawing, ShopLink, footprint, groundLabel, metres, standardLabel, typicalNote, weightLimit, weightLimitWithBasis, weightStandardNote, weightsComparable, years } from './catalogUi';
 import { ModelPhoto } from './ModelCard';
 import { spaceNeeded } from './ModelDetails';
 import Dialog from './Dialog';
 
-type Row = { label: string; text: (entry: Entry) => string; show?: (entry: Entry) => ReactNode; best?: (entry: Entry) => number | null; bestLabel?: string };
+type Row = { label: string; text: (entry: Entry) => string; show?: (entry: Entry) => ReactNode; best?: (entry: Entry) => number | null; bestLabel?: string; canRank?: (entries: Entry[]) => boolean };
 
 const cell = 'px-2 sm:px-3';
 const corner = 'sticky left-0 z-10 bg-white';
@@ -24,7 +24,20 @@ export default function ComparePanel({ entries, filters, onRemove, onClose }: {
     { label: 'Footprint', text: ({ size }) => footprint(size) ?? 'Not listed' },
     { label: `Space with ${filters.gap} m clear`, text: ({ size }) => spaceNeeded(size, filters.gap) ?? 'Not listed' },
     { label: 'Total height', text: ({ size }) => (size.heightCm !== null ? `${metres(size.heightCm)} m` : 'Not listed') },
-    { label: 'Weight limit', text: ({ size }) => weightLimit(size), best: ({ size }) => size.weightKg, bestLabel: 'Highest' },
+    {
+      label: 'Weight limit',
+      text: ({ size }) => weightLimitWithBasis(size),
+      show: ({ size }) => (
+        <>
+          {weightLimit(size)}
+          {weightStandardNote(size) && <span className="mt-0.5 block text-xs font-normal text-black/50">{weightStandardNote(size)}</span>}
+        </>
+      ),
+      best: ({ size }) => size.weightKg,
+      bestLabel: 'Highest',
+      // Limits set different ways are shown, not ranked.
+      canRank: (all) => weightsComparable(all.map(({ size }) => size)),
+    },
     { label: 'Springs', text: ({ size }) => size.springLabel || 'Not listed' },
     { label: 'Type', text: ({ size }) => groundLabel(size) },
     { label: 'AS 4989:2015', text: ({ size }) => standardLabel(size).replace(' AS 4989:2015', '') },
@@ -90,7 +103,10 @@ export default function ComparePanel({ entries, filters, onRemove, onClose }: {
               const scores = entries.map((entry) => row.best?.(entry) ?? null);
               const known = scores.filter((score): score is number => score !== null);
               const top = known.length > 1 ? Math.max(...known) : null;
-              const mark = top !== null && known.filter((score) => score === top).length < known.length;
+              const mark =
+                top !== null &&
+                known.filter((score) => score === top).length < known.length &&
+                (row.canRank?.(entries) ?? true);
               return (
                 <tr key={row.label}>
                   <th scope="row" className={`${rowHead} border-t border-black/10`}>{row.label}</th>

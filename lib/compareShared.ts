@@ -352,8 +352,15 @@ export function productSchemaDescription(rows: Trampoline[]): string {
       : `a ${Math.min(...frames)}- to ${Math.max(...frames)}-year frame warranty`
     : null;
 
-  if (weight && warranty) sentences.push(`Rated to ${weight} per jumper, with ${warranty}.`);
-  else if (weight) sentences.push(`Rated to ${weight} per jumper.`);
+  // Draft wording: "rated" only where the figure was set under AS 4989:2015.
+  const rated = sorted.every((row) => row.auStdStatus === 'meets');
+  const weightText = weight
+    ? rated
+      ? `Rated to ${weight} per jumper under AS 4989:2015`
+      : `The brand lists ${weight} per jumper`
+    : null;
+  if (weightText && warranty) sentences.push(`${weightText}, with ${warranty}.`);
+  else if (weightText) sentences.push(`${weightText}.`);
   else if (warranty) sentences.push(`Comes with ${warranty}.`);
 
   return sentences.join(' ');
