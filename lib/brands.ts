@@ -173,7 +173,7 @@ export const BRANDS: BrandInfo[] = [
     name: 'Trampolines Direct',
     slug: 'trampolines-direct',
     blurb:
-      'Trampolines Direct is a trampoline brand sold through Web and Warehouse, with rectangle, round and in-ground round models that all have coil springs and a net that keeps the springs out of reach.',
+      'Trampolines Direct is a trampoline brand sold through Web and Warehouse, with rectangle, round and in-ground round models. They have powder-coated frames, and the above-ground models come with a steel ladder.',
     warranty:
       'Trampolines Direct gives the rectangles a 10-year warranty on the frame, three years on the mat and springs, and two years on the net and pads.',
     imageDir: 'trampolines-direct',

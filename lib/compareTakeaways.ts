@@ -103,7 +103,8 @@ function classifySpringSystem(system: string | null): SpringSystemKind | null {
 
 function normalizeShape(shape: string): string | null {
   const normalized = shape.trim().toLowerCase();
-  if (!normalized || normalized === 'custom') return null;
+  // A mini trampoline isn't a shape choice; the GeeTramp Mini is listed as "Mini".
+  if (!normalized || normalized === 'custom' || normalized === 'mini') return null;
   if (normalized === 'rectangular') return 'rectangle';
   return normalized;
 }
