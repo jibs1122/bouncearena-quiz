@@ -164,6 +164,14 @@ export async function generateStaticParams() {
   return getComparePages().map((page) => ({ pair: page.slug }));
 }
 
+const COMPARE_TITLE_QUESTIONS = ['Which to Choose?', 'Which Is Best?'];
+
+function compareTitleQuestion(slug: string): string {
+  let hash = 0;
+  for (const char of slug) hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
+  return COMPARE_TITLE_QUESTIONS[hash % COMPARE_TITLE_QUESTIONS.length];
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -175,13 +183,12 @@ export async function generateMetadata({
 
   const canonical = `${SITE_URL}${comparePageHref(page.slug)}`;
   const description = page.metaDescription ?? page.description;
-  const stamp = page.updated ?? page.date;
-  const parsed = stamp ? new Date(stamp) : new Date();
-  const year = (Number.isNaN(parsed.valueOf()) ? new Date() : parsed).getFullYear();
-  const fallbackTitle = `${page.title}: Australian Trampoline Comparison ${year}`;
+  // Search title only (not shown on the page): "X vs Y: Which to Choose?" with no
+  // site-name suffix. The question rotates by slug so each page keeps the same one.
+  const fallbackTitle = `${page.title}: ${compareTitleQuestion(page.slug)}`;
 
   return {
-    title: page.metaTitle ? { absolute: page.metaTitle } : fallbackTitle,
+    title: { absolute: page.metaTitle ?? fallbackTitle },
     description,
     alternates: { canonical },
     openGraph: {
