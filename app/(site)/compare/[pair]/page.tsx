@@ -164,7 +164,13 @@ export async function generateStaticParams() {
   return getComparePages().map((page) => ({ pair: page.slug }));
 }
 
-const COMPARE_TITLE_QUESTIONS = ['Which to Choose?', 'Which Is Best?'];
+const COMPARE_TITLE_QUESTIONS = [
+  'Which to Choose?',
+  'Which Is Best?',
+  'Which Is Better?',
+  'Key Differences',
+  "What's the Difference?",
+];
 
 function compareTitleQuestion(slug: string): string {
   let hash = 0;
@@ -184,7 +190,7 @@ export async function generateMetadata({
   const canonical = `${SITE_URL}${comparePageHref(page.slug)}`;
   const description = page.metaDescription ?? page.description;
   // Search title only (not shown on the page): "X vs Y: Which to Choose?" with no
-  // site-name suffix. The question rotates by slug so each page keeps the same one.
+  // site-name suffix. The ending rotates by slug so each page keeps the same one.
   const fallbackTitle = `${page.title}: ${compareTitleQuestion(page.slug)}`;
 
   return {
