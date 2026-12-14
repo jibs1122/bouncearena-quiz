@@ -321,8 +321,29 @@ function validatePage(page: ComparePage, file: string, seenSlugs: Map<string, st
     }
   }
 
-  if (!/\b(suits? (anyone|a family|families|you)|the better fit|makes (more )?sense if|is the only option if)\b/i.test(page.content)) {
-    warn(file, 'no two-sided verdict found: the Quick verdict should say who each side suits (house voice bans "Choose X if")');
+  // The Quick verdict should speak to both sides. Phrasing is left to copydesk: balanced
+  // "suits you if" / "the better fit" lines are fine, and so are other ways of saying it.
+  const verdict = (page.content.match(/## Quick verdict\s*\n([\s\S]*?)(?=\n## |$)/)?.[1] ?? '').toLowerCase();
+  const sameBrand = page.sides[0].brand === page.sides[1].brand;
+  // A model's first word ("HyperJump", "Summit") counts when the other side doesn't share it.
+  const firstWords = (side: (typeof page.sides)[number]) =>
+    (side.models ?? []).map((m) => m.model.split(/\s+/)[0].toLowerCase()).filter((w) => w.length > 3 && !/^(round|rectangle|medium|large|small|trampoline)$/.test(w));
+  const names = (side: (typeof page.sides)[number]) => {
+    const other = page.sides.find((s) => s !== side)!;
+    const otherWords = new Set(firstWords(other));
+    return [
+      side.label,
+      side.label.replace(new RegExp(`^${side.brand}\\s+`, 'i'), ''),
+      ...(side.models ?? []).map((m) => m.model),
+      ...(sameBrand ? [] : [side.brand]),
+      ...firstWords(side).filter((w) => !otherWords.has(w)),
+      // "The Lifespan" for a side labelled "Lifespan HyperJump 3 Springless".
+      ...(side.label.split(/\s+/)[0] !== other.label.split(/\s+/)[0] ? [side.label.split(/\s+/)[0]] : []),
+    ].map((n) => n.toLowerCase());
+  };
+  const missing = page.sides.filter((side) => !names(side).some((n) => n && verdict.includes(n)));
+  if (missing.length) {
+    warn(file, `Quick verdict doesn't name ${missing.map((s) => s.label).join(' or ')}: it should say who each side suits`);
   }
 
   checkProseNumbers(page, file);

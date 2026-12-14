@@ -43,9 +43,9 @@ export const BRANDS: BrandInfo[] = [
     name: 'Vuly',
     slug: 'vuly',
     blurb:
-      'Brisbane-based Vuly sells round trampolines: the coil-spring Junior, Flare, Ultra 2 and Ultra 2 Pro, and the leaf-spring Thunder 2 and Thunder 2 Pro, which keep the springs out of the jumping area.',
+      'Vuly is a Brisbane brand that sells round trampolines, with coil springs on the Junior, Flare and Ultra 2 models and leaf springs clear of the jumping area on the Thunder 2 models.',
     warranty:
-      'Vuly lists an eight-year frame warranty on the Ultra 2 Pro and both Thunder 2 models, five years on the Ultra 2 and Junior, and three on the Flare, plus four years on mats (three on the Flare) and one year on nets.',
+      'Vuly\'s frame warranty is eight years on the Ultra 2 Pro and Thunder 2 models, five on the Ultra 2 and Junior, and three on the Flare. Mats get four years (three on the Flare) and nets one.',
     imageDir: 'vuly',
     affiliate: true,
   },
@@ -53,9 +53,9 @@ export const BRANDS: BrandInfo[] = [
     name: 'Springfree',
     slug: 'springfree',
     blurb:
-      'New Zealand brand whose trampolines have no springs at all: flexible fibreglass rods sit beneath the mat instead of springs around its edge.',
+      'Springfree is a New Zealand brand whose trampolines have no springs, with flexible fibreglass rods under the mat instead of springs around the edge.',
     warranty:
-      'Springfree covers the frame, mat and net for 10 years on every model.',
+      'Every Springfree model has a 10-year warranty on the frame, mat and net.',
     imageDir: 'springfree',
     affiliate: true,
   },
@@ -63,9 +63,9 @@ export const BRANDS: BrandInfo[] = [
     name: 'Jumpflex',
     slug: 'jumpflex',
     blurb:
-      'New Zealand brand offering round FLEX and HERO models, plus square and rectangular MEGA models rated to 225 kg per jumper.',
+      'Jumpflex is a New Zealand brand selling spring trampolines in Australia, and it rates them from 100 kg per jumper on the FLEX up to 225 kg on the MEGA.',
     warranty:
-      'Jumpflex lists a 10-year frame warranty and a 5-year mat warranty on the HERO and MEGA, dropping to 5 years and 1 year on the FLEX. Net cover is 1 year across the range.',
+      'Jumpflex gives the HERO and MEGA a 10-year frame warranty and a 5-year mat warranty, but the FLEX gets 5 years on the frame and 1 year on the mat. Every model has a 1-year net warranty.',
     imageDir: 'jumpflex',
     affiliate: false,
   },
@@ -73,9 +73,9 @@ export const BRANDS: BrandInfo[] = [
     name: 'Oz Trampolines',
     slug: 'oz-trampolines',
     blurb:
-      'Australian retailer Oz Trampolines sells coil-spring trampolines and replacement parts: the above-ground Summit (round or oval) and OzUltimate (round or rectangle), and the in-ground Capital (round or rectangle).',
+      'Oz Trampolines is an Australian retailer that sells coil-spring trampolines and replacement parts, from the above-ground Summit and OzUltimate to the in-ground Capital.',
     warranty:
-      'Oz Trampolines lists a five-year frame warranty on the Summit and OzUltimate, plus two years on the net, pads and most mats, and a 10-year frame warranty on the in-ground Capital, plus five years on the mat and springs and two on the pads.',
+      'The Summit and OzUltimate have a five-year frame warranty and two years on the net, pads and most mats. The Capital has 10 years on the frame, five on the mat and springs, and two on the net and pads.',
     imageDir: 'oz-trampolines',
     affiliate: false,
   },
@@ -83,9 +83,9 @@ export const BRANDS: BrandInfo[] = [
     name: 'Kahuna',
     slug: 'kahuna',
     blurb:
-      'Budget-focused range spanning round, oval and rectangular models, including coil-spring ranges and the springless Twister.',
+      'Kahuna is a budget trampoline brand that mostly sells coil-spring models in Australia, plus the springless Twister, which uses elastic bands instead.',
     warranty:
-      'Kahuna lists a general 1-year parts warranty across the range, with no separate frame, mat or net periods.',
+      'Kahuna gives a general 1-year parts warranty across the range. There are no separate warranty periods for the frame, mat or net.',
     imageDir: 'kahuna',
     affiliate: false,
   },
@@ -93,9 +93,9 @@ export const BRANDS: BrandInfo[] = [
     name: 'Kmart',
     slug: 'kmart',
     blurb:
-      'Budget retailer offering low-cost round and rectangular trampoline options, including a springless-band model, with fewer published warranty and safety-standard details than dearer brands.',
+      'Kmart is a budget retailer selling low-cost trampolines in Australia, mostly coil-spring models with an enclosure, plus a springless model that uses bands sewn into the mat.',
     warranty:
-      'Kmart lists a two-year frame warranty on the 12 ft rectangle, one year on frame and parts for the 10 and 14 ft rounds, one year on parts for the 12 ft springless round, and none for the 8 ft round.',
+      'Kmart lists a 2-year frame warranty on its rectangle model and a 1-year frame warranty on the two larger round models with coil springs.',
     imageDir: 'kmart',
     affiliate: false,
   },
@@ -103,9 +103,9 @@ export const BRANDS: BrandInfo[] = [
     name: 'Lifespan Kids',
     slug: 'lifespan-kids',
     blurb:
-      'Australian play-equipment brand with both springless elastic-strap HyperJump models and traditional coil-spring models, often discounted below RRP.',
+      'Lifespan Kids is an Australian play-equipment brand that sells springless HyperJump trampolines, which use elastic straps, and traditional coil-spring BounceZone trampolines.',
     warranty:
-      'Lifespan Kids lists a 10-year frame warranty on the HyperJump 3, five years on the BounceZone range and two on the HyperJump Hoppy, with one year on HyperJump mats, two on BounceZone mats and one on every net.',
+      'Lifespan Kids gives the HyperJump 3 a 10-year frame warranty, the BounceZone range five years and the HyperJump Hoppy two. Mats get one year on HyperJump models and two on BounceZone models, and nets get one year.',
     imageDir: 'lifespan-kids',
     affiliate: true,
   },
@@ -113,9 +113,9 @@ export const BRANDS: BrandInfo[] = [
     name: 'GeeTramp',
     slug: 'geetramp',
     blurb:
-      'GeeTramp, sold by Web and Warehouse, has coil-spring Force rectangles (7x10 to 14x16 ft), Force In-Ground rectangles (8x12 to 14x16 ft) and the Mini, a 4x4 ft gymnastics trampoline, but no round models.',
+      'GeeTramp sells coil-spring trampolines in Australia through Web and Warehouse, with above-ground and in-ground models and a small gymnastics trampoline called the Mini.',
     warranty:
-      'GeeTramp lists a 10-year frame warranty and a three-year mat warranty on every model, and two years on the net of the above-ground Force.',
+      'GeeTramp gives a 10-year frame warranty and a 3-year mat warranty on every model. The above-ground Force also has a 3-year net warranty.',
     imageDir: 'geetramp',
     affiliate: true,
   },
@@ -123,9 +123,9 @@ export const BRANDS: BrandInfo[] = [
     name: 'ACON',
     slug: 'acon',
     blurb:
-      'Finnish brand selling round and rectangular coil-spring trampolines with high spring counts, at the top of the Australian price range.',
+      'ACON is a Finnish company from Oulu that has designed and made trampolines since the early 1990s, and in Australia it sells coil-spring trampolines.',
     warranty:
-      'ACON lists a 10-year frame warranty and a five-year mat warranty on every model, and one year on the net of the Air GEN2, X and 16 HD.',
+      'Every ACON trampoline has a 10-year frame warranty and a 5-year mat warranty. The Air GEN2, X and 16 HD also have a 1-year net warranty.',
     imageDir: 'acon',
     affiliate: true,
   },
@@ -133,9 +133,9 @@ export const BRANDS: BrandInfo[] = [
     name: 'BERG',
     slug: 'berg',
     blurb:
-      'Dutch brand known for its TwinSpring system and in-ground Champion models.',
+      'BERG is a Dutch brand known for its TwinSpring system, and in Australia it sells the Champion range, including in-ground models that sit level with the ground.',
     warranty:
-      'BERG lists a 13-year frame warranty on the Champion 11 ft and 12.5 ft and the InGround Champion 11 ft, 10 years on the other Champion and InGround Champion sizes and the Ultim Champion, and two years on every mat and net.',
+      'BERG gives a 13-year frame warranty on the 11 ft and 12.5 ft Champion and the 11 ft InGround Champion, and 10 years on the rest of the range. Mats and nets have a two-year warranty.',
     imageDir: 'berg',
     affiliate: true,
   },
@@ -143,9 +143,9 @@ export const BRANDS: BrandInfo[] = [
     name: 'Jump Star',
     slug: 'jump-star',
     blurb:
-      'Jump Star, a family-owned Perth business, sells coil-spring rounds from 6 to 16 ft and rectangles from 5x7 to 10x17 ft with enclosures, Retro rectangles without an enclosure, and in-ground rounds and rectangles.',
+      'Jump Star is a family-owned Perth business that sells coil-spring trampolines with a net, Retro rectangle models without one, and in-ground round and rectangle models.',
     warranty:
-      'Jump Star lists a three-year frame warranty on every model, with one year on the mat, springs and pads, and one year on the net where there is one.',
+      'Jump Star gives a 3-year frame warranty on every model and 1 year on the mat, springs and pads. Models with a net also get 1 year on the net.',
     imageDir: 'jump-star',
     affiliate: false,
   },
@@ -153,9 +153,9 @@ export const BRANDS: BrandInfo[] = [
     name: 'Plum',
     slug: 'plum',
     blurb:
-      'Entry-level round trampolines aimed at younger children, spanning small junior models up to full-size Springsafe models.',
+      'Plum makes entry-level round trampolines for younger children, all with coil springs, and the range runs from the small Junior Springsafe to the full-size Deluxe Springsafe.',
     warranty:
-      'Plum lists a 5-year frame warranty on the Deluxe models and 1 year on the Springsafe models. Mat cover runs 1 to 2 years, and the Deluxe adds a 1-year net warranty.',
+      'Plum gives a 5-year frame warranty on the Deluxe and Deluxe Springsafe, and 1 year on the Junior Springsafe and Springsafe. The Deluxe also has a 2-year mat and 1-year net warranty, and the Springsafe a 1-year mat warranty.',
     imageDir: 'plum',
     affiliate: true,
   },
@@ -163,9 +163,9 @@ export const BRANDS: BrandInfo[] = [
     name: 'Mr Trampoline',
     slug: 'mr-trampoline',
     blurb:
-      'Melbourne\'s Mr Trampoline has made trampolines by hand since 1949 and sells three rectangles, the Family (9x15 ft), Olympic (9x17 ft) and Olympic Elite (10x17 ft), each as a deck, in-ground or above-ground model.',
+      'Mr Trampoline is a Melbourne brand that has made trampolines by hand since 1949, and each of its coil-spring models comes as a deck, in-ground or above-ground version.',
     warranty:
-      'Mr Trampoline lists a 30-year frame warranty and an 8-year mat warranty across the range.',
+      'Every Mr Trampoline model has a 30-year frame warranty and an 8-year mat warranty.',
     imageDir: 'mr-trampoline',
     affiliate: true,
   },
@@ -173,9 +173,9 @@ export const BRANDS: BrandInfo[] = [
     name: 'Trampolines Direct',
     slug: 'trampolines-direct',
     blurb:
-      'Trampolines Direct is a trampoline brand sold through Web and Warehouse, with rectangle, round and in-ground round models. They have powder-coated frames, and the above-ground models come with a steel ladder.',
+      'Trampolines Direct is a brand of coil-spring trampolines with powder-coated frames sold through Web and Warehouse, and its above-ground models come with a steel ladder.',
     warranty:
-      'Trampolines Direct gives the rectangles a 10-year warranty on the frame, three years on the mat and springs, and two years on the net and pads.',
+      'Trampolines Direct gives every model a 10-year frame warranty and a 2-year warranty on the mat, springs and pads. The above-ground models also have a 2-year net warranty.',
     imageDir: 'trampolines-direct',
     affiliate: true,
   },
