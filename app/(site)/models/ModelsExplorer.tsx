@@ -226,7 +226,7 @@ export default function ModelsExplorer({ families }: { families: CatalogFamily[]
       </div>
 
       {compareEntries.length > 0 && (
-        <div role="region" aria-label="Compare list" className="fixed inset-x-0 bottom-0 z-[70] border-t border-black/10 bg-white px-4 py-3 shadow-[0_-6px_24px_rgba(0,0,0,0.08)]">
+        <div role="region" aria-label="Compare list" className="fixed inset-x-0 bottom-[var(--geo-banner-h,0px)] z-[70] border-t border-black/10 bg-white px-4 py-3 shadow-[0_-6px_24px_rgba(0,0,0,0.08)]">
           <div className="mx-auto flex max-w-[1280px] items-center gap-3">
             <ul className="flex min-w-0 flex-1 gap-1.5 sm:gap-2">
               {compareEntries.map(({ family, size }) => (

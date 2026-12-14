@@ -192,7 +192,7 @@ export default function PromoBell() {
           that, and an engine that drops it leaves this fixed box shrink-wrapped at its static
           position inside the header, hanging off the right edge of the screen. */}
       {!mobileClosed && (
-        <aside aria-label="Promo codes" className="fixed bottom-3 left-0 right-0 z-30 px-3 lg:hidden">
+        <aside aria-label="Promo codes" data-promo-mobile className="fixed bottom-3 left-0 right-0 z-30 px-3 lg:hidden">
           {/* Clipped so a long code list can never widen the fixed card past the viewport. */}
           <div className="max-w-full overflow-hidden rounded-2xl border border-black/10 bg-white/96 px-3.5 pb-1.5 pt-1 shadow-[0_14px_34px_-22px_rgba(0,0,0,0.45)] backdrop-blur">
             <div className="flex items-center justify-between gap-3">

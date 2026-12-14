@@ -1,32 +1,37 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { setGeoBannerDismissed } from '@/lib/geolocation';
 
 interface GeoBannerProps {
   country: string;
 }
 
-const DISMISS_COOKIE = 'ba_geo_banner_dismissed';
-
-function setDismissCookie(days: number) {
-  const expires = new Date(Date.now() + days * 86_400_000).toUTCString();
-  document.cookie = `${DISMISS_COOKIE}=1; path=/; expires=${expires}; samesite=lax`;
-}
-
 export default function GeoBanner({ country }: GeoBannerProps) {
   const [visible, setVisible] = useState(true);
+  const barRef = useRef<HTMLDivElement>(null);
 
+  // The bar is fixed to the bottom so it never pushes page content down (no layout shift).
+  // Its height goes into --geo-banner-h so the body padding and the /models compare tray
+  // sit above it. data-geo-banner on <html> hides the mobile promo card it replaces.
   useEffect(() => {
-    // Suppress if this looks like intentional cross-geo traffic (paid ads, campaigns)
-    const params = new URLSearchParams(window.location.search);
-    if (params.has('utm_source') || params.has('utm_medium') || params.has('utm_campaign')) {
-      setDismissCookie(1);
-      window.setTimeout(() => setVisible(false), 0);
-    }
-  }, []);
+    const bar = barRef.current;
+    if (!bar) return;
+    const root = document.documentElement;
+    root.dataset.geoBanner = '';
+    const syncHeight = () => root.style.setProperty('--geo-banner-h', `${bar.offsetHeight}px`);
+    syncHeight();
+    const observer = new ResizeObserver(syncHeight);
+    observer.observe(bar);
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty('--geo-banner-h');
+      delete root.dataset.geoBanner;
+    };
+  }, [visible]);
 
   function dismiss() {
-    setDismissCookie(90);
+    setGeoBannerDismissed(90);
     setVisible(false);
   }
 
@@ -35,7 +40,12 @@ export default function GeoBanner({ country }: GeoBannerProps) {
   const regionLabel = country === 'CA' ? 'Canada' : 'the US';
 
   return (
-    <div role="region" aria-label="Region suggestion" className="bg-[#247f7a] text-white">
+    <div
+      ref={barRef}
+      role="region"
+      aria-label="Region suggestion"
+      className="fixed bottom-0 left-0 right-0 z-40 bg-[#247f7a] pb-[env(safe-area-inset-bottom)] text-white shadow-[0_-6px_24px_rgba(0,0,0,0.12)]"
+    >
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-2.5 sm:px-8">
         <p className="text-sm leading-snug">
           Looks like you&rsquo;re browsing from {regionLabel}.{' '}
@@ -78,7 +88,6 @@ export default function GeoBanner({ country }: GeoBannerProps) {
             >
               <path d="M2 2l10 10M12 2L2 12" />
             </svg>
-            <span className="sr-only">Dismiss</span>
           </button>
         </div>
       </div>

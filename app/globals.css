@@ -36,6 +36,8 @@ html {
 
 body {
   min-height: 100vh;
+  /* Set by GeoBanner while its fixed bottom bar is showing, so the footer isn't hidden under it. */
+  padding-bottom: var(--geo-banner-h, 0px);
   background: #ffffff;
   color: var(--foreground);
   font-family: var(--font-sans), sans-serif;
@@ -47,6 +49,11 @@ body {
      break the sticky header. */
   position: relative;
   overflow-x: clip;
+}
+
+/* The geo banner takes the mobile promo card's spot at the bottom of the screen. */
+html[data-geo-banner] [data-promo-mobile] {
+  display: none;
 }
 
 a,
