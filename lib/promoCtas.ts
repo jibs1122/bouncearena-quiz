@@ -68,12 +68,20 @@ export function getPromoForBrand(brandName: string): BrandPromo | null {
 
 export function buildPromosForBrands(brandNames: string[]): BrandPromo[] {
   const promos: BrandPromo[] = [];
-  const seen = new Set<BrandPromo>();
+  const indexByPromo = new Map<BrandPromo, number>();
 
   for (const name of brandNames) {
     const promo = getPromoForBrand(name);
-    if (!promo || seen.has(promo)) continue;
-    seen.add(promo);
+    if (!promo) continue;
+    const index = indexByPromo.get(promo);
+    if (index !== undefined) {
+      // One retailer code for two brands on the page: show it once, under both names.
+      if (promo.appliesTo && !promos[index].brand.split(' and ').includes(name)) {
+        promos[index] = { ...promos[index], brand: `${promos[index].brand} and ${name}` };
+      }
+      continue;
+    }
+    indexByPromo.set(promo, promos.length);
     // A retailer deal reads better under the brand on the page than the store's name.
     promos.push(promo.appliesTo ? { ...promo, brand: name } : promo);
   }

@@ -3,6 +3,30 @@
 import { useState } from 'react';
 import type { BrandPromo } from '@/lib/promoCtas';
 
+/** The description, with the store's name (first mention) linked to the promo's shop link. */
+function PromoDescription({ promo }: { promo: BrandPromo }) {
+  const store = promo.retailer;
+  const at = store ? promo.description.indexOf(store) : -1;
+  if (!store || at < 0) return <>{promo.description}</>;
+
+  return (
+    <>
+      {promo.description.slice(0, at)}
+      <a
+        href={promo.href}
+        target="_blank"
+        rel="noopener noreferrer nofollow sponsored"
+        className="text-[#247f7a] underline underline-offset-2 hover:text-[#1c6662]"
+        data-track-location="promo_box_store_link"
+        data-track-label={store}
+      >
+        {store}
+      </a>
+      {promo.description.slice(at + store.length)}
+    </>
+  );
+}
+
 export default function ComparePromoCta({ promos }: { promos: BrandPromo[] }) {
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
 
@@ -30,7 +54,9 @@ export default function ComparePromoCta({ promos }: { promos: BrandPromo[] }) {
           <h2 className="mt-1 text-xl font-bold text-black">Save on {brandNames.join(' and ')}</h2>
           <div className="mt-2 space-y-1 text-sm leading-6 text-black/65">
             {promos.map((promo) => (
-              <p key={promo.brand}>{promo.description}</p>
+              <p key={promo.brand}>
+                <PromoDescription promo={promo} />
+              </p>
             ))}
           </div>
         </div>
