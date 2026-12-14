@@ -1013,7 +1013,7 @@ const baseTrampolines: QuizTrampolineSeed[] = [
       longNarrowYard: 'Rectangle format is a natural fit for long, narrow yard shapes',
       bounce: 'GeeTramp Force is known for one of the best bounces in its class',
       durability: 'Heavy-duty frame with a 10-year warranty',
-      warranty: '10-year frame, 3-year mat and 2-year net warranty',
+      warranty: '10-year frame, 3-year mat and springs, and 3-year net warranty',
     },
   },
 
@@ -1043,7 +1043,7 @@ const baseTrampolines: QuizTrampolineSeed[] = [
       longNarrowYard: 'Rectangle format is a natural fit for long, narrow yard shapes',
       bounce: 'GeeTramp Force is known for one of the best bounces in its class',
       durability: 'Heavy-duty frame with a 10-year warranty',
-      warranty: '10-year frame, 3-year mat and 2-year net warranty',
+      warranty: '10-year frame, 3-year mat and springs, and 3-year net warranty',
     },
   },
 
@@ -1072,7 +1072,7 @@ const baseTrampolines: QuizTrampolineSeed[] = [
       longNarrowYard: 'Rectangle format is a natural fit for long, narrow yard shapes',
       bounce: 'GeeTramp Force is known for one of the best bounces in its class',
       durability: 'Heavy-duty frame with a 10-year warranty',
-      warranty: '10-year frame, 3-year mat and 2-year net warranty',
+      warranty: '10-year frame, 3-year mat and springs, and 3-year net warranty',
     },
   },
 
@@ -1101,7 +1101,7 @@ const baseTrampolines: QuizTrampolineSeed[] = [
       longNarrowYard: '17ft of length suits a long, narrow yard',
       bounce: 'GeeTramp Force is known for one of the best bounces in its class',
       durability: 'Heavy-duty frame with a 10-year warranty',
-      warranty: '10-year frame, 3-year mat and 2-year net warranty',
+      warranty: '10-year frame, 3-year mat and springs, and 3-year net warranty',
     },
   },
 
@@ -1129,7 +1129,7 @@ const baseTrampolines: QuizTrampolineSeed[] = [
       largeYard: '14×16ft is the biggest Force, for genuinely large yards',
       bounce: 'GeeTramp Force is known for one of the best bounces in its class',
       durability: 'Heavy-duty frame with a 10-year warranty',
-      warranty: '10-year frame, 3-year mat and 2-year net warranty',
+      warranty: '10-year frame, 3-year mat and springs, and 3-year net warranty',
     },
   },
 
@@ -1238,7 +1238,7 @@ const baseTrampolines: QuizTrampolineSeed[] = [
     isVuly: false,
     fitsYard: { small: true, medium: true, large: false, longNarrow: false },
     bestFor: 'Best for smaller and medium yards, and the springs sit outside the net.',
-    metricScores: { bounce: 7, durability: 6, value: 10, warranty: 3 },
+    metricScores: { bounce: 7, durability: 6, value: 10, warranty: 7 },
     matchReasons: {
       traditional: 'Traditional coil-spring system with a familiar bounce',
       shapeRound: 'A round trampoline in 10 ft and 12 ft sizes',
@@ -1246,7 +1246,9 @@ const baseTrampolines: QuizTrampolineSeed[] = [
       meetsStandards: 'Meets Australian Standard AS 4989:2015',
       smallYard: 'The 10 ft is 304 cm across, so it suits a smaller backyard',
       mediumYard: 'The 12 ft is 366 cm across, so it suits a medium backyard',
-      valueForMoney: 'Meets the Australian standard from under $450, but the listing states no warranty',
+      valueForMoney: 'Meets the Australian standard from under $450, with a 10-year frame warranty',
+      durability: 'TenCate Permatron mat and a 10-year frame warranty',
+      warranty: '10-year frame warranty, and 2 years on the mat, springs, net and pads',
     },
   },
 
@@ -1266,7 +1268,7 @@ const baseTrampolines: QuizTrampolineSeed[] = [
     isVuly: false,
     fitsYard: { small: true, medium: true, large: true, longNarrow: true },
     bestFor: 'Best for a long, narrow yard, with a 10-year frame warranty.',
-    metricScores: { bounce: 9, durability: 7, value: 9, warranty: 8 },
+    metricScores: { bounce: 8, durability: 7, value: 9, warranty: 7 },
     matchReasons: {
       traditional: 'Traditional coil springs on a rectangle frame',
       shapeRectangle: 'A rectangle in 7x10, 8x12 and 9x14 ft sizes',
@@ -1277,7 +1279,7 @@ const baseTrampolines: QuizTrampolineSeed[] = [
       longNarrowYard: 'Rectangle shape, from 7x10 ft, for a long, narrow yard',
       valueForMoney: 'Meets the Australian standard from under $700, with a 10-year frame warranty',
       durability: 'TenCate Permatron mat and a 10-year frame warranty',
-      warranty: '10-year frame, 3-year mat and springs, 2-year net and pads warranty',
+      warranty: '10-year frame warranty, and 2 years on the mat, springs, net and pads',
     },
   },
 ];
