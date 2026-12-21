@@ -23,7 +23,7 @@ import type { Browser } from 'playwright';
 import { BRANDS, type Brand } from './deals/brands';
 import { capturePage, launchBrowser, type PageCapture } from './deals/capture';
 import { extractFacts, transcribeBanners, writeParagraph, type Facts } from './deals/claude';
-import { checkParagraph, factsForWriter, verifyFacts, type DroppedFact } from './deals/checks';
+import { checkParagraph, deliveryOnly, factsForWriter, verifyFacts, type DroppedFact } from './deals/checks';
 import { parseEndDate } from './deals/endDate';
 import { codeOnlyBlock, dealBlock, liveSection, previousLine, updatePost } from './deals/page';
 import {
@@ -130,6 +130,12 @@ async function processBrand(brand: Brand, browser: Browser, dates: ReturnType<ty
   result.droppedFacts = verified.dropped;
   if (verified.facts.offers.length === 0 && verified.facts.examples.length === 0) {
     return drop('a sale was found but none of its details could be traced to the evidence');
+  }
+
+  if (deliveryOnly(verified.facts)) {
+    // Recorded as no deal, so next month's "Previous sales" line doesn't count it either.
+    result.facts = { ...facts, trampolineDeal: false };
+    return Object.assign(result, { status: 'no-deal' as const, reason: 'only a delivery offer' });
   }
 
   const endsIso = parseEndDate(verified.facts.ends, dates.iso);

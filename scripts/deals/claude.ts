@@ -16,7 +16,9 @@ export const FactsSchema = z.object({
   trampolineDeal: z.boolean(),
   saleName: z.string().nullable(),
   ends: z.string().nullable(),
-  offers: z.array(z.object({ offer: z.string(), source: Source, evidence: z.string() })),
+  offers: z.array(
+    z.object({ offer: z.string(), kind: z.enum(['price', 'free-item', 'delivery']), source: Source, evidence: z.string() }),
+  ),
   examples: z.array(
     z.object({ product: z.string(), saving: z.string(), source: Source, evidence: z.string() }),
   ),
@@ -68,12 +70,13 @@ const EXTRACT_SYSTEM = `You read evidence captured from an Australian trampoline
 What counts:
 - Trampolines and trampoline packages only. Ignore swing sets, monkey bars, playsets and accessories sold on their own. A free accessory that comes with a trampoline does count.
 - Only offers a buyer can get from this website. An offer the site promotes but that is sold only through another retailer (such as a Costco-exclusive bundle) doesn't count, because the deals page links to this site.
-- A deal is a current discount, reduced price, free item, or free delivery offered as part of a promotion. Finance options (Afterpay, Zip, interest-free), warranties, newsletter sign-ups, price-match policies, and delivery that is always free are not deals.
+- A deal is a current discount, reduced price or free item. Free or cheaper delivery or pickup is not a deal on its own, even when a banner promotes it; record it only alongside a discount, reduced price or free item. Finance options (Afterpay, Zip, interest-free), warranties, newsletter sign-ups, price-match policies, and delivery that is always free are not deals.
 - If the evidence shows no current trampoline deal, set trampolineDeal to false and leave the lists empty. Record what the evidence shows, not what a store usually runs.
 
 How to record it:
 - offers: each distinct offer as one plain factual statement, e.g. "Up to $250 off FLEX and HERO trampolines". Strip hype and slogans ("massive", "biggest ever", "don't miss", "limited time"). Keep product names as the brand writes them.
-- examples: specific trampolines with their saving, e.g. product "Thunder 2 Pro Large", saving "$200 off". At most four, choosing the biggest savings across different models.
+- kind: "price" for a discount or reduced price, "free-item" for a product given free with a trampoline, "delivery" for free or cheaper delivery or pickup. An offer that combines them takes the first of these that applies.
+- examples: specific trampolines with their price saving, e.g. product "Thunder 2 Pro Large", saving "$200 off". At most four, choosing the biggest savings across different models.
 - conditions: limits on the offer a buyer needs to know, such as regions, minimum spend, or what a claimed saving is measured against. Stock levels and shipping times of individual products, currency and GST notes, and general terms-and-conditions wording are not conditions.
 - ends: the end date exactly as shown. If only a countdown timer is shown, leave it null.
 - saleName: the sale's name as shown (e.g. "Spring Sale"), or null.

@@ -99,6 +99,11 @@ export function verifyFacts(facts: Facts, evidence: Evidence): { facts: Facts; d
   };
 }
 
+/** Free delivery or pickup with no discount or free item isn't a sale. */
+export function deliveryOnly(facts: Facts): boolean {
+  return facts.examples.length === 0 && facts.offers.length > 0 && facts.offers.every((o) => o.kind === 'delivery');
+}
+
 /** The facts the writer sees: no evidence quotes, so it never reads the brand's own wording. */
 export function factsForWriter(facts: Facts) {
   return {
