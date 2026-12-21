@@ -32,7 +32,7 @@ export type Brand = {
   /** Used when the brand has a promo code but no sale, so the link doesn't land on an empty promo page. */
   noSaleLink: DealLink;
   promo: BrandPromo | null;
-  /** What each promo code does, finishing the sentence "Code **X** ...". Every code in `promo` needs one. */
+  /** What each promo code does, finishing the sentence "Code X ...". Every code in `promo` needs one. */
   codeNotes: Record<string, string>;
 };
 

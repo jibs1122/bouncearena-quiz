@@ -1,4 +1,4 @@
-import type { Brand, DealLink } from './brands';
+import { BRANDS, type Brand, type DealLink } from './brands';
 
 /** Must match QUIZ_BLOCK_RE in app/(site)/[slug]/page.tsx, which swaps it for the quiz card. */
 export const QUIZ_CTA_BLOCK = `### Take the Quiz
@@ -10,12 +10,13 @@ Our Trampoline Quiz guides you through the key decisions you should make when ch
 export const LIVE_HEADING = '## Trampoline sales on now';
 export const PREVIOUS_HEADING = '## Previous sales';
 
+/** Each code is written as <PromoCode>, the click-to-copy button in components/PromoCode.tsx. */
 export function codeSentence(brand: Brand): string | null {
   if (!brand.promo) return null;
   const clauses = brand.promo.codes.map((code, index) => {
     const note = brand.codeNotes[code];
     if (!note) throw new Error(`${brand.name}: no codeNotes entry for promo code ${code} in scripts/deals/brands.ts.`);
-    return `${index === 0 ? 'Code' : 'code'} **${code}** ${note}`;
+    return `${index === 0 ? 'Code' : 'code'} <PromoCode code="${code}" /> ${note}`;
   });
   return `${clauses.join(', and ')}.`;
 }
@@ -81,7 +82,8 @@ export function previousLine(monthYear: string, brands: string[]): string | null
 
 /**
  * Swaps the live section for a new one and, when given, adds last month's line to the top of
- * the previous-sales list (unless that month is already listed).
+ * the previous-sales list. A month already listed (a sale moved there by hand when it ended)
+ * keeps its brands and gains any that are missing.
  */
 export function updatePost(post: string, live: string, previous: string | null): string {
   const liveAt = post.indexOf(LIVE_HEADING);
@@ -94,8 +96,11 @@ export function updatePost(post: string, live: string, previous: string | null):
   let tail = post.slice(previousAt);
   if (previous) {
     const month = previous.match(/\*\*(.+?):\*\*/)?.[1];
-    const listed = month ? tail.includes(`**${month}:**`) : false;
-    if (!listed) {
+    const listed = month ? tail.split('\n').find((line) => line.startsWith(`- **${month}:**`)) : undefined;
+    if (month && listed) {
+      const brands = BRANDS.map((brand) => brand.name).filter((name) => listed.includes(name) || previous.includes(name));
+      tail = tail.replace(listed, previousLine(month, brands) ?? listed);
+    } else {
       const firstItem = tail.search(/^- /m);
       tail = firstItem === -1
         ? `${tail.trimEnd()}\n\n${previous}\n`
