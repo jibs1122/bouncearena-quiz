@@ -493,6 +493,22 @@ function ResultsContent({ linkIndex }: { linkIndex: ResultsLinkIndex }) {
 
         {partnerPick && <PartnerCard pick={partnerPick} country={resolvedCountry} />}
 
+        {recommendations.length > 0 && (
+          <p className="mt-10 text-center text-base text-black/60">
+            Have questions about your new trampoline? Ask them in our{' '}
+            <a
+              href="https://www.facebook.com/groups/1219343020446790"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-track-location="results_facebook_group"
+              className="font-medium text-[#247f7a] underline underline-offset-4 transition-colors hover:text-[#1c6662]"
+            >
+              Facebook group
+            </a>
+            .
+          </p>
+        )}
+
         {/* ── Related pages ── */}
         {recommendations.length > 0 && linkGroups.length > 0 && (
           <section aria-labelledby="results-more" className="mt-12 border-t border-black/[0.06] pt-8">
