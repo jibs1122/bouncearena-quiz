@@ -40,7 +40,7 @@ const PROMOS: BrandPromo[] = [
     codes: ['BOUNCE'],
     description:
       'Use code BOUNCE for a discount at Web and Warehouse, which stocks GeeTramp, ACON, BERG, Plum, Mr Trampoline and Trampolines Direct.',
-    href: 'https://webandwarehouse.com.au/?tracking=6a9550e65374c',
+    href: 'https://webandwarehouse.com.au/?tracking=6a9550e65374c&utm_source=bouncearena&utm_medium=affiliate',
     affiliate: true,
   },
   {

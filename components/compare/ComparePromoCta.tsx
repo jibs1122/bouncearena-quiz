@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { outboundRel } from '@/lib/affiliate';
 import type { BrandPromo } from '@/lib/promoCtas';
 
 /** The description, with the store's name (first mention) linked to the promo's shop link. */
@@ -15,7 +16,7 @@ function PromoDescription({ promo }: { promo: BrandPromo }) {
       <a
         href={promo.href}
         target="_blank"
-        rel="noopener noreferrer nofollow sponsored"
+        rel={outboundRel(true, promo.href)}
         className="text-[#247f7a] underline underline-offset-2 hover:text-[#1c6662]"
         data-track-location="promo_box_store_link"
         data-track-label={store}
@@ -94,7 +95,7 @@ export default function ComparePromoCta({ promos }: { promos: BrandPromo[] }) {
                   <a
                     href={promo.href}
                     target="_blank"
-                    rel="noopener noreferrer nofollow sponsored"
+                    rel={outboundRel(true, promo.href)}
                     className="inline-flex flex-1 items-center justify-center rounded-lg border border-[#e78369] px-3 py-2 text-xs font-bold text-[#c94327] transition-colors hover:border-[#c94327] sm:flex-none"
                     aria-label={`Shop ${promo.brand} with promo code ${code}`}
                   >

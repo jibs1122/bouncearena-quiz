@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import BrandLogoAvatar from '@/components/BrandLogoAvatar';
+import { outboundRel } from '@/lib/affiliate';
 import { getAdId, getTrafficSource } from '@/lib/attribution';
 import { trackPromoCodeCopy } from '@/lib/gtag';
 import { trackMetaAffiliateLead, trackMetaPromoCodeCopy } from '@/lib/meta-pixel';
@@ -74,7 +75,7 @@ export function ShopLink({
   const shared = {
     href,
     target: '_blank',
-    rel: 'nofollow noopener noreferrer sponsored',
+    rel: outboundRel(true, href),
     // Tracked by components/OutboundTracker.
     'data-track-location': location,
     'data-track-label': `Shop ${brand}`,

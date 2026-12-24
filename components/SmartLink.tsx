@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { AnchorHTMLAttributes, ReactNode } from 'react';
+import { outboundRel } from '@/lib/affiliate';
 import {
   getGoLinkSlug,
   isAffiliateLink,
@@ -51,7 +52,7 @@ export default function SmartLink({ href = '', children, ...props }: SmartLinkPr
       isRawWebAndWarehouseAffiliateHref(resolvedHref);
     const trackedRedirect = resolvedHref === '/go' || resolvedHref.startsWith('/go/');
     const defaultRel = sponsored
-      ? 'nofollow noopener noreferrer sponsored'
+      ? outboundRel(true, resolvedHref)
       : trackedRedirect
         ? 'nofollow noopener noreferrer'
         : 'noopener noreferrer';

@@ -2,7 +2,7 @@ import type { Country } from '@/lib/geolocation';
 
 export const WEB_AND_WAREHOUSE_TRACKING_ID = '6a9550e65374c';
 export const WEB_AND_WAREHOUSE_AFFILIATE_URL =
-  'https://webandwarehouse.com.au/?tracking=6a9550e65374c';
+  'https://webandwarehouse.com.au/?tracking=6a9550e65374c&utm_source=bouncearena&utm_medium=affiliate';
 
 export const SPRINGFREE_AFFILIATE_URL = 'https://t.cfjump.com/59728/t/87128';
 export const SPRINGFREE_TRAMPOLINES_AFFILIATE_URL =
@@ -391,59 +391,59 @@ export const links: Record<LinkSlug, LinkConfig> = {
   'geetramp-curve': {
     label: 'Trampolines Direct 10ft Round (was GeeTramp Curve)',
     affiliate: true,
-    destination: { AU: 'https://webandwarehouse.com.au/products/trampolines-direct-10ft-round-trampoline-beige-12370?tracking=6a9550e65374c' },
+    destination: { AU: 'https://webandwarehouse.com.au/products/trampolines-direct-10ft-round-trampoline-beige-12370?tracking=6a9550e65374c&utm_source=bouncearena&utm_medium=affiliate' },
   },
   'geetramp-force-7x10': {
     label: 'GeeTramp Force 7x10',
     affiliate: true,
-    destination: { AU: 'https://webandwarehouse.com.au/products/geetramp-force-7ft-x-10ft-rectangle-trampoline-12324?tracking=6a9550e65374c' },
+    destination: { AU: 'https://webandwarehouse.com.au/products/geetramp-force-7ft-x-10ft-rectangle-trampoline-12324?tracking=6a9550e65374c&utm_source=bouncearena&utm_medium=affiliate' },
   },
   'geetramp-force-8x12': {
     label: 'GeeTramp Force 8x12',
     affiliate: true,
-    destination: { AU: 'https://webandwarehouse.com.au/products/geetramp-force-8ft-x-12ft-rectangle-trampoline-10187?tracking=6a9550e65374c' },
+    destination: { AU: 'https://webandwarehouse.com.au/products/geetramp-force-8ft-x-12ft-rectangle-trampoline-10187?tracking=6a9550e65374c&utm_source=bouncearena&utm_medium=affiliate' },
   },
   'geetramp-force-9x14': {
     label: 'GeeTramp Force 9x14',
     affiliate: true,
-    destination: { AU: 'https://webandwarehouse.com.au/products/geetramp-force-9ft-x-14ft-rectangle-trampoline-black-edition-standard-10150?tracking=6a9550e65374c' },
+    destination: { AU: 'https://webandwarehouse.com.au/products/geetramp-force-9ft-x-14ft-rectangle-trampoline-black-edition-standard-10150?tracking=6a9550e65374c&utm_source=bouncearena&utm_medium=affiliate' },
   },
   'geetramp-force-10x17': {
     label: 'GeeTramp Force 10x17',
     affiliate: true,
-    destination: { AU: 'https://webandwarehouse.com.au/products/geetramp-force-10ft-x-17ft-rectangle-trampoline-black-edition-standard-11134?tracking=6a9550e65374c' },
+    destination: { AU: 'https://webandwarehouse.com.au/products/geetramp-force-10ft-x-17ft-rectangle-trampoline-black-edition-standard-11134?tracking=6a9550e65374c&utm_source=bouncearena&utm_medium=affiliate' },
   },
   'geetramp-force-14x16': {
     label: 'GeeTramp Force 14x16',
     affiliate: true,
-    destination: { AU: 'https://webandwarehouse.com.au/products/geetramp-force-14ft-x-16ft-rectangle-trampoline-black-edition-standard-12114?tracking=6a9550e65374c' },
+    destination: { AU: 'https://webandwarehouse.com.au/products/geetramp-force-14ft-x-16ft-rectangle-trampoline-black-edition-standard-12114?tracking=6a9550e65374c&utm_source=bouncearena&utm_medium=affiliate' },
   },
   // ─── ACON (affiliate, AU only, via Web & Warehouse) ──────────────────────────
   'acon-air-gen2': {
     label: 'ACON Air GEN2',
     affiliate: true,
-    destination: { AU: 'https://webandwarehouse.com.au/products/acon-air-12ft-round-trampoline-with-standard-net-gen-20-12049?tracking=6a9550e65374c' },
+    destination: { AU: 'https://webandwarehouse.com.au/products/acon-air-12ft-round-trampoline-with-standard-net-gen-20-12049?tracking=6a9550e65374c&utm_source=bouncearena&utm_medium=affiliate' },
   },
   'acon-16-hd-10x17': {
     label: 'ACON 16 HD',
     affiliate: true,
-    destination: { AU: 'https://webandwarehouse.com.au/products/acon-16-hd-rectangle-trampoline-and-enclosure-11930?tracking=6a9550e65374c' },
+    destination: { AU: 'https://webandwarehouse.com.au/products/acon-16-hd-rectangle-trampoline-and-enclosure-11930?tracking=6a9550e65374c&utm_source=bouncearena&utm_medium=affiliate' },
   },
   'acon-x-10x17': {
     label: 'ACON X',
     affiliate: true,
-    destination: { AU: 'https://webandwarehouse.com.au/products/acon-x-17ft-trampoline-with-net-enclosure-and-ladder-black-11982?tracking=6a9550e65374c' },
+    destination: { AU: 'https://webandwarehouse.com.au/products/acon-x-17ft-trampoline-with-net-enclosure-and-ladder-black-11982?tracking=6a9550e65374c&utm_source=bouncearena&utm_medium=affiliate' },
   },
   // ─── Trampolines Direct (affiliate, AU only, via Web & Warehouse) ───────────
   'trampolines-direct-round': {
     label: 'Trampolines Direct Round',
     affiliate: true,
-    destination: { AU: 'https://webandwarehouse.com.au/products/trampolines-direct-10ft-round-trampoline-beige-12370?tracking=6a9550e65374c' },
+    destination: { AU: 'https://webandwarehouse.com.au/products/trampolines-direct-10ft-round-trampoline-beige-12370?tracking=6a9550e65374c&utm_source=bouncearena&utm_medium=affiliate' },
   },
   'trampolines-direct-rectangle': {
     label: 'Trampolines Direct Rectangle',
     affiliate: true,
-    destination: { AU: 'https://webandwarehouse.com.au/products/trampolines-direct-8ft-x-12ft-rectangle-trampoline-12374?tracking=6a9550e65374c' },
+    destination: { AU: 'https://webandwarehouse.com.au/products/trampolines-direct-8ft-x-12ft-rectangle-trampoline-12374?tracking=6a9550e65374c&utm_source=bouncearena&utm_medium=affiliate' },
   },
 
   // ─── Guides (affiliate) ──────────────────────────────────────────────────────
@@ -451,8 +451,8 @@ export const links: Record<LinkSlug, LinkConfig> = {
     label: 'Round vs rectangle trampolines guide (Web and Warehouse)',
     affiliate: true,
     destination: {
-      AU: 'https://webandwarehouse.com.au/blog/posts/round-vs-rectangle-trampolines-the-definitive-guide-to-bounce-safety-and-quality-24?tracking=6a9550e65374c',
-      US: 'https://webandwarehouse.com.au/blog/posts/round-vs-rectangle-trampolines-the-definitive-guide-to-bounce-safety-and-quality-24?tracking=6a9550e65374c',
+      AU: 'https://webandwarehouse.com.au/blog/posts/round-vs-rectangle-trampolines-the-definitive-guide-to-bounce-safety-and-quality-24?tracking=6a9550e65374c&utm_source=bouncearena&utm_medium=affiliate',
+      US: 'https://webandwarehouse.com.au/blog/posts/round-vs-rectangle-trampolines-the-definitive-guide-to-bounce-safety-and-quality-24?tracking=6a9550e65374c&utm_source=bouncearena&utm_medium=affiliate',
     },
   },
 };
@@ -526,6 +526,12 @@ export function isRawLifespanAffiliateHref(href: string): boolean {
   } catch {
     return false;
   }
+}
+
+/** True for a link that ends up at Web and Warehouse, directly or through /go/. */
+export function goesToWebAndWarehouse(href: string): boolean {
+  const slug = getGoLinkSlug(href);
+  return isRawWebAndWarehouseAffiliateHref((slug && getLinkDestination(slug)) || href);
 }
 
 export function isRawWebAndWarehouseAffiliateHref(href: string): boolean {

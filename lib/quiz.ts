@@ -118,7 +118,7 @@ export function buildQuestions(country: Country): Question[] {
             text: 'Round vs rectangle trampolines: bounce and safety compared, by Web and Warehouse (opens in a new tab)',
             href:
               getLink('webandwarehouse-round-vs-rectangle', resolvedCountry) ??
-              'https://webandwarehouse.com.au/blog/posts/round-vs-rectangle-trampolines-the-definitive-guide-to-bounce-safety-and-quality-24?tracking=6a9550e65374c',
+              'https://webandwarehouse.com.au/blog/posts/round-vs-rectangle-trampolines-the-definitive-guide-to-bounce-safety-and-quality-24?tracking=6a9550e65374c&utm_source=bouncearena&utm_medium=affiliate',
           },
         ],
       },

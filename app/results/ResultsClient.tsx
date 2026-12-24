@@ -145,7 +145,7 @@ function ResultCard({
             <a
               href={href}
               target="_blank"
-              rel={outboundRel(isAffiliateLink(rec.slug))}
+              rel={outboundRel(isAffiliateLink(rec.slug), href)}
               data-track-location={`results_card_rank_${rank}_image`}
               data-track-label={`${rec.brand} ${rec.displayName} image`}
               aria-label={`View ${rec.brand} ${rec.displayName} on ${retailerName}`}
@@ -185,7 +185,7 @@ function ResultCard({
               <a
                 href={href}
                 target="_blank"
-                rel={outboundRel(isAffiliateLink(rec.slug))}
+                rel={outboundRel(isAffiliateLink(rec.slug), href)}
                 data-track-location={`results_card_rank_${rank}_title`}
                 className="hover:text-[#247f7a] transition-colors"
               >
@@ -228,7 +228,7 @@ function ResultCard({
                 <a
                   href={href}
                   target="_blank"
-                  rel={outboundRel(isAffiliateLink(rec.slug))}
+                  rel={outboundRel(isAffiliateLink(rec.slug), href)}
                   data-track-location={`results_card_rank_${rank}`}
                   className="flex w-full items-center justify-center gap-2 bg-[#247f7a] text-white px-5 py-3 rounded-xl font-semibold text-base hover:bg-[#1c6662] transition-colors active:scale-95 sm:inline-flex sm:w-auto sm:py-2.5 sm:text-sm"
                 >
@@ -261,7 +261,7 @@ function PartnerCard({ pick, country }: { pick: PartnerPick; country: 'AU' | 'US
   const promoCode = promoCodeFor(rec.brand, href, retailerName, country);
   const { copiedCode, copyCode } = useCopyCode(rec.brand, 'results_partner_pick');
   if (!href) return null;
-  const rel = outboundRel(isAffiliateLink(rec.slug));
+  const rel = outboundRel(isAffiliateLink(rec.slug), href);
 
   return (
     <section aria-labelledby="results-partner" className="mt-10">

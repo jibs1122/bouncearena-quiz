@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { useState } from 'react';
+import { outboundRel } from '@/lib/affiliate';
 import { getGoLinkSlug, isAffiliateLink, isRawVulyAffiliateHref, isRawWebAndWarehouseAffiliateHref } from '@/lib/links';
 
 export interface QuizOption {
@@ -52,7 +53,7 @@ function linkRel(href: string): string {
     isRawVulyAffiliateHref(href) ||
     isRawWebAndWarehouseAffiliateHref(href);
 
-  if (sponsored) return 'nofollow noopener noreferrer sponsored';
+  if (sponsored) return outboundRel(true, href);
   if (href === '/go' || href.startsWith('/go/')) return 'nofollow noopener noreferrer';
   return 'noopener noreferrer';
 }

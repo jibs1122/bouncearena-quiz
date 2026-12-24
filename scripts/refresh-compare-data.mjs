@@ -165,6 +165,8 @@ function formatWebAndWarehouseAffiliateUrl(url) {
     if (!/^(?:www\.)?webandwarehouse\.com\.au$/i.test(parsed.hostname)) return url;
 
     parsed.searchParams.set('tracking', WEB_AND_WAREHOUSE_TRACKING_ID);
+    parsed.searchParams.set('utm_source', 'bouncearena');
+    parsed.searchParams.set('utm_medium', 'affiliate');
     return parsed.toString();
   } catch {
     return url;

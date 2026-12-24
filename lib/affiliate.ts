@@ -1,5 +1,6 @@
 import type { Trampoline } from '@/data/trampolines';
 import {
+  goesToWebAndWarehouse,
   isRawLifespanAffiliateHref,
   isRawWebAndWarehouseAffiliateHref,
   links,
@@ -22,7 +23,12 @@ export function hasAffiliateLink(rows: Trampoline[]): boolean {
   return rows.some(isAffiliateRow);
 }
 
-export function outboundRel(isAffiliate: boolean): string {
+/**
+ * Web and Warehouse asked to see bouncearena.com.au as the source in its
+ * analytics, so links there leave out noreferrer.
+ */
+export function outboundRel(isAffiliate: boolean, href?: string | null): string {
+  if (href && goesToWebAndWarehouse(href)) return 'nofollow noopener sponsored';
   return isAffiliate
     ? 'nofollow noopener noreferrer sponsored'
     : 'noopener noreferrer';

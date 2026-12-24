@@ -123,7 +123,7 @@ export function ShopLink({ size, location, className, children = 'View price' }:
   const href = affiliate ? size.affiliateUrl : size.url;
   if (!href) return null;
   return (
-    <a href={href} target="_blank" rel={outboundRel(size.sponsored)} data-track-location={location} className={className}>
+    <a href={href} target="_blank" rel={outboundRel(size.sponsored, href)} data-track-location={location} className={className}>
       {children}
     </a>
   );

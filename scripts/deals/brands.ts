@@ -51,7 +51,12 @@ function lifespanTracked(url: string): string {
   return withParam(url, 'rfsn', rfsn);
 }
 
-const webAndWarehouseTracked = (url: string) => withParam(url, 'tracking', WEB_AND_WAREHOUSE_TRACKING_ID);
+const webAndWarehouseTracked = (url: string) =>
+  withParam(
+    withParam(withParam(url, 'tracking', WEB_AND_WAREHOUSE_TRACKING_ID), 'utm_source', 'bouncearena'),
+    'utm_medium',
+    'affiliate',
+  );
 
 export const BRANDS: Brand[] = [
   {

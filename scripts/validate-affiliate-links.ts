@@ -4,7 +4,7 @@
  * - every rendered Springfree destination is a local /go/.../ URL
  * - every registered Springfree /go/.../ URL resolves to Commission Factory
  * - every Lifespan Kids destination includes the required rfsn affiliate ID
- * - every Web and Warehouse destination includes the required tracking ID
+ * - every Web and Warehouse destination includes the required tracking ID and utm tags
  */
 
 import fs from 'fs';
@@ -73,9 +73,11 @@ for (const file of SOURCE_DIRS.flatMap(sourceFiles)) {
 
     if (
       /^(?:www\.)?webandwarehouse\.com\.au$/i.test(url.hostname) &&
-      url.searchParams.get('tracking') !== WEB_AND_WAREHOUSE_TRACKING_ID
+      (url.searchParams.get('tracking') !== WEB_AND_WAREHOUSE_TRACKING_ID ||
+        url.searchParams.get('utm_source') !== 'bouncearena' ||
+        url.searchParams.get('utm_medium') !== 'affiliate')
     ) {
-      report(file, `Web and Warehouse URL is missing the required tracking ID: ${url.href}`);
+      report(file, `Web and Warehouse URL is missing the required tracking ID or utm tags: ${url.href}`);
     }
   }
 }

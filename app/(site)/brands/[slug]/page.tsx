@@ -209,7 +209,7 @@ function ShopLink({ row }: { row: Trampoline }) {
     <a
       href={href}
       target="_blank"
-      rel={outboundRel(isAffiliateRow(row))}
+      rel={outboundRel(isAffiliateRow(row), href)}
       className="whitespace-nowrap text-[#247f7a] hover:underline"
     >
       Check price →
@@ -225,7 +225,7 @@ function ModelNameCell({ row }: { row: Trampoline }) {
     <a
       href={href}
       target="_blank"
-      rel={outboundRel(isAffiliateRow(row))}
+      rel={outboundRel(isAffiliateRow(row), href)}
       className="text-[#247f7a] hover:underline"
     >
       {row.model}
@@ -280,7 +280,7 @@ function FeaturedModelCard({ group, priority }: { group: GroupedTrampoline; prio
           <a
             href={productUrl(linkRow, true) ?? undefined}
             target="_blank"
-            rel={outboundRel(isAffiliateRow(linkRow))}
+            rel={outboundRel(isAffiliateRow(linkRow), productUrl(linkRow, true))}
             className="mt-4 inline-flex w-fit items-center gap-1 rounded-xl bg-[#247f7a] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#1c6662]"
           >
             Check price →

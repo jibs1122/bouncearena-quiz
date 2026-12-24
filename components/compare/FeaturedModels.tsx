@@ -79,7 +79,7 @@ function Card({
       .filter((row) => productUrl(row, true))
       .sort((a, b) => (b.priceAud ?? 0) - (a.priceAud ?? 0))[0] ?? null;
   const href = linkRow ? productUrl(linkRow, true) : null;
-  const rel = outboundRel(linkRow ? isAffiliateRow(linkRow) : false);
+  const rel = outboundRel(linkRow ? isAffiliateRow(linkRow) : false, href);
 
   return (
     <div className="flex flex-col overflow-hidden rounded-2xl border border-black/[0.08] bg-white">
